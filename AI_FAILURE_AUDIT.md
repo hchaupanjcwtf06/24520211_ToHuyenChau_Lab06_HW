@@ -43,3 +43,5 @@ HW02 final: evidence capture was started while browser verification still held p
 
 ## HW3
 2026-12-24, bootstrap request: an unnecessary empty data-URL CSS import caused Vite/PostCSS ENOENT. Removed the import; strict build rerun below. No Exercise files changed.
+
+HW3 tasks 02–07: ESLint found missing caught-error cause and unsafe throw in cleanup finally; corrected cause and extracted bounded cleanup, then lint passed. A start command was accidentally issued from root and failed without changing files; restarted from hw3. Sentry 11 removed sendDefaultPii: inspected installed declarations and used explicit dataCollection opt-outs plus scrubbing. The first telemetry checks correctly failed because input occurred before LCP measurement; waited for actual LCP before interaction. Successful real ingest: error and trace_metric HTTP 200, LCP 548ms, INP 80ms latest, CLS 0 unitless. No values or results invented.

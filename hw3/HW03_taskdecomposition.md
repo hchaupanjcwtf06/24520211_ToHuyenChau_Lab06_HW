@@ -77,11 +77,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-07 — Observability Sentry**
+- [x] **HW03-07 — Observability Sentry**
   - Tasks: @sentry/react browserTracingIntegration, error boundary, CWV LCP INP CLS, PII filtering, DSN env, separate test event, sampling rationale.
   - Acceptance / verify: Sentry receives test errors and actual metrics when DSN is provided; no fake/no leak.
   - Commit: `feat(hw03): 07 sentry`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS — strict build/typecheck/lint and actual browser scripts/check-telemetry.ts: configured Sentry error, span and trace_metric envelopes HTTP 200, LCP 548 ms, latest INP 80 ms, CLS 0 unitless. React ErrorBoundary and BrowserTracing; explicit Sentry 11 dataCollection opt-outs, message scrubbing and metric attribute allowlist. tracesSampleRate=1 only for low-traffic staging verification. Ingest acknowledgement proven; dashboard indexing not independently queried.
 
 
 

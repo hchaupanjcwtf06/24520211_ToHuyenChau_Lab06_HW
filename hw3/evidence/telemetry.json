@@ -1,0 +1,94 @@
+{
+  "url": "http://127.0.0.1:4183",
+  "eventId": "0c1cb7c61c224cf8a35267dfa755d8ef",
+  "flushed": true,
+  "ingestion": [
+    {
+      "status": 200,
+      "types": [
+        "session"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "event",
+        "generic"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "trace_metric",
+        "distribution",
+        "string",
+        "integer"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "span",
+        "string",
+        "integer",
+        "double",
+        "boolean"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "session"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "span",
+        "string",
+        "boolean",
+        "integer",
+        "double",
+        "array"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "trace_metric",
+        "distribution",
+        "string",
+        "integer"
+      ]
+    },
+    {
+      "status": 200,
+      "types": [
+        "client_report"
+      ]
+    }
+  ],
+  "vitals": [
+    {
+      "name": "LCP",
+      "value": 548,
+      "unit": "millisecond"
+    },
+    {
+      "name": "CLS",
+      "value": 0,
+      "unit": "none"
+    },
+    {
+      "name": "INP",
+      "value": 24,
+      "unit": "millisecond"
+    },
+    {
+      "name": "INP",
+      "value": 80,
+      "unit": "millisecond"
+    }
+  ],
+  "claim": "Actual browser SDK envelope ingestion HTTP acknowledgements; dashboard indexing not independently queried."
+}

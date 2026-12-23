@@ -77,11 +77,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-07 — Human approval end-to-end**
+- [x] **HW02-07 — Human approval end-to-end**
   - Công việc: Kết nối approval qua AI SDK đúng API; deny/cancel không write; approval gắn patch cụ thể, không bypass qua MCP entrypoint, timeout fail closed.
   - Acceptance / verify: Test deny không đổi file, approved patch đổi đúng file, stale/invalid approval bị chặn.
   - Commit: `feat(hw02): 07 approval`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — strict typecheck, lint and approval.test.ts 2/2. Actual AI SDK ToolLoopAgent interrupts apply; absent/denied/mismatched/expired or consumed grants fail closed, exact one-use host grant applies fixture; timeout denies. No approval-issuing MCP tool.
 
 
 

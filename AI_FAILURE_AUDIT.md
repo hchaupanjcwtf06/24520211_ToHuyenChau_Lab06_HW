@@ -78,3 +78,5 @@ Mini task 10: Lighthouse published declarations require the package internal glo
 
 ## Bonus 1
 2026-12-24: no Bonus 1 implementation errors recorded at bootstrap; real findings will be appended when encountered. The Mongoose security exception is explicitly user approved, not a hidden requirement change.
+
+Bonus 1 task 05: inspection found newly inserted non-ASCII punctuation became a question mark through the Windows PowerShell-to-Python pipe; changed inserted status text to ASCII. Canonical feed folding could reverse server order; reconciliation now sorts confirmed timestamps and a late-replay regression verifies it. Pending/canonical/failure arrival-order and real browser action tests verify the React useOptimistic transition.

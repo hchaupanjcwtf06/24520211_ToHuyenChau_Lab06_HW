@@ -63,11 +63,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-05 — React useOptimistic**
+- [x] **BONUS01-05 — React useOptimistic**
   - Tasks: Generate crypto.randomUUID once upon submit; optimistic card, reconcile server response, avoid stale updater.
   - Acceptance / verify: Test pending -> canonical, success without duplication.
   - Commit: `feat(bonus01): 05 optimistic`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict types/lint/build; immutable reconciliation tests 2/2 include reordered pending/canonical/failure and late replay chronological order; real Edge controlled-response UI tests 2/2 show React useOptimistic temporary card -> one canonical card, UUID generated once, pending submit disabled, input clears only on success and failure remains explicit.
 
 
 

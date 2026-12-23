@@ -45,11 +45,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-03 — Tool scan_env_secrets**
+- [x] **HW02-03 — Tool scan_env_secrets**
   - Công việc: Read-only AST + regex, scan source/config/env trong root được phép; chặn traversal/symlink escapes, exclude node_modules/git; phát hiện .env chưa ignore, token giả mask.
   - Acceptance / verify: Test phát hiện synthetic key, clean case, traversal denied; không in secret thật.
   - Commit: `feat(hw02): 03 secret-scan`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/scan.test.ts (1 integration case covering clean, AST/regex synthetic key masking, exposed env, excluded dependencies, traversal and actual junction escape denial). Outputs contain only paths/line/kind and redacted values.
 
 
 

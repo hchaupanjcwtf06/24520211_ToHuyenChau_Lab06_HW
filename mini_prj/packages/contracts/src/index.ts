@@ -1,0 +1,10 @@
+import {z} from 'zod';
+export const storyDraft=z.strictObject({title:z.string().trim().min(3).max(100),body:z.string().trim().min(10).max(1500),track:z.enum(['civic','football'])});
+export const createPost=storyDraft.extend({clientRequestId:z.uuid(),kind:z.enum(['dossier','reaction']).default('dossier')});
+export const editPost=storyDraft.partial().refine(p=>Object.keys(p).length>0,'At least one field is required');
+export const postDto=z.object({_id:z.string().regex(/^[a-f0-9]{24}$/),clientRequestId:z.uuid(),ownerId:z.string().min(1),title:z.string(),body:z.string(),track:z.enum(['civic','football']),kind:z.enum(['dossier','reaction']),petitionCount:z.number().int().nonnegative(),createdAt:z.iso.datetime(),updatedAt:z.iso.datetime(),label:z.literal('FICTIONAL / SIMULATED DEMONSTRATION')});
+export const feedDto=z.array(postDto).max(100);export type PostDto=z.infer<typeof postDto>;
+export const matchContract=z.object({id:z.string().min(1),date:z.iso.datetime(),home:z.string().min(1),away:z.string().min(1),status:z.enum(['final','pending','postponed']),homeScore:z.number().int().min(0).max(99).nullable(),awayScore:z.number().int().min(0).max(99).nullable()}).refine(m=>m.home!==m.away&&(m.status==='final'?m.homeScore!==null&&m.awayScore!==null:m.homeScore===null&&m.awayScore===null));
+export const streakInput=z.strictObject({clientRequestId:z.uuid(),key:z.literal('man-dan-demo'),matches:z.array(matchContract).max(200)});
+export const providerUrl=z.url().refine(value=>{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='res.cloudinary.com'&&!u.username&&!u.password&&!u.search&&!u.hash;},'Expected HTTPS Cloudinary URL');
+export const reelInput=z.strictObject({clientRequestId:z.uuid(),postId:z.string().regex(/^[a-f0-9]{24}$/),url:providerUrl,mediaType:z.enum(['video/mp4','video/webm']),source:z.literal('Original or licensed demonstration clip')});

@@ -12,6 +12,8 @@ Carefully read MINIPROJECT/taskdecomposition.md (if currently in the MINIPROJECT
 
 A new child monorepo in MINIPROJECT/, do not copy code from other Labs/HW/Bonus. Integrate track A social evidence + Handcam Reels/telemetry/petition and track B FC streak/standing/reactions; web/API/Mongo/Pusher/direct upload, WebMCP browser + MCP developer agent, CI/Sentry/deploy. PostgreSQL/Prisma optional per slide 42; Redis/bonus remote reviewer not mandatory. Neutral demonstration content, fictional/seed with labels; no accusations against real people, no unlicensed copyrighted clips. Choose Cloudinary; do not send binary media via API RAM; verify auth, schema/limits, URL. Root repo contains shared README/audit/AGENTS and workflow .github/workflows/miniproject-ci.yml; child monorepo has npm workspaces if appropriate, lockfile, tests/e2e. Establish M1 days 1–3, M2 days 4–7, M3 days 8–11, M4 days 12–14 per slide 43 but 12 commits grouped by actual tasks.
 
+Security version exception approved by the user (2026-12-24): Mongoose 9.13.6 replaces specified Mongoose 8 because latest 8.24.15 still has critical transitive MongoDB driver advisories. Node.js 24.22 meets >=20.19. Preserve every other criterion; verify audit, strict types, lint, build and related tests in task 03. No audit fix --force or unrelated upgrade.
+
 ## Mandatory Execution Rules (applicable to all 12 tasks)
 
 - Single repo: `https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`. Local root by username: `lab06 24520211 hw`. Check `git rev-parse --show-toplevel`, `git remote -v`, `git status --short` and branch before working; do not init another repo, do not create nested Git, do not clone or copy old Lab source, old Exercise or other HW/Bonus. Write all necessary modules for this assignment completely from scratch.
@@ -45,11 +47,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-03 — M1: backend/data/auth boundaries**
+- [x] **MINIPROJECT-03 — M1: backend/data/auth boundaries**
   - Tasks: Express 5, Mongo Post/Reel/Streak schemas, timestamps/index createdAt/clientRequestId, CRUD typed/Zod all network boundaries, Firebase v10+ Bearer all mutations, safe 401/400 errors.
   - Acceptance / verify: Real DB, model/index tests, unauthorized mutation denied.
   - Commit: `feat(miniproject): 03 api-data-auth`
-  - Actual results: Not implemented.
+  - Actual result: PASS: exact approved Mongoose 9.13.6, Node 24.22 engine compatible; audit 0 vulnerabilities; strict typecheck, lint and production build; live Mongo/Firebase test 1/1, real unique indexes/timestamps, six simultaneous UUID requests one row, ownership CRUD/401/400/409, manager-only streak. Separate local replica set and temporary test resources cleaned.
 
 
 

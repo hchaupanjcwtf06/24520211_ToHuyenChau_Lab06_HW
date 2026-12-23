@@ -1,0 +1,4 @@
+import {initializeApp,getApps,applicationDefault,cert} from 'firebase-admin/app';import {getAuth} from 'firebase-admin/auth';import type {RequestHandler} from 'express';
+declare module 'express-serve-static-core' {interface Request {identity?:string;}}
+export function firebaseAuth(){const app=getApps().find(a=>a.name==='s3t-pulse')??initializeApp({credential:process.env.FIREBASE_SERVICE_ACCOUNT_JSON?cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)):applicationDefault(),projectId:process.env.FIREBASE_PROJECT_ID},'s3t-pulse');return getAuth(app);}
+export const authenticate:RequestHandler=async(req,res,next)=>{const match=/^Bearer ([^\s]+)$/.exec(req.get('authorization')??'');if(!match){res.status(401).json({error:'Verified sign-in required'});return;}try{const token=await firebaseAuth().verifyIdToken(match[1]!,true);req.identity=token.uid;next();}catch{res.status(401).json({error:'Verified sign-in required'});}};

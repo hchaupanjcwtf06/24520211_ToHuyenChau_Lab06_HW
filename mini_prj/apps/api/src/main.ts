@@ -1,3 +1,4 @@
-import express from 'express';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
-export const app=express();app.disable('x-powered-by');app.set('trust proxy',1);app.get('/api/health',(_req,res)=>res.json({ok:true,application:'s3t-pulse'}));app.use(express.static(resolve('dist/web')));
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)app.listen(Number(process.env.PORT??4190),'0.0.0.0');
+import {config} from 'dotenv';import {database} from './models.js';import {createApi} from './app.js';
+config({quiet:true});if(!process.env.MONGODB_URI)throw new Error('Configure MONGODB_URI');
+const db=await database(process.env.MONGODB_URI),app=createApi(db);const server=app.listen(Number(process.env.PORT??4190),'0.0.0.0');
+for(const signal of ['SIGTERM','SIGINT'] as const)process.on(signal,()=>{server.closeAllConnections();server.close(()=>{void db.connection.close().then(()=>process.exit(0));});});

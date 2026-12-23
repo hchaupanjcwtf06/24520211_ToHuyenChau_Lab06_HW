@@ -101,11 +101,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-10 — GitHub Actions quality gate**
+- [x] **HW03-10 — GitHub Actions quality gate**
   - Tasks: Root workflow ci.yml push/pull_request, npm ci, typecheck, ESLint, Vitest, install playwright --with-deps, headless E2E/build; use correct working directory/cache lock.
   - Acceptance / verify: Local pipeline passes; trigger real GitHub Actions when remote is permitted, no fake green.
   - Commit: `ci(hw03): 10 ci`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS local — npm.cmd run verify: strict typecheck/lint, 8 Vitest tests, production build, 3 Playwright tests and Lighthouse accessibility 100. Root workflow scopes push/main and pull_request to hw3, npm ci cache/lock, Chromium --with-deps and all gates; actual GitHub run to be triggered by this authorized push and verified before delivery. Origin/main ancestry and configured-secret scan passed; no fake green claimed.
 
 
 

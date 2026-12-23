@@ -29,11 +29,11 @@ A new child monorepo in MINIPROJECT/, do not copy code from other Labs/HW/Bonus.
 
 Each task line is one commit; append actual results under the task before committing.
 
-- [ ] **MINIPROJECT-01 — M1: monorepo và app shell**
+- [x] **MINIPROJECT-01 — M1: monorepo và app shell**
   - Tasks: apps/web, apps/api, packages/mcp-audit, tests/e2e; Vite React 19/createRoot TS strict no any, Zod, responsive landmarks, CSS grid/flex/container queries, 44px controls, theme tokens.
   - Acceptance / verify: Workspace build/typecheck, accessible shell, root governance baseline.
   - Commit: `chore(miniproject): 01 foundation`
-  - Actual results: Not performed.
+  - Actual result: PASS — npm.cmd run build (strict web/API/workspaces), lint, audit (0 vulnerabilities after removing blocked unused Mongo dependency), actual Edge shell.spec.ts 1/1 desktop/mobile landmarks and keyboard skip link. Fresh npm workspaces and root governance; local service config remains ignored. No Exercise or completed source changed.
 
 
 

@@ -1,144 +1,144 @@
 # HW03 — Man Dan FC Streak Tracker, CI/CD & Observability
 
-**Nguồn:** Lab 6 Web (1).pdf, slide 21, 32; tham chiếu 18, 29, 33–34.
+**Source:** Lab 6 Web (1).pdf, slide 21, 32; references 18, 29, 33–34.
 
-**Thư mục:** `HW03/` trong repo chung; file này đặt tại `HW03/taskdecomposition.md`.
+**Directory:** `HW03/` in the shared repo; this file is located at `HW03/taskdecomposition.md`.
 
-## Prompt gửi Codex (copy nguyên câu)
+## Prompt to send to Codex (copy sentence unchanged)
 
-Đọc kỹ HW03/taskdecomposition.md (nếu đang ở trong thư mục HW03 thì đọc taskdecomposition.md) rồi thực hiện DUY NHẤT bài HW03 – Man Dan FC Streak Tracker, CI/CD & Observability theo thứ tự cả 12 task; tự viết mới toàn bộ code, bám slide và acceptance, cập nhật checkbox/kết quả ngay khi hoàn thành mỗi task rồi tạo đúng 1 commit theo message tương ứng (tổng đúng 12), chỉ chụp đúng 2 screenshot thật, dùng README.md/AI_FAILURE_AUDIT.md/AGENTS.md chung ở repo root, không sửa bài khác; kiểm thử thực tế và báo blocker nếu thiếu quyền/key thay vì giả lập kết quả, push bình thường đúng nhánh của repo https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW khi an toàn (không force/merge), báo hash, kiểm thử và bằng chứng cuối.
+Carefully read HW03/taskdecomposition.md (if currently in the HW03 directory, read taskdecomposition.md) and execute ONLY the assignment HW03 – Man Dan FC Streak Tracker, CI/CD & Observability in the order of all 12 tasks; write all code from scratch, stick to the slides and acceptance criteria, update the checkboxes/results immediately upon completing each task, then create exactly 1 commit with the corresponding message (a total of exactly 12), take only the 2 required real screenshots, use the shared README.md/AI_FAILURE_AUDIT.md/AGENTS.md at the repo root, do not modify other assignments; perform actual testing and report blockers if lacking permissions/keys instead of mocking results, push normally to the correct branch of the https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW repo when safe (no force/merge), report the commit hash, testing status, and final evidence.
 
-## Phạm vi và tiêu chí của đề
+## Scope and criteria of the assignment
 
-Dashboard kết quả trận/chuỗi thua và thứ hạng áp chót, feed realtime, CI GitHub Actions, Sentry RUM, Lighthouse a11y >=95, live URL. Dùng dataset seed công khai ghi rõ mô phỏng nếu không có nguồn trận thật; không khẳng định số liệu live/thật sai. Thêm cơ chế dữ liệu cập nhật trực tiếp giữa clients (Pusher/change streams hoặc SSE có lý do). Workflow chính root .github/workflows/ci.yml scope HW03 (nếu đã có thì tích hợp job không phá bài khác); npm ci với lockfile. CWV LCP/INP/CLS với đơn vị đúng (CLS unitless).
+Match result/losing streak dashboard and penultimate ranking, realtime feed, GitHub Actions CI, Sentry RUM, Lighthouse a11y >=95, live URL. Use public seed dataset clearly marked as simulated if no real match source; do not claim live/real data is incorrect. Add a mechanism for live data updates between clients (Pusher/change streams or SSE with justification). Main workflow at root .github/workflows/ci.yml scoped to HW03 (if it already exists, integrate the job without breaking other assignments); npm ci with lockfile. CWV LCP/INP/CLS with correct units (CLS unitless).
 
-## Quy tắc thực thi bắt buộc (áp dụng cho cả 12 task)
+## Mandatory execution rules (applies to all 12 tasks)
 
-- Repo duy nhất: `https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`. Root local theo tên người dùng: `lab06 24520211 hw`. Kiểm tra `git rev-parse --show-toplevel`, `git remote -v`, `git status --short` và nhánh trước khi làm; không init repo khác, không tạo nested Git, không clone hoặc sao chép source Lab cũ, Exercise cũ hay bài HW/Bonus khác. Tự viết mới toàn bộ module cần thiết trong bài này.
-- Chỉ sửa thư mục bài hiện tại và các file dùng chung ở root cần thiết. Giữ nguyên công việc/commit của người dùng và bài khác. Không reset, rebase, force-push, amend, squash, xóa dữ liệu hoặc ghi đè tài liệu dùng chung. Không tự ý đổi remote. Nếu có thay đổi chưa commit của người dùng xung đột, dừng và hỏi.
-- Mỗi bài độc lập, có package/config, lockfile thích hợp và hướng dẫn chạy ở root README. Dùng React 19/createRoot, TS strict (không any để né lỗi), Zod, Express 5/Mongoose 8 khi thuộc phạm vi; kiểm tra phiên bản package và API thực tế trước khi cài. Không dùng API deprecated/giả; nếu phiên bản ghi trong slide không khả dụng hoặc xung đột, ghi bằng chứng và xin chấp thuận phương án tương thích nếu thay đổi yêu cầu chấm. Không tắt strict, không bỏ test, không giả kết quả.
-- Chỉ **một `README.md` và một `AI_FAILURE_AUDIT.md` ở root** cho cả 8 bài. Tạo nếu chưa có, nếu có thì thêm/cập nhật mục riêng theo ID bài, không ghi đè mục khác. README gồm kiến trúc, thao tác setup/run/test, biến môi trường (không giá trị bí mật), kết quả thật, đường dẫn 2 evidence, deploy URL khi đề yêu cầu, và hạn chế. Audit chỉ ghi lỗi AI thực tế: ngày, prompt, output sai, nguyên nhân, cách sửa và commit/test xác minh; không bịa lỗi để đủ số lượng. Nếu chưa gặp lỗi, ghi rõ chưa ghi nhận lỗi, không coi đó là bằng chứng audit giả.
-- Dùng `AGENTS.md` chung tại root nếu đề/governance yêu cầu (tạo nếu chưa có; bổ sung quy tắc theo bài); không nhân bản README/audit trong thư mục con. Có `.env.example` không chứa bí mật tại cấu hình từng app nếu cần; gitignore `.env`, credentials, node_modules, build/cache. Không dùng secret trong bundle, ảnh, log, commit, URL. Không yêu cầu user gửi key qua chat; dùng local env/secret store và chỉ hỏi khi cần thao tác cấu hình. Giới hạn upload, auth, schema, agent approval theo đề.
-- Từng task là một **đơn vị công việc thực sự** và tương ứng **chính xác một commit**, tổng 12 commit (bao gồm docs/test/evidence, không tính lịch sử bài khác). Không commit rỗng hoặc chia giả; không merge commit phát sinh để đạt số lượng. Ghi lại HEAD xuất phát; nếu task đã được thực hiện trước đó, kiểm tra log và trạng thái, tiếp tục đúng commit chưa hoàn tất, không lặp. Chỉ stage path/file thuộc task; kiểm tra diff và test phù hợp, cập nhật ngay ô checklist `[x]` cùng kết quả chạy thật (lệnh + pass/fail/blocked, không điền hash của chính commit đó trước khi commit), rồi commit với message đã chỉ định. Sau commit, kiểm tra số commit và ghi hash ở báo cáo cuối hoặc ở task kế tiếp, không tạo commit thứ 13 chỉ để thêm hash. **Không đánh dấu Done nếu acceptance chưa đạt.**
-- Cần xác nhận những tiêu chí tích hợp/QA cần credentials bằng chạy thật. Test fixture/mocks được phép cho unit/E2E tự động nếu được ghi rõ, không thay thế demo dịch vụ thật khi yêu cầu. Dừng nếu thiếu credential hoặc thao tác account/deploy cần user; không tự bịa live URL, Lighthouse, Sentry, CI run, approval, ảnh hay log. Tối thiểu kiểm tra clean build, typecheck, lint, tests liên quan; với task đầu tiên chưa có đủ pipeline dùng kiểm thử phù hợp.
-- Chỉ **2 ảnh screenshot evidence thực tế cho bài này**, lưu đúng `evidence/01.png` và `evidence/02.png` bên trong thư mục bài. Chụp giao diện/terminal/GitHub trạng thái thực sự, không dùng ảnh dựng hoặc sửa kết quả. Dùng terminal/dashboard có thể hiển thị nhiều kiểm tra trên một screenshot, không lộ bí mật. Không lưu thêm screenshot test artifact vào Git. Có thể lưu log/test report dạng text hoặc link CI nếu cần chứng minh tiêu chí còn lại.
-- Work tuần tự từng task; tuyệt đối không chạy cả 8 bài cùng lúc. Sau task 12, xác minh 12 commit của riêng bài, 2 PNG, checklist đủ 12, README/audit root giữ nội dung bài khác, working tree sạch đối với phạm vi bài. Báo lại hash 12 commit + pass/fail, 2 đường dẫn ảnh, live URL nếu có, blocker. Không push khi remote/branch chưa xác nhận hoặc bị conflict; nếu push được ủy quyền từ prompt, push nhánh đang làm bình thường (không force). GitHub Actions ưu tiên chạy qua PR/push thật; không tự merge PR. Nếu phải kiểm tra CI trước task 12, push các commit đã có lên đúng nhánh an toàn, rồi xác minh commit cuối sau khi push; nếu fail, báo blocker thay vì thêm commit ngoài 12 hoặc sửa lịch sử.
+- Single repo: `https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`. Local root by username: `lab06 24520211 hw`. Check `git rev-parse --show-toplevel`, `git remote -v`, `git status --short` and branch before starting; do not init another repo, do not create nested Git, do not clone or copy source code from old Labs, old Exercises, or other HW/Bonus assignments. Self-write all necessary modules for this assignment from scratch.
+- Only modify the current assignment folder and necessary shared root files. Preserve user's work/commits and other assignments. Do not reset, rebase, force-push, amend, squash, delete data, or overwrite shared documentation. Do not arbitrarily change the remote. If there are uncommitted user changes causing conflicts, stop and ask.
+- Each exercise is independent, has an appropriate package/config, lockfile, and running instructions at the root README. Use React 19/createRoot, TS strict (no 'any' to evade errors), Zod, Express 5/Mongoose 8 when applicable; check package versions and actual APIs before installing. Do not use deprecated/fake APIs; if the version stated in the slide is unavailable or conflicts, record the evidence and request approval for a compatible approach if it changes the grading requirements. Do not disable strict mode, do not omit tests, do not fake results.
+- Only **one `README.md` and one `AI_FAILURE_AUDIT.md` at the root** for all 8 exercises. Create them if they do not exist, if they do, add/update a dedicated section by exercise ID, do not overwrite other sections. The README includes architecture, setup/run/test operations, environment variables (no secret values), real results, paths to 2 evidences, deploy URL when requested by the prompt, and limitations. The audit only records actual AI errors: date, prompt, incorrect output, cause, fix, and verifying commit/test; do not fabricate errors to meet a quota. If no errors have been encountered, state clearly that no errors have been recorded, do not consider this as fake audit evidence.
+- Use a shared `AGENTS.md` at the root if required by the prompt/governance (create if not exists; add task-specific rules); do not duplicate README/audit in subdirectories. Have a secret-free `.env.example` in individual app configurations if needed; gitignore `.env`, credentials, node_modules, build/cache. Do not use secrets in bundles, images, logs, commits, URLs. Do not ask users to send keys via chat; use local env/secret store and only ask when configuration actions are needed. Limit upload, auth, schema, agent approval according to the prompt.
+- Each task is a **true unit of work** and corresponds to **exactly one commit**, totaling 12 commits (including docs/test/evidence, excluding history from other assignments). No empty or fake-split commits; no generated merge commits just to reach the count. Record the starting HEAD; if a task was previously done, check logs and status, continue from the exact uncompleted commit, do not repeat. Only stage paths/files belonging to the task; check appropriate diff and tests, immediately update the `[x]` checklist cell with the actual run results (command + pass/fail/blocked, do not fill in the hash of the commit itself before committing), then commit with the specified message. After committing, check the commit count and record the hash in the final report or the next task, do not create a 13th commit just to add a hash. **Do not mark as Done if acceptance criteria are not met.**
+- Need to confirm integration/QA criteria requiring credentials by running live. Test fixtures/mocks are allowed for automated unit/E2E if documented, but do not replace live service demos when requested. Stop if credentials are missing or account/deploy actions require the user; do not fabricate live URLs, Lighthouse, Sentry, CI runs, approvals, images, or logs. At a minimum, check clean build, typecheck, lint, and related tests; for the first task without a complete pipeline, use appropriate testing.
+- Only **2 actual screenshot evidences for this task**, saved correctly as `evidence/01.png` and `evidence/02.png` inside the task directory. Capture actual UI/terminal/GitHub states, do not use staged images or modified results. Use a terminal/dashboard that can display multiple checks in a single screenshot without exposing secrets. Do not save additional test artifact screenshots to Git. Text-based logs/test reports or CI links can be saved if needed to prove remaining criteria.
+- Work sequentially on each task; absolutely do not run all 8 assignments at once. After task 12, verify the 12 assignment-specific commits, 2 PNGs, checklist with all 12 completed, root README/audit keeping other assignments' content, and a clean working tree regarding the assignment's scope. Report back the 12 commit hashes + pass/fail status, 2 image paths, live URL if applicable, and blockers. Do not push if the remote/branch is unconfirmed or has conflicts; if pushing is authorized by the prompt, push the current working branch normally (no force). GitHub Actions prioritize running via actual PR/push; do not auto-merge PRs. If CI must be checked before task 12, push existing commits to the correct safe branch, then verify the final commit after pushing; if it fails, report a blocker instead of adding commits outside the 12 or modifying history.
 
 
 ## Checklist 12 task / 12 commit
 
-Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới task trước khi commit.
+Each task line is one commit; add actual results under the task before committing.
 
-- [x] **HW03-01 — Khởi tạo app tracker mới**
-  - Công việc: React 19 TS strict, Zod, API/data layer nếu cần, scripts và lockfile, env example, giao diện responsive.
-  - Acceptance / verify: Build/typecheck ban đầu pass.
+- [x] **HW03-01 — Initialize new tracker app**
+  - Tasks: React 19 TS strict, Zod, API/data layer if needed, scripts and lockfile, env example, responsive UI.
+  - Acceptance / verify: Initial build/typecheck passes.
   - Commit: `chore(hw03): 01 bootstrap`
-  - Kết quả thực tế: PASS — npm.cmd run typecheck, npm.cmd run build and npm.cmd run lint. Fresh React 19.3.1, Vite 8.4.5, strict TS, Zod and Express 5 with independent lockfile; npm audit 0 vulnerabilities. Responsive shell and compiled health/static server. Starting HEAD 8dab713.
+  - Actual results: PASS — npm.cmd run typecheck, npm.cmd run build and npm.cmd run lint. Fresh React 19.3.1, Vite 8.4.5, strict TS, Zod and Express 5 with independent lockfile; npm audit 0 vulnerabilities. Responsive shell and compiled health/static server. Starting HEAD 8dab713.
 
 
 
-- [ ] **HW03-02 — Model trận đấu, thứ hạng, reaction**
-  - Công việc: Schemas Match (id/date/status/score), Standings, Reaction, seed dữ liệu mô phỏng có nhãn; sort thời gian, tie handling, data persistence.
+- [x] **HW03-02 — Match model, standings, reaction**
+  - Tasks: Schemas Match (id/date/status/score), Standings, Reaction, labeled simulated data seeding; time sorting, tie handling, data persistence.
   - Acceptance / verify: Zod reject invalid score/status, seed reproducible.
   - Commit: `feat(hw03): 02 models`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: PASS — strict typecheck, lint and models.test.ts 1/1: reproducible labeled seed, invalid score/status rejection, chronological stable dedup and file-store reload persistence. Serialized updates and atomic file replacement. No real match data claimed.
 
 
 
-- [ ] **HW03-03 — Logic chuỗi thua**
-  - Công việc: Pure typed calc newest-final-match consecutive losses; draw/win reset, pending/postponed excluded, no duplicates, empty/out-of-order.
-  - Acceptance / verify: Vitest edge regression tất cả tình huống.
+- [ ] **HW03-03 — Losing streak logic**
+  - Tasks: Pure typed calc newest-final-match consecutive losses; draw/win reset, pending/postponed excluded, no duplicates, empty/out-of-order.
+  - Acceptance / verify: Vitest edge regression for all scenarios.
   - Commit: `feat(hw03): 03 streak`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented.
 
 
 
 - [ ] **HW03-04 — Logic standings và delta**
-  - Công việc: Tính thứ hạng/điểm theo quy tắc xác định, position delta và second-from-bottom theo league size; tie quy tắc có tài liệu.
-  - Acceptance / verify: Tests thay đổi rank, n<2, tie, invalid data.
+  - Tasks: Calculate rankings/points according to defined rules, position delta and second-from-bottom by league size; documented tie rules.
+  - Acceptance / verify: Tests for rank change, n<2, ties, invalid data.
   - Commit: `feat(hw03): 04 standings`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented.
 
 
 
 - [ ] **HW03-05 — UI tracker**
-  - Công việc: Streak card, bảng xếp hạng, rank changes, trạng thái loading/empty/error, accessible table/keyboard, biểu đồ nếu cần.
+  - Tasks: Streak card, standings table, rank changes, loading/empty/error states, accessible table/keyboard, charts if needed.
   - Acceptance / verify: Dashboard responsive, screen reader labels, stable keys.
   - Commit: `feat(hw03): 05 dashboard`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented.
 
 
 
-- [ ] **HW03-06 — Feed phản ứng trận đấu realtime**
-  - Công việc: Reaction stories, server/data update, subscribe/unsubscribe, dedup và reconnect, ghi rõ data source/seed.
-  - Acceptance / verify: Hai client cập nhật cùng event, không trùng/console warnings.
+- [ ] **HW03-06 — Real-time match reaction feed**
+  - Tasks: Reaction stories, server/data update, subscribe/unsubscribe, dedup and reconnect, clearly state data source/seed.
+  - Acceptance / verify: Two clients update with the same event, no duplicates/console warnings.
   - Commit: `feat(hw03): 06 reaction-feed`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented.
 
 
 
 - [ ] **HW03-07 — Observability Sentry**
-  - Công việc: @sentry/react browserTracingIntegration, error boundary, CWV LCP INP CLS, lọc PII, DSN env, test event riêng, sampling rationale.
-  - Acceptance / verify: Sentry nhận lỗi test và metric thực tế khi có DSN; không fake/không leak.
+  - Tasks: @sentry/react browserTracingIntegration, error boundary, CWV LCP INP CLS, PII filtering, DSN env, separate test event, sampling rationale.
+  - Acceptance / verify: Sentry receives test errors and actual metrics when DSN is provided; no fake/no leak.
   - Commit: `feat(hw03): 07 sentry`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
 - [ ] **HW03-08 — Vitest regression suite**
-  - Công việc: Test logic streak/standing, validation, network error, error boundary và update race; strict types.
+  - Tasks: Test streak/standing logic, validation, network error, error boundary and update race; strict types.
   - Acceptance / verify: npm test/typecheck/lint pass.
   - Commit: `test(hw03): 08 unit-tests`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
 - [ ] **HW03-09 — Playwright và Lighthouse**
-  - Công việc: E2E streak edge & reaction update, keyboard/accessible name; đo Lighthouse a11y >=95 trên route chính bằng browser thật.
-  - Acceptance / verify: E2E pass, lưu report text/JSON nếu cần và điểm đo thật.
+  - Tasks: E2E streak edge & reaction update, keyboard/accessible name; measure Lighthouse a11y >=95 on main routes using a real browser.
+  - Acceptance / verify: E2E passes, save text/JSON report if needed and actual measurement score.
   - Commit: `feat(hw03): 09 e2e-a11y`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
 - [ ] **HW03-10 — GitHub Actions quality gate**
-  - Công việc: Workflow root ci.yml push/pull_request, npm ci, typecheck, ESLint, Vitest, install playwright --with-deps, headless E2E/build; dùng working directory/cache lock đúng.
-  - Acceptance / verify: Local pipeline pass; trigger GitHub Actions thật khi remote được phép, không tạo green giả.
+  - Tasks: Root workflow ci.yml push/pull_request, npm ci, typecheck, ESLint, Vitest, install playwright --with-deps, headless E2E/build; use correct working directory/cache lock.
+  - Acceptance / verify: Local pipeline passes; trigger real GitHub Actions when remote is permitted, no fake green.
   - Commit: `ci(hw03): 10 ci`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
 - [ ] **HW03-11 — Deploy production/staging**
-  - Công việc: Triển khai live URL bằng host hợp lệ, cấu hình secret/provider, Sentry live verification, smoke test deployed app; không dead URL.
-  - Acceptance / verify: URL truy cập được, smoke + actual telemetry; nếu chưa có key/host thì blocker.
+  - Tasks: Deploy live URL using a valid host, configure secrets/providers, Sentry live verification, smoke test deployed app; no dead URLs.
+  - Acceptance / verify: URL is accessible, smoke + actual telemetry; if keys/host are missing, it's a blocker.
   - Commit: `feat(hw03): 11 deploy`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
 - [ ] **HW03-12 — Final verification và 2 evidence**
-  - Công việc: Chụp 2 ảnh như định nghĩa, root README/audit/AGENTS, link CI/Sentry/Lighthouse và live URL.
-  - Acceptance / verify: 12 task đủ, tất cả quality gates pass thật, 2 PNG.
+  - Tasks: Capture 2 images as defined, root README/audit/AGENTS, link CI/Sentry/Lighthouse and live URL.
+  - Acceptance / verify: 12 tasks complete, all quality gates pass genuinely, 2 PNGs.
   - Commit: `docs(hw03): 12 delivery`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Actual result: Not implemented yet.
 
 
 
-## Hai screenshot evidence (không thêm ảnh thứ ba)
+## Two screenshot pieces of evidence (no third image)
 
-- HW03/evidence/01.png — Dashboard đã deploy hoặc live staging, streak/standing delta và feed; thể hiện live URL không chứa secret.
+- HW03/evidence/01.png — Deployed or live staging dashboard, streak/standing delta and feed; demonstrating a live URL free of secrets.
 
-- HW03/evidence/02.png — Kết quả verification thật: CI GitHub Actions + Playwright/Vitest, Lighthouse accessibility >=95, Sentry telemetry; ưu tiên terminal tổng hợp kết quả có nguồn/run link, các link/log còn lại trong README.
+- HW03/evidence/02.png — Real verification results: GitHub Actions CI + Playwright/Vitest, Lighthouse accessibility >=95, Sentry telemetry; prioritize a summary terminal output with source/run links, with remaining links/logs in the README.
 
 ## Báo cáo sau khi hoàn thành
 
-- Số commit riêng bài: 12; cung cấp danh sách 12 hash + message.
+- Number of commits specific to this assignment: 12; provide a list of 12 hashes + messages.
 
-- Checklist: 12/12 khi thật sự đạt; liệt kê blocker nếu chưa đạt.
+- Checklist: 12/12 when truly achieved; list blockers if not achieved.
 
-- Kiểm thử: lệnh chính xác, kết quả thật và link CI/deployed URL nếu áp dụng.
+- Testing: exact commands, real results, and CI/deployed URL links if applicable.
 
-- Evidence: đúng hai PNG đã nêu, không lộ secret.
+- Evidence: exactly the two specified PNGs, without exposing secrets.
 
-- README.md và AI_FAILURE_AUDIT.md: cập nhật mục bài tại root (không tạo bản riêng).
+- README.md and AI_FAILURE_AUDIT.md: update the assignment section at the root (do not create separate copies).

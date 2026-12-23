@@ -1,0 +1,3 @@
+import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';import {join,resolve,basename} from 'node:path';import {tmpdir} from 'node:os';
+export async function testWorkspace(){const root=await mkdtemp(join(tmpdir(),'hw02-fixture-'));await mkdir(join(root,'fixture'));await writeFile(join(root,'fixture/broken.html'),await readFile('fixture/broken.html'));await writeFile(join(root,'fixture/good.html'),await readFile('fixture/good.html'));return root;}
+export async function removeTestWorkspace(root:string){const target=resolve(root);if(!target.startsWith(resolve(tmpdir())+ '\\')||!basename(target).startsWith('hw02-'))throw new Error('Cleanup path denied');await rm(target,{recursive:true,force:true});}

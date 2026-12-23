@@ -69,11 +69,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-06 — Tool propose_a11y_patch**
+- [x] **HW02-06 — Tool propose_a11y_patch**
   - Công việc: Sinh unified diff cho lỗi xác định; không tự ghi khi chỉ preview; apply được kiểm soát vào path allowlist, kiểm tra diff/hashes, chống traversal, đánh dấu mutating.
   - Acceptance / verify: Test preview không đổi disk, apply được phê duyệt sửa đúng fixture, path ngoài bị chặn.
   - Commit: `feat(hw02): 06 patch-tool`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/patch.test.ts (2/2). Preview is read-only unified diff; default apply denied; controlled approved fixture applies exact checked bytes once. Unknown/stale proposal and outside path denied. File identity and before/after hashes checked.
 
 
 

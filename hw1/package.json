@@ -15,7 +15,9 @@
         "test:auth:live": "tsx tests/live-auth.ts",
         "test:e2e": "playwright test",
         "test:upload:live": "playwright test --config playwright.live.config.ts live-upload.spec.ts",
-        "check:secrets": "tsx scripts/check-secrets.ts"
+        "check:secrets": "tsx scripts/check-secrets.ts",
+        "verify:final": "tsx scripts/verify-final.ts",
+        "evidence": "tsx scripts/capture-evidence.ts"
     },
     "dependencies": {
         "cloudinary": "^2.12.0",

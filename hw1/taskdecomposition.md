@@ -2,11 +2,11 @@
 
 **Nguồn:** Lab 6 Web (1).pdf, slide 19, 30; tham chiếu 3, 9, 12, 23–25, 29, 33–34.
 
-**Thư mục:** `HW01/` trong repo chung; file này đặt tại `HW01/taskdecomposition.md`.
+**Thư mục:** `hw1/` trong repo chung; file này đặt tại `hw1/taskdecomposition.md`.
 
 ## Prompt gửi Codex (copy nguyên câu)
 
-Đọc kỹ HW01/taskdecomposition.md (nếu đang ở trong thư mục HW01 thì đọc taskdecomposition.md) rồi thực hiện DUY NHẤT bài HW01 – Media Social Platform theo thứ tự cả 12 task; tự viết mới toàn bộ code, bám slide và acceptance, cập nhật checkbox/kết quả ngay khi hoàn thành mỗi task rồi tạo đúng 1 commit theo message tương ứng (tổng đúng 12), chỉ chụp đúng 2 screenshot thật, dùng README.md/AI_FAILURE_AUDIT.md/AGENTS.md chung ở repo root, không sửa bài khác; kiểm thử thực tế và báo blocker nếu thiếu quyền/key thay vì giả lập kết quả, push bình thường đúng nhánh của repo https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW khi an toàn (không force/merge), báo hash, kiểm thử và bằng chứng cuối.
+Đọc kỹ hw1/taskdecomposition.md (nếu đang ở trong thư mục hw1 thì đọc taskdecomposition.md) rồi thực hiện DUY NHẤT bài HW01 – Media Social Platform theo thứ tự cả 12 task; tự viết mới toàn bộ code, bám slide và acceptance, cập nhật checkbox/kết quả ngay khi hoàn thành mỗi task rồi tạo đúng 1 commit theo message tương ứng (tổng đúng 12), chỉ chụp đúng 2 screenshot thật, dùng README.md/AI_FAILURE_AUDIT.md/AGENTS.md chung ở repo root, không sửa bài khác; kiểm thử thực tế và báo blocker nếu thiếu quyền/key thay vì giả lập kết quả, push bình thường đúng nhánh của repo https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW khi an toàn (không force/merge), báo hash, kiểm thử và bằng chứng cuối.
 
 > User-authorized path override (2026-12-24): use actual directory `hw1/` throughout; never rename user directories. Git root initialization on main and origin setup were explicitly authorized; no separate init commit.
 
@@ -121,19 +121,19 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-12 — Hoàn thiện evidence và tài liệu**
+- [x] **HW01-12 — Hoàn thiện evidence và tài liệu**
   - Công việc: Chụp đúng 2 ảnh, cập nhật root README/audit/AGENTS, checklist, lệnh và caveat; chạy verify cuối.
   - Acceptance / verify: 12 task đủ, 2 ảnh thật, không file README/audit con.
   - Commit: `docs(hw01): 12 delivery`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd ci; npm.cmd run verify:final (8/8 commands, 37 Vitest tests, 5 controlled Playwright tests, real auth and real Cloudinary/Mongo/Pusher two-client test); npm.cmd run typecheck + lint after evidence harness fix; npm.cmd run evidence PASS, exactly 01.png/02.png captured and visually inspected. Actual probes: 200/201/401/400/400; 3 deltas -> 1 card, 0 extra reads, persisted reload, clean success console. npm.cmd run check:secrets PASS (61 scoped paths + bundle). Root docs updated, no child README/audit. Pusher StrictMode console fix and real regression included. Commit count 11 before this delivery commit; no extra initialization commit.
 
 
 
 ## Hai screenshot evidence (không thêm ảnh thứ ba)
 
-- HW01/evidence/01.png — Newsfeed thật sau login: Stories, post card, ảnh đã upload; minh họa realtime/dedup hoặc trạng thái đăng bài.
+- hw1/evidence/01.png — Newsfeed thật sau login: Stories, post card, ảnh đã upload; minh họa realtime/dedup hoặc trạng thái đăng bài.
 
-- HW01/evidence/02.png — Terminal/browser DevTools không lộ key: kiểm thử sign/upload/auth (401, invalid/oversize 400), realtime/dedup, typecheck/test pass.
+- hw1/evidence/02.png — Terminal/browser DevTools không lộ key: kiểm thử sign/upload/auth (401, invalid/oversize 400), realtime/dedup, typecheck/test pass.
 
 ## Báo cáo sau khi hoàn thành
 

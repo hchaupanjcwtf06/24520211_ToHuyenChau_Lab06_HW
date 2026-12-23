@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-23T17:53:22.150Z",
+  "cloudinaryHttp": 200,
+  "postHttp": 201,
+  "unauth": 401,
+  "invalid": 400,
+  "oversize": 400,
+  "receivedDeltas": 3,
+  "observerCards": 1,
+  "additionalFeedReads": 0,
+  "persistedAfterReload": true,
+  "successfulAppConsoleErrors": 0
+}

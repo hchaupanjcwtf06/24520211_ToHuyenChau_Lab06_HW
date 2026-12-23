@@ -1,33 +1,68 @@
 # Lab06 homework
 
-## HW01 — Media Social Platform
+Official directories: `hw1`, `hw2`, `hw3`, `bonus1`, `bonus2`, `bonus3`, `bonus4`, `mini_prj`. Actual directory names override examples in specifications. Only HW1 was implemented in this session; other exercises are untouched. Shared rules are in root `AGENTS.md` and actual AI failures in root `AI_FAILURE_AUDIT.md`.
 
-New independent React 19/Vite application and Express 5 API in `hw1/`. TypeScript is strict. Shared Zod contracts live in `shared/`; server code is excluded from the browser entry graph.
+## HW1 — Media Social Platform
 
-Run from `HW01`: `npm.cmd ci`, `npm.cmd run dev` (web 5173), and `npm.cmd run server` (API 3007). Copy `.env.example` to ignored `.env` and configure local services; never commit credentials. `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test`, and `npm.cmd run build` are verification commands.
+Common Ground is a responsive photo feed with curated demo Stories, Firebase login/logout, signed direct Cloudinary uploads, persisted posts, optimistic publication and Pusher insert deltas. All application modules were written anew. Only existing local service configuration was reused from the ignored, read-only `Lab06_24520211/` reference; no reference source or credentials are committed.
 
-Starting HEAD: unborn branch `main`; Git initialization and origin setup were explicitly authorized. No separate initialization commit. Implementation and integration results are recorded per task in `hw1/taskdecomposition.md`.
+React 19/createRoot and Vite render the browser app. Strict TypeScript and shared Zod request/response contracts cover both apps. Express 5 verifies Firebase ID tokens, signs uploads, validates Cloudinary metadata and writes URL-only posts using Mongoose 8. A single MongoDB connection and newest-first/author/idempotency indexes support feed reads and retries. `clientMutationId` is scoped to verified UID; pending cards reconcile with canonical responses or events, and failed requests preserve the draft for retry.
 
-Environment: API port/origin, MongoDB URI, Firebase project and Admin credentials path; public Firebase browser config; Cloudinary cloud/key/secret; Pusher app/key/secret/cluster and public browser key/cluster. See the example for exact names. Only VITE_ values may enter the browser bundle.
+Browser file bytes travel directly to Cloudinary using native FormData/XHR, with progress, cancellation, network/provider errors and handler cleanup. The backend never proxies media. The server-selected author folder, random public ID, no-overwrite setting and allowed formats are signed; callers cannot select signing parameters.
 
-Delivery evidence and live verification: pending; no screenshot or service success claimed.
+### Setup and run
 
-Task 01: typecheck, lint, bootstrap HTTP test (1/1), production build passed on 2026-12-24. Gitignore checks confirm local env, reference directory, service-account JSON and private-key patterns are ignored. Official path is hw1/.
+Use Node 24+ and npm on Windows. From the repository root:
 
-Dependency limitation (task 02): npm audit reports 2 critical entries through MongoDB driver bundled with required Mongoose 8.24.15; suggested major upgrade to Mongoose 9 is outside the specification and has not been applied. Local MongoDB uses a loopback mongodb:// URI; no claim of general production safety.
+```powershell
+cd hw1
+npm.cmd ci
+Copy-Item .env.example .env
+# Configure the local .env without committing it.
+npm.cmd run dev
+```
 
-Task 03 is in progress, uncommitted: npm.cmd run typecheck and npm.cmd run lint passed; npm.cmd test -- tests/auth.test.ts passed 3/3 with controlled token verifiers. npm.cmd run test:auth:live reached real email/password sign-in and failed auth/operation-not-allowed; temporary Firebase account creation and cleanup succeeded. User must enable Firebase Authentication > Sign-in method > Email/Password in the configured project before sequential work can continue. No live login/logout success claimed. Completed commits: 45c4631 (01), 7587c1c (02); no screenshots or push yet.
+In a second terminal, from `hw1`, run `npm.cmd run server`. Browser: `http://127.0.0.1:5173`; API: `http://127.0.0.1:3007`. Vite proxies `/api` to the API. Start your MongoDB service and use a dedicated database (the verified local configuration uses `mongodb://127.0.0.1:27017/hw01`). Firebase Authentication Email/Password must be enabled and an existing account must be available for normal login. `GOOGLE_APPLICATION_CREDENTIALS` must point to a local Admin service-account file outside Git. `.env` and the reference tree are ignored.
 
-Firebase implementation references: https://firebase.google.com/docs/auth/web/password-auth and https://firebase.google.com/docs/auth/admin/verify-id-tokens .
+| Environment variables | Purpose |
+| --- | --- |
+| `PORT`, `WEB_ORIGIN` | API port and exact allowed browser origin |
+| `MONGODB_URI` | Dedicated MongoDB database |
+| `FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` | Server Admin verification; private file path |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Public modular Firebase browser configuration |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Server upload signing and resource validation; secret stays server-side |
+| `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_SECRET`, `PUSHER_CLUSTER` | Server Pusher publication |
+| `VITE_PUSHER_KEY`, `VITE_PUSHER_CLUSTER` | Public browser subscription configuration |
 
-Task 03 blocker resolved after user enabled Email/Password: npm.cmd run test:auth:live PASS (real login, Admin verification, logout/listener cleanup; temporary account deleted). Shared AGENTS now records the user workflow override for all 8 exercises; only HW1 is being implemented.
+Only `VITE_` configuration enters the browser bundle. Never put a private key, Admin credential or API secret in a `VITE_` variable.
 
-Upload policy: signing accepts only JPEG/PNG/WebP and a positive integer size <= 5 MiB. Cloudinary signatures use server-selected folder/public ID, no overwrite, allowed_formats=jpg,png,webp, SHA-256 and provider timestamp validity 3600 seconds. This does not bind the file bytes or guarantee provider enforcement of the declared size. Provider-level 5 MiB enforcement remains unverified; persisted uploads will be checked against provider metadata. Source: https://cloudinary.com/documentation/authentication_signatures .
+### Verification and evidence
 
-Task 06: real Edge browser Firebase login, native FormData/XHR upload directly to Cloudinary and logout passed (npm.cmd run test:upload:live). Test account and uploaded provider asset cleaned up. Deterministic upload tests cover size/MIME, HTTP failures, trusted URL, progress, network failure, abort and handler cleanup (7 tests).
+Run from `hw1`:
 
-Task 07: real browser signed upload + authenticated post + MongoDB persistence + reload passed (npm.cmd run test:upload:live). Server verifies Cloudinary metadata, size, format and exact canonical URL in the token UID folder before persisting URL-only post data. Newest-first limit 100; unique authorUid/clientMutationId index supports idempotent retries. Temporary account, provider asset and only that account's test posts are cleaned up.
+```powershell
+npm.cmd run verify
+npm.cmd run verify:final
+```
 
-Realtime uses an explicit application event adapter: after a new MongoDB insert through the API, the server publishes the canonical post to Pusher channel hw1-feed/event post:created. This does not watch direct database writes and is not a durable outbox. Publication failure does not roll back a saved post; reload recovers missed events. Browser validates deltas with Zod, reconciles pending IDs, deduplicates canonical IDs, and removes listeners/unsubscribes/disconnects on cleanup. Reference: https://pusher.com/docs/channels/using_channels/events/ .
+`verify` runs strict typecheck, zero-warning lint, Vitest, controlled Playwright tests and a production build. Browser tests use installed Microsoft Edge (`channel: msedge`), with screenshot/video/trace capture disabled. `verify:final` additionally scans source/bundle secrets and runs real Firebase authentication and real browser upload/post/reload/two-client Pusher checks. Live checks require the configured services, create temporary test accounts/assets/posts and clean up only those resources. Service verification is separate from controlled fixtures; no fixture outcome substitutes for live success.
 
-Task 11: configured-origin CORS, Helmet headers, no-store API responses, sanitized malformed/oversize JSON and per-verified-UID 20/minute mutation limits implemented. Security/auth/sign/posts/realtime regression set: 19/19; axe WCAG A/AA desktop and mobile: zero violations. Build and npm.cmd run check:secrets passed. Dependency audit still reports the documented 2 critical Mongoose/MongoDB entries; provider-level 5 MiB upload cap remains unverified (client/API and persisted provider metadata enforce it).
+Deterministic browser fixtures explicitly replace Firebase/Pusher modules and signing/provider/API responses in tests only. They cover keyboard dialog focus, mobile overflow, invalid/oversize files, failed feed/retry, failed signing, pending/rollback, retry identity and duplicate clicks. Axe checks WCAG A/AA rules at 1440px and 390px. Unit/API tests cover schemas, indexes, 400/401/403/413/429 statuses, error sanitization, progress/abort/cleanup and delta reconciliation/teardown.
+
+Final verification on 2026-12-24: PASS — clean npm ci, all 8 final commands, 37 Vitest tests, 5 controlled Playwright tests, real Firebase login/logout, direct browser Cloudinary upload, MongoDB reload persistence and two-client Pusher checks. Typecheck/lint also passed after the evidence-harness readiness correction. Exact command output is stored in [`hw1/evidence/verification.txt`](hw1/evidence/verification.txt).
+
+Exactly two real screenshots are required: [`01.png`](hw1/evidence/01.png), a real signed-in feed after direct upload and publication, and [`02.png`](hw1/evidence/02.png), actual browser DevTools displaying measured API statuses/live metrics and process exit codes. `scripts/capture-evidence.ts` reads actual final verification results, exercises real services, captures those two views, never overwrites an existing screenshot, and can resume only the missing second view after fresh live validation. Numeric live metrics are saved in `hw1/evidence/live-results.json`. No hosted deployment or GitHub Actions run is claimed; neither is required by this task specification.
+
+### Security and limitations
+
+- Mutations require verified Firebase Bearer identity. CORS allows only `WEB_ORIGIN`; Helmet/no-store headers, JSON size limits, strict input schemas and per-UID 20/minute mutation limits are active. Public feed data is intentionally public. Rate limits are in-memory per API process.
+- JPEG/PNG/WebP up to 5 MiB are checked in the browser and signing API; provider metadata is checked again before a post is persisted. Cloudinary signatures have the documented 3600-second timestamp window, not a custom short-lived grant. Provider-level enforcement of the 5 MiB limit has **not** been verified; the signature does not bind uploaded bytes to the declared size. Over-policy assets cannot become persisted posts through this API.
+- Realtime uses an explicit application event adapter after successful API inserts, rather than MongoDB Change Streams. Direct database writes do not publish. This is not a durable outbox: a failed Pusher publication leaves the post saved; reload recovers missed events. Each event updates local state without a full feed refetch. Cleanup unbinds listeners, unsubscribes and disconnects.
+- Dependency audit reports **2 critical entries** through the MongoDB driver bundled with required Mongoose 8.24.15. npm proposes upgrading to Mongoose 9; that major-version change was not authorized or silently applied. The verified connection is local loopback, but no general production-security claim is made.
+- Stories and photographic content are neutral demo material, not allegations about real people. Stories are curated examples, not a separate story-publishing feature.
+
+Starting HEAD was unborn `main`; root Git initialization and origin setup were explicitly authorized. There is no separate initialization commit. The checklist records one commit per completed task with the exact required message. All 12 hashes are reported after the delivery commit so its own hash is not invented in advance.
+
+Implementation references: [Firebase password auth](https://firebase.google.com/docs/auth/web/password-auth), [Firebase Admin verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [Cloudinary signatures](https://cloudinary.com/documentation/authentication_signatures), [Pusher events](https://pusher.com/docs/channels/using_channels/events/).
+
+Delivery evidence was visually inspected: Cloudinary HTTP 200, post HTTP 201, unauthorized 401, invalid MIME and oversize 400, three received deltas deduplicated to one observer card, zero additional feed reads, persisted after reload and zero successful-app console errors. Both screenshots are genuine browser captures; the first was retained after a later harness readiness failure, and only the missing DevTools view was captured on resume. Temporary live resources were cleaned up. No outstanding service-access blocker remains.

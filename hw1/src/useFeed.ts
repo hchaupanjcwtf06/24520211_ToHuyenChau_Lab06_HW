@@ -19,8 +19,14 @@ export function useFeed() {
     const key = import.meta.env.VITE_PUSHER_KEY as string | undefined;
     const cluster = import.meta.env.VITE_PUSHER_CLUSTER as string | undefined;
     if (!key || !cluster) return;
-    const client = new Pusher(key, { cluster, forceTLS: true });
-    return attachRealtime(client, post => setPosts(current => reconcile(current, post)), setLive);
+    // Defer opening the socket until after StrictMode's immediate cleanup/remount.
+    // Cleanup still cancels setup or fully disposes an established subscription.
+    let dispose: (() => void) | undefined;
+    const start = setTimeout(() => {
+      const client = new Pusher(key, { cluster, forceTLS: true });
+      dispose = attachRealtime(client, post => setPosts(current => reconcile(current, post)), setLive);
+    }, 0);
+    return () => { clearTimeout(start); dispose?.(); };
   }, []);
   useEffect(() => {
     const controller = new AbortController();

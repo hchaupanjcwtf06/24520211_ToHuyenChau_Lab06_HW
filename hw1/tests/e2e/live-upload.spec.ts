@@ -24,6 +24,9 @@ test.afterAll(async () => {
   if (api) await new Promise<void>(resolve => api.close(() => resolve()));
 });
 test('real Firebase, direct Cloudinary upload, Mongo persistence and two-client Pusher delta', async ({ page, browser }) => {
+  const appErrors: string[] = [];
+  page.on('pageerror', error => appErrors.push(error.message));
+  page.on('console', message => { if (['error', 'warning'].includes(message.type())) appErrors.push(message.text().replace(/\/app\/[^?]+/, '/app/[redacted]')); });
   const context = await browser.newContext(); const second = await context.newPage();
   let deltas = 0;
   second.on('websocket', socket => socket.on('framereceived', frame => { if (frame.payload.toString().includes('"event":"post:created"')) deltas++; }));
@@ -59,5 +62,6 @@ test('real Firebase, direct Cloudinary upload, Mongo persistence and two-client 
   await expect(page.getByRole('article').filter({ hasText: 'A fictional community garden moment.' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+  expect(appErrors).toEqual([]);
   await context.close();
 });

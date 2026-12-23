@@ -1,0 +1,98 @@
+HW1 final verification · 2026-12-23T17:50:09.463Z
+
+$ npm.cmd run typecheck
+
+> hw01-media-social-platform@1.0.0 typecheck
+> tsc --noEmit
+
+
+$ npm.cmd run lint
+
+> hw01-media-social-platform@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+$ npm.cmd run test
+
+> hw01-media-social-platform@1.0.0 test
+> vitest run --maxWorkers 2
+
+
+ RUN  v5.1.2 C:/Users/Windows/Documents/Lab06_24520211_HW/hw1
+
+
+ Test Files  9 passed (9)
+      Tests  37 passed (37)
+   Start at  00:50:25
+   Duration  6.68s (import 92%, tests 5%, transform 2%, worker 1%)
+
+    Isolate  9 workers spawned · ~185ms startup each (spawn + environment, per file)
+             at least ~646ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+$ npm.cmd run test:e2e
+
+> hw01-media-social-platform@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:13728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:8724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\accessibility.spec.ts:5:1 › WCAG A/AA checks on desktop and mobile feed (3.9s)
+  ok 2 tests\e2e\errors.spec.ts:4:1 › controlled fixture: oversize and disallowed file never request signing (3.0s)
+  ok 3 tests\e2e\errors.spec.ts:17:1 › controlled fixture: failed feed can retry and signing failure preserves draft (1.9s)
+  ok 4 tests\e2e\feed.spec.ts:4:1 › feed, stories, keyboard dialog and mobile layout (1.8s)
+  ok 5 tests\e2e\optimistic.spec.ts:4:1 › controlled service fixture: pending, rollback, retry and duplicate click (1.9s)
+
+  5 passed (16.9s)
+
+$ npm.cmd run build
+
+> hw01-media-social-platform@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.63 kB │ gzip:   0.44 kB
+dist/assets/index-B1Ql_u1X.css    9.11 kB │ gzip:   2.91 kB
+dist/assets/index-CsNfnjxi.js   497.38 kB │ gzip: 149.56 kB
+
+✓ built in 610ms
+
+$ npm.cmd run check:secrets
+
+> hw01-media-social-platform@1.0.0 check:secrets
+> tsx scripts/check-secrets.ts
+
+PASS secret scan: 58 source/config paths and built bundle; reference/env/key paths excluded; configured server secrets and Admin private key absent
+
+$ npm.cmd run test:auth:live
+
+> hw01-media-social-platform@1.0.0 test:auth:live
+> tsx tests/live-auth.ts
+
+PASS live Firebase email/password login, Admin token verification, logout and listener cleanup
+Temporary Firebase account cleaned up
+
+$ npm.cmd run test:upload:live
+
+> hw01-media-social-platform@1.0.0 test:upload:live
+> playwright test --config playwright.live.config.ts live-upload.spec.ts
+
+[WebServer] (node:20856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:9428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\live-upload.spec.ts:26:1 › real Firebase, direct Cloudinary upload, Mongo persistence and two-client Pusher delta (13.0s)
+
+  1 passed (21.9s)

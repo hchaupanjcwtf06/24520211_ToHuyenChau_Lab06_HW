@@ -87,11 +87,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-08 — IndexedDB offline queue**
+- [x] **BONUS01-08 — IndexedDB offline queue**
   - Tasks: Persist failed network requests, schema/version, stable ID, pending state restore after reload; do not store secrets.
   - Acceptance / verify: Queue survives reload; malformed records handled safely.
   - Commit: `feat(bonus01): 08 idb`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict types/lint/build; IndexedDB schema/version/reopen/UUID/secret-rejection/malformed-cleanup unit test 1/1; real Edge tests 3/3 for actual browser offline submit -> service-worker reload -> same native IndexedDB entry/Pending Sync, same-ID retry and live Pusher regression. Production app shell caches only public assets, never API; storage errors preserve text and cannot roll back canonical success.
 
 
 

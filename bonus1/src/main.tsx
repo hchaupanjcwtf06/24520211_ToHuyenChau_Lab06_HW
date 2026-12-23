@@ -1,3 +1,5 @@
 import {Feed} from './Feed.js';
 import {StrictMode} from 'react';import {createRoot} from 'react-dom/client';import './style.css';
 createRoot(document.getElementById('root')!).render(<StrictMode><a className="skip" href="#main">Skip to feed</a><header><a className="brand" href="/">COMMON <strong>THREAD</strong></a><span>THE CONNECTION STAYS</span></header><main id="main"><p className="eyebrow">BONUS 01 · A FICTIONAL COMMUNITY DEMONSTRATION</p><h1>A thought worth<br/>coming back to.</h1><p>One message, one identity. An offline-ready community feed.</p><Feed/></main><footer>Text-only learning demonstration. Do not share personal or confidential information.</footer></StrictMode>);
+
+if(import.meta.env.PROD&&'serviceWorker' in navigator)void navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>window.dispatchEvent(new Event('bonus-shell-ready'))).catch(()=>{if(!navigator.serviceWorker.controller)window.dispatchEvent(new Event('bonus-shell-error'));});

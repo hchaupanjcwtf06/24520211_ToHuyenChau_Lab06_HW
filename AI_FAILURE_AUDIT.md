@@ -97,3 +97,5 @@ Bonus 1 task 12 continuation: screenshot01 and the real completed online flow we
 
 ## Bonus 4
 2026-12-24: no Bonus 4 implementation error recorded at foundation creation; only actual findings will be appended.
+
+Bonus 4 task 02: a valid multipart request initially reached HTTP 408 because IncomingMessage.destroyed is also true after a normally consumed body. Replaced that guard with the actual aborted flag; real multipart valid/size/count/field/MIME tests and incomplete-body hard-deadline tests now pass (2/2). No limits were relaxed.

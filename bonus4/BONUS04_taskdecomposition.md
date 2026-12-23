@@ -37,11 +37,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-02 — Ingestion guard**
+- [x] **BONUS04-02 — Ingestion guard**
   - Tasks: Authenticated endpoint if needed, multipart memory with hard max size/count/field; Multer compatible version guard, reject excess, validate declared MIME, timeout.
   - Acceptance / verify: Test oversized/count/invalid request rejected, no uncontrolled buffers.
   - Commit: `feat(bonus04): 02 upload-limits`
-  - Actual results: Not implemented yet.
+  - Actual result: PASS: strict typecheck/lint and real HTTP limits tests 2/2; valid PNG 202, oversized 413, unsupported MIME 415, excess count/fields 400, incomplete-body hard deadline 408. Multer 2.5 guard, bounded memory and two concurrent inspections.
 
 
 

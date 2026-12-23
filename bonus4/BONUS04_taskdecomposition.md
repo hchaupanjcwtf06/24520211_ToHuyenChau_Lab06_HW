@@ -53,11 +53,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-04 — Secure handling and response**
+- [x] **BONUS04-04 — Secure handling and response**
   - Tasks: Safe normalized errors, no file stored before verification, no secrets, deterministic statuses, cleanup.
   - Acceptance / verify: Upload success and reject paths prove no side effects.
   - Commit: `feat(bonus04): 04 error-handling`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint; real HTTP response/filesystem and limits tests 4/4. Fully verified response 200 has retained=false and strict safe metadata; rejected/Multer/malformed input normalized, no original name/path/stack, no disk writes in isolated child cwd, owned pixel buffer zeroed/released.
 
 
 

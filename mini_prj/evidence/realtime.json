@@ -1,0 +1,10 @@
+{
+  "transport": "real Mongo Change Streams fullDocument -> configured Pusher -> Edge",
+  "browsers": 2,
+  "createStatus": 201,
+  "replayStatus": 200,
+  "editStatus": 200,
+  "signatureCount": 1,
+  "reactionRows": 1,
+  "streamHealthy": true
+}

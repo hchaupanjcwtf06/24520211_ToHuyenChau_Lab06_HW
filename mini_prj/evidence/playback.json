@@ -1,0 +1,11 @@
+{
+  "source": {
+    "duration": 6,
+    "width": 640,
+    "height": 360,
+    "presented": 98,
+    "decodedTotal": 119
+  },
+  "raf": 55.4,
+  "decoded": 65.3
+}

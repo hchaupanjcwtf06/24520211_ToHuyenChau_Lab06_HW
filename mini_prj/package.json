@@ -16,10 +16,11 @@
     "api": "tsx apps/api/src/main.ts",
     "start": "node dist/server/apps/api/src/main.js",
     "test:e2e": "playwright test",
-    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e && npm run lighthouse",
     "qa:fixture": "tsx packages/mcp-audit/src/fixture.ts",
     "qa:agent": "tsx packages/mcp-audit/src/agent.ts",
-    "qa:mcp": "tsx packages/mcp-audit/src/server.ts"
+    "qa:mcp": "tsx packages/mcp-audit/src/server.ts",
+    "lighthouse": "tsx scripts/lighthouse.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.148",
@@ -50,8 +51,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^10.17.0",
     "jsdom": "^31.3.0",
+    "lighthouse": "^13.9.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

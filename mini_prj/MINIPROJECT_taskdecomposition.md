@@ -103,11 +103,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-10 — M4: testing and accessibility**
+- [x] **MINIPROJECT-10 — M4: testing and accessibility**
   - Work: Vitest strict contracts, E2E route/auth/upload/counter/realtime/tracker/agents, WCAG AA 44px, keyboard, contrast, Lighthouse >=95 measured; verify frame perf real.
   - Acceptance / verify: Full local typecheck lint build Vitest Playwright pass; actual Lighthouse score.
   - Commit: `test(miniproject): 10 testing`
-  - Actual result: Not implemented.
+  - Actual result: PASS full local npm run verify: strict types, lint, 6 Vitest files/12 tests, production web/API/MCP builds, 8 Edge E2E and actual Lighthouse 13.9.1 accessibility 100; WCAG AA axe/keyboard/44px/mobile checks. Actual video and two-browser realtime JSON reports preserved. Three isolated UI read-fixture tests then reran 3/3 with types/lint; live-service tests unchanged. No PNG captured prematurely.
 
 
 

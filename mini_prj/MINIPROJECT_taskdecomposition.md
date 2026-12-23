@@ -55,11 +55,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-04 — M2: direct signed media**
+- [x] **MINIPROJECT-04 — M2: direct signed media**
   - Tasks: Authenticated POST /api/v2/media/sign, Cloudinary upload direct from browser native FormData with progress/abort/error, no media through backend RAM; validate size/MIME/HTTPS provider URL, no secrets.
   - Acceptance / verify: Actual provider upload then URL persistence; auth/invalid guard verified.
   - Commit: `feat(miniproject): 04 signed-media`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint; live Edge/Firebase/Cloudinary direct-upload browser test 1/1, provider-queried canonical URL and exact byte count persisted; 401, invalid MIME/size/extra signing parameter and unknown grant denied. Controlled pending-network cancellation leaves no second verified attachment. Temporary test assets/users/database cleaned.
 
 
 

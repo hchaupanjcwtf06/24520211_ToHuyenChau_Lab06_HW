@@ -15,3 +15,5 @@ This records an actual failed operation; it is not a claim of application testin
 - 2026-12-24 — Task 04 checks were started before Playwright installation finished: typecheck saw missing types and npx resolved a separate runner. Correction: waited for install and used the local npm test:e2e script. Browser console then correctly caught a favicon 404; added an inline SVG favicon. Rerun: keyboard dialog, mobile overflow and clean-console browser test passed. Task 04 typecheck/lint passed after installation.
 
 - 2026-12-24 — Task 05 initially passed a third algorithm argument to Cloudinary api_sign_request; installed SDK public TypeScript declaration accepts two arguments. Typecheck/build rejected it. Correction: set signature_algorithm through public SDK config and call the documented two-argument method. No type suppression or strict relaxation.
+
+- 2026-12-24 — Task 06 fixture initially aliased this in the fake XHR constructor; lint rejected it. Correction: retain instances in an array instead. Reran strict typecheck, lint and all 7 upload tests. Real browser upload separately passed against Firebase and Cloudinary; no fixture result substituted for it.

@@ -73,11 +73,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-06 — Upload trực tiếp từ browser**
+- [x] **HW01-06 — Upload trực tiếp từ browser**
   - Công việc: Native FormData + XHR progress; không tự gán multipart boundary; validate file, progress/abort/error/cleanup, ký trước upload, kiểm tra response.ok, URL HTTPS trusted.
   - Acceptance / verify: Ảnh upload trực tiếp provider thật; progress, lỗi mạng/size hiển thị.
   - Commit: `feat(hw01): 06 direct-upload`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/upload.test.ts (7/7); npm.cmd run test:upload:live (1/1 real Edge/Firebase/Cloudinary). Progress/network/provider/abort/cleanup covered by explicit controlled XHR fixture; live photo sent directly browser-to-provider. Account and asset cleaned up. No screenshots.
 
 
 

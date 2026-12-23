@@ -13,7 +13,8 @@
         "build": "tsc --noEmit && vite build",
         "verify": "npm run typecheck && npm run lint && npm test && npm run build",
         "test:auth:live": "tsx tests/live-auth.ts",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "test:upload:live": "playwright test --config playwright.live.config.ts live-upload.spec.ts"
     },
     "dependencies": {
         "cloudinary": "^2.12.0",

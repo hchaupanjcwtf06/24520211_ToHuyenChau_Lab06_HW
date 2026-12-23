@@ -85,11 +85,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-08 — M3: browser WebMCP**
+- [x] **MINIPROJECT-08 — M3: browser WebMCP**
   - Work: Browser tools for user-guided dossier/filter/interaction, requestUserInteraction consent for mutations, public/llms.txt discoverability; validate typed input/output, user approval denied no changes; real supported WebMCP environment or documented blocker.
   - Acceptance / verify: Browser WebMCP client discovers and calls tools, explicit deny/approve tests.
   - Commit: `feat(miniproject): 08 webmcp`
-  - Actual result: Not implemented.
+  - Actual result: PASS — strict typecheck/lint; real native Edge 159 WebMCP discovery/execute browser test 1/1, schemas and llms.txt, deny unchanged and approved exact filter/draft. Uses current document.modelContext via lifecycle hook; legacy requestUserInteraction was removed from native callback, so a documented application-owned native-dialog consent bridge enforces deny/Escape/abort/timeout. No fake native API or silent publication.
 
 
 

@@ -12,6 +12,8 @@ Carefully read BONUS01/taskdecomposition.md (if you are inside the BONUS01 direc
 
 Create a completely new social feed demo (React 19, Express 5, MongoDB/Mongoose, Pusher), focusing on races, idempotency, and offline capabilities. No need to redo all of HW1; use text posts with sufficient scope to prove functionality. clientRequestId UUID, unique index, canonical response, IndexedDB queue and Pending Sync; maintain the same ID across retries, avoid storing tokens in the queue.
 
+Security version exception approved by the user (2026-12-24): use exact Mongoose 9.13.6 because latest Mongoose 8.24.15 still has the critical MongoDB driver advisories previously verified by npm audit. Node.js 24.22 satisfies >=20.19. Keep every other criterion unchanged; verify lockfile, audit, strict types, lint, build and relevant tests. No audit fix --force or unrelated upgrades.
+
 ## Mandatory Execution Rules (apply to all 12 tasks)
 
 - Single repo: `https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`. Local root by username: `lab06 24520211 hw`. Check `git rev-parse --show-toplevel`, `git remote -v`, `git status --short` and the branch before working; do not init other repos, do not create nested Git, do not clone or copy source code from old Labs, old Exercises, or other HW/Bonus assignments. Write all necessary modules for this assignment completely from scratch.
@@ -29,11 +31,11 @@ Create a completely new social feed demo (React 19, Express 5, MongoDB/Mongoose,
 
 Each task line is a commit; append actual results under the task before committing.
 
-- [ ] **BONUS01-01 — Initialize independent demo**
+- [x] **BONUS01-01 — Initialize independent demo**
   - Tasks: React 19/TS strict/Zod, Express 5, Mongo config, Pusher config, test scripts, env example.
   - Acceptance / verify: Build/typecheck passes.
   - Commit: `chore(bonus01): 01 bootstrap`
-  - Actual result: Not implemented.
+  - Actual result: PASS: Node 24.22 engine compatible; exact user-approved Mongoose 9.13.6 and lockfile, audit 0 vulnerabilities; strict typecheck, lint, production build and real Edge shell/keyboard/mobile browser test 1/1. Dedicated database and Pusher credentials configured in ignored env; Exercise and blocked Mini files unstaged.
 
 
 
@@ -69,7 +71,7 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-06 — Change stream và dedup**
+- [ ] **BONUS01-06 — Change stream and dedup**
   - Tasks: Pusher event from Mongo Change Streams, Zod event, dedup by _id/clientRequestId/reconcile canonical, cleanup.
   - Acceptance / verify: Two clients, any local+event arrival order results in only 1 card.
   - Commit: `feat(bonus01): 06 pusher`
@@ -77,7 +79,7 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-07 — Rollback và retry**
+- [ ] **BONUS01-07 — Rollback and retry**
   - Tasks: Timeout, network dropped, HTTP failures; visible failure/retry, keep ID on resend, do not retry auth validation errors infinitely.
   - Acceptance / verify: Test network/HTTP errors, no ghost pending.
   - Commit: `feat(bonus01): 07 rollback`
@@ -101,7 +103,7 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-10 — Test concurrency và idempotency**
+- [ ] **BONUS01-10 — Test concurrency and idempotency**
   - Tasks: Vitest/API integration race, retry, unique key, Pusher reorder, IndexedDB schema.
   - Acceptance / verify: Tests pass with real DB integration when configured.
   - Commit: `test(bonus01): 10 concurrency-tests`
@@ -131,7 +133,7 @@ Each task line is a commit; append actual results under the task before committi
 
 - BONUS01/evidence/02.png — Back online: only 1 canonical card, double-submit/retry/Pusher duplicate and IndexedDB flush tests pass.
 
-## Báo cáo sau khi hoàn thành
+## Completion report
 
 - Number of commits specific to the task: 12; provide a list of 12 hashes + messages.
 

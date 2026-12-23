@@ -1,4 +1,4 @@
 import type {PostInput,PostRecord} from './contract.js';
-export type Card=PostInput&{status:'pending'|'sent'|'failed'|'queued';_id?:string;createdAt?:string};
+export type Card=PostInput&{status:'pending'|'sent'|'failed'|'queued';_id?:string;createdAt?:string;retryable?:boolean};
 export const sent=(post:PostRecord):Card=>({...post,status:'sent'});
 export function reconcile(cards:readonly Card[],incoming:Card){const existing=cards.find(card=>card.clientRequestId===incoming.clientRequestId||Boolean(incoming._id&&incoming._id===card._id));if(existing?.status==='sent'&&incoming.status!=='sent')return [...cards];return [incoming,...cards.filter(card=>card.clientRequestId!==incoming.clientRequestId&&(!incoming._id||card._id!==incoming._id))].sort((a,b)=>a.status==='sent'&&b.status==='sent'?Date.parse(b.createdAt??'')-Date.parse(a.createdAt??'')||(b._id??'').localeCompare(a._id??''):a.status==='sent'?1:b.status==='sent'?-1:0);}

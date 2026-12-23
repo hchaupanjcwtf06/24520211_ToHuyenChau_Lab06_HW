@@ -79,11 +79,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-07 — Rollback and retry**
+- [x] **BONUS01-07 — Rollback and retry**
   - Tasks: Timeout, network dropped, HTTP failures; visible failure/retry, keep ID on resend, do not retry auth validation errors infinitely.
   - Acceptance / verify: Test network/HTTP errors, no ghost pending.
   - Commit: `feat(bonus01): 07 rollback`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint/build; delivery tests 2/2 cover timeout/network/408/429/5xx transient versus 400/401/403/409 permanent, exact credential-free body and canonical validation. Edge retry test 1/1: failed optimistic card retries the same UUID to one canonical card; permanent 401 has no retry button/loop. Realtime-confirmed cards survive a lost HTTP confirmation.
 
 
 

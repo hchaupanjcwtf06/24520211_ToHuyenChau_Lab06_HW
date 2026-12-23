@@ -55,11 +55,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-04 — Feed and status**
+- [x] **BONUS01-04 — Feed and status**
   - Tasks: UI for post input, list stable keys and accessible controls, pending/sent/failed state, load/error.
   - Acceptance / verify: Post list and keyboard work.
   - Commit: `feat(bonus01): 04 ui`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint, production build, real Edge UI test 1/1 with explicitly controlled API fixtures: typed empty/sent/failure states, input preserved after HTTP error, stable canonical card and untrusted markup rendered as text. No live-service claim for this isolated UI fixture; task03 verified real API.
 
 
 

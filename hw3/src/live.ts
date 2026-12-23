@@ -1,0 +1,4 @@
+import {snapshotSchema,type Snapshot} from './domain/models.js';
+export function newer(current:Snapshot|undefined,incoming:Snapshot){if(current&&incoming.revision<current.revision)return current;return {...incoming,reactions:[...new Map(incoming.reactions.map(r=>[r.id,r])).values()]};}
+export async function getSnapshot(signal:AbortSignal){const r=await fetch('/api/snapshot',{signal});if(!r.ok)throw new Error('Unavailable');return snapshotSchema.parse(await r.json());}
+export async function postReaction(matchId:string,text:string){const r=await fetch('/api/reactions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({matchId,text}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error('Reaction was not saved. Please try again.');return snapshotSchema.parse(await r.json());}

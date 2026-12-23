@@ -69,11 +69,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-06 — Real-time match reaction feed**
+- [x] **HW03-06 — Real-time match reaction feed**
   - Tasks: Reaction stories, server/data update, subscribe/unsubscribe, dedup and reconnect, clearly state data source/seed.
   - Acceptance / verify: Two clients update with the same event, no duplicates/console warnings.
   - Commit: `feat(hw03): 06 reaction-feed`
-  - Actual result: Not implemented.
+  - Actual result: PASS — strict build/lint; actual two-client Edge reactions.spec.ts 1/1: one POST, both clients receive one event, reload/reconnect retains one item, no page errors. SSE snapshots on connection recover missed updates; revision ordering/dedup, bounded feed, same-origin validation, rate/body limits and subscriber cleanup. File store persists reloads; free-host redeploy persistence documented later.
 
 
 

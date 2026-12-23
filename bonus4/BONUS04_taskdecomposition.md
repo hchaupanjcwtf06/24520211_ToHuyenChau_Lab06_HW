@@ -109,11 +109,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-11 — Real browser performance/a11y**
+- [x] **BONUS04-11 — Real browser performance/a11y**
   - Work: Playwright interactions, Chrome trace INP during streaming, compare baseline/optimized under same workload, Lighthouse/a11y test and no console warnings.
   - Acceptance / verify: Report actual measured values, limitations if unavailable.
   - Commit: `feat(bonus04): 11 performance-e2e`
-  - Actual result: Not done.
+  - Actual result: PASS: strict types/lint/build; real Playwright interactions and Chromium CDP traces with measured web-vitals INP152ms baseline vs24ms batched, updates/observed text commits484/484 vs159/159, identical output, zero browser warnings/errors. Actual Lighthouse13.9.1 accessibility100; raw traces ignored, measured JSON evidence committed; single-sample limitations explicit, no guarantee.
 
 
 

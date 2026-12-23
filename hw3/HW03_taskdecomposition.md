@@ -45,11 +45,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-03 — Losing streak logic**
+- [x] **HW03-03 — Losing streak logic**
   - Tasks: Pure typed calc newest-final-match consecutive losses; draw/win reset, pending/postponed excluded, no duplicates, empty/out-of-order.
   - Acceptance / verify: Vitest edge regression for all scenarios.
   - Commit: `feat(hw03): 03 streak`
-  - Actual result: Not implemented.
+  - Actual result: PASS — strict typecheck/lint; streak.test.ts 1/1 covers newest-final consecutive losses, win/draw reset, pending/postponed exclusion, empty/absent team, duplicate and reversed input, home/away losses.
 
 
 

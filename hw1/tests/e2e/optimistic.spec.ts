@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { createPostSchema } from '../../shared/contracts';
+import { controlledSession } from '../helpers/browserFixtures';
 test('controlled service fixture: pending, rollback, retry and duplicate click', async ({ page }) => {
-  await page.route('**/src/auth.ts*', route => route.fulfill({ contentType: 'text/javascript', body: `export const useSession=()=>({user:{uid:'fixture',displayName:'Fixture member'},ready:true}); export const token=async()=>'fixture'; export const login=async()=>{}; export const logout=async()=>{};` }));
+  await controlledSession(page);
   const folder = `hw1/${'a'.repeat(64)}`;
   const publicId = '00000000-0000-4000-8000-000000000001';
   const mediaUrl = `https://res.cloudinary.com/fixture/image/upload/v1/${folder}/${publicId}.jpg`;

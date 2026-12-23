@@ -39,3 +39,10 @@ test('Express 5 handles rejected repository promises without leaking internals',
   expect(response.status).toBe(500);
   expect(response.text).not.toContain('private database');
 });
+test('idempotent response does not broadcast a second insert', async () => {
+  const { app, repository, publish } = setup();
+  repository.insert = vi.fn().mockResolvedValue({ post: previewPosts[0], inserted: false });
+  const response = await request(app).post('/api/v2/posts').set('Authorization', 'Bearer fixture').send(input);
+  expect(response.status).toBe(200);
+  expect(publish).not.toHaveBeenCalled();
+});

@@ -105,11 +105,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-10 — Kiểm thử end-to-end**
+- [x] **HW01-10 — Kiểm thử end-to-end**
   - Công việc: Vitest schema/auth/upload/feed, Playwright login + upload/post/keyboard/error hoặc controlled fixture; chạy typecheck, lint, tests, build.
   - Acceptance / verify: Lệnh và kết quả thật; ghi rõ fixture và live test riêng.
   - Commit: `test(hw01): 10 integration-tests`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run verify: strict typecheck, zero-warning lint, 34 Vitest tests (8 files), 4 Playwright controlled-fixture browser tests, production build. Explicit fixture isolation for Firebase/Pusher/provider/API; separate real login/upload/post/reload/two-client tests passed in tasks 03/06/07/09. No skipped tests or screenshots.
 
 
 

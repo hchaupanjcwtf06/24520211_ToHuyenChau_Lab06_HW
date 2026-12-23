@@ -11,7 +11,7 @@
         "lint": "eslint . --max-warnings 0",
         "test": "vitest run --maxWorkers 2",
         "build": "tsc --noEmit && vite build",
-        "verify": "npm run typecheck && npm run lint && npm test && npm run build",
+        "verify": "npm run typecheck && npm run lint && npm test && npm run test:e2e && npm run build",
         "test:auth:live": "tsx tests/live-auth.ts",
         "test:e2e": "playwright test",
         "test:upload:live": "playwright test --config playwright.live.config.ts live-upload.spec.ts"

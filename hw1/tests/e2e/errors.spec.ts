@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+import { controlledSession } from '../helpers/browserFixtures';
+test.beforeEach(async ({ page }) => { await controlledSession(page); });
+test('controlled fixture: oversize and disallowed file never request signing', async ({ page }) => {
+  await page.route('**/api/v2/posts', route => route.fulfill({ json: [] }));
+  let signCalls = 0;
+  page.on('request', request => { if (request.url().endsWith('/api/v2/media/sign')) signCalls++; });
+  await page.goto('/');
+  await page.getByLabel('Your moment', { exact: true }).fill('A controlled file validation test');
+  await page.locator('#photo').setInputFiles({ name: 'too-large.png', mimeType: 'image/png', buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
+  await expect(page.getByRole('alert')).toContainText('up to 5 MB');
+  await expect(page.getByRole('button', { name: 'Share moment' })).toBeDisabled();
+  await page.locator('#photo').setInputFiles({ name: 'vector.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') });
+  await expect(page.getByRole('alert')).toContainText('JPEG, PNG or WebP');
+  expect(signCalls).toBe(0);
+});
+test('controlled fixture: failed feed can retry and signing failure preserves draft', async ({ page }) => {
+  let failFeed = true;
+  await page.route('**/api/v2/posts', route => failFeed ? route.fulfill({ status: 503, json: { error: 'Controlled failure' } }) : route.fulfill({ json: [] }));
+  await page.route('**/api/v2/media/sign', route => route.fulfill({ status: 503, json: { error: 'Controlled signing failure' } }));
+  await page.goto('/');
+  await expect(page.getByRole('alert')).toContainText('Could not load moments');
+  failFeed = false;
+  await page.getByRole('button', { name: 'Try loading again' }).click();
+  await expect(page.getByText('A fresh page, a shared beginning.')).toBeVisible();
+  await page.getByLabel('Your moment', { exact: true }).fill('Keep this draft after failure');
+  await page.locator('#photo').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('fixture') });
+  await page.getByRole('button', { name: 'Share moment' }).click();
+  await expect(page.getByRole('alert')).toContainText('Could not prepare the upload');
+  await expect(page.getByLabel('Your moment', { exact: true })).toHaveValue('Keep this draft after failure');
+  await expect(page.getByRole('article')).toHaveCount(0);
+});

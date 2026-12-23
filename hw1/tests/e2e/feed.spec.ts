@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { previewPosts } from '../../src/sample';
+import { controlledSession } from '../helpers/browserFixtures';
 test('feed, stories, keyboard dialog and mobile layout', async ({ page }) => {
+  await controlledSession(page);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });

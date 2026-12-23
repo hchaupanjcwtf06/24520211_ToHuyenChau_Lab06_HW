@@ -69,11 +69,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-06 — Frontend secure upload UX**
+- [x] **BONUS04-06 — Frontend secure upload UX**
   - Tasks: Native form label, progress/error status, keyboard, server result, no manual multipart boundary and no untrusted HTML.
   - Acceptance / verify: UI reports valid/invalid consistently.
   - Commit: `feat(bonus04): 06 upload-ui`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint/build; real Edge upload E2E 1/1 against production Express with actual CSP. Native FormData has browser boundary, genuine PNG accepted200, renamed text rejected415, keyboard labels/live progress/status/cancel and generic errors. Strict browser-safe response schema; no retained files.
 
 
 

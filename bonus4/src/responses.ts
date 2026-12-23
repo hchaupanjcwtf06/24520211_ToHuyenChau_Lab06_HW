@@ -1,5 +1,5 @@
-import multer from 'multer';import type {ErrorRequestHandler,Request} from 'express';import {z} from 'zod';import {UploadIssue} from './ingest.js';
-export const inspected=z.strictObject({verified:z.literal(true),retained:z.literal(false),image:z.strictObject({format:z.enum(['png','jpeg','webp']),mime:z.enum(['image/png','image/jpeg','image/webp']),width:z.number().int().positive(),height:z.number().int().positive(),bytes:z.number().int().positive()})});
+import multer from 'multer';import type {ErrorRequestHandler,Request} from 'express';import {UploadIssue} from './ingest.js';
+export {inspected} from './upload-contract.js';
 export function discardUpload(request:Pick<Request,'file'>){if(request.file){if(Buffer.isBuffer(request.file.buffer))request.file.buffer.fill(0);delete request.file;}}
 export const inspectionErrors:ErrorRequestHandler=(error:unknown,request,response,next)=>{
  void next;discardUpload(request);if(response.headersSent)return;

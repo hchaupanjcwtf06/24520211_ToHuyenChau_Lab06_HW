@@ -13,3 +13,5 @@ Environment: API port/origin, MongoDB URI, Firebase project and Admin credential
 Delivery evidence and live verification: pending; no screenshot or service success claimed.
 
 Task 01: typecheck, lint, bootstrap HTTP test (1/1), production build passed on 2026-12-24. Gitignore checks confirm local env, reference directory, service-account JSON and private-key patterns are ignored. Official path is hw1/.
+
+Dependency limitation (task 02): npm audit reports 2 critical entries through MongoDB driver bundled with required Mongoose 8.24.15; suggested major upgrade to Mongoose 9 is outside the specification and has not been applied. Local MongoDB uses a loopback mongodb:// URI; no claim of general production safety.

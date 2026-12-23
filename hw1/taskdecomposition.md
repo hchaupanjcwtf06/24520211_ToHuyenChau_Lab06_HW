@@ -39,11 +39,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-02 — Xây dựng schema và model dữ liệu**
+- [x] **HW01-02 — Xây dựng schema và model dữ liệu**
   - Công việc: Zod request/response Post, Story, SignRequest; Mongoose Post timestamps/index {createdAt:-1}, authorUid index; một connection; xử lý lỗi async.
   - Acceptance / verify: Schema reject payload sai, model index kiểm tra được, test hợp đồng.
   - Commit: `feat(hw01): 02 contracts`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/contracts.test.ts tests/bootstrap.test.ts (9/9), from hw1. Indexes and rejection cases verified. npm audit: 2 critical dependency entries; required Mongoose 8 retained, limitation in root README. Previous commit: 45c4631.
 
 
 

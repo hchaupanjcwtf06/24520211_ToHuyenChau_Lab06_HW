@@ -7,3 +7,5 @@
 This records an actual failed operation; it is not a claim of application testing.
 
 - 2026-12-24 — Prompt: continue implementation. Incorrect action: renamed the user-created hw1 directory to HW01 without approval. Cause: treated specification path capitalization as authority to rename. Correction: stopped on request, inspected Git/files, restored hw1 on explicit authorization, retained taskdecomposition.md and all created files. Verification: directory listing and git status show hw1; root AGENTS now prohibits unauthorized directory renames. No commit existed before correction.
+
+- 2026-12-24 — Task 02 verification initially ran typecheck before the parallel dependency install finished, producing missing mongoose types. Lint also found an unused Express error-handler fourth argument. Correction: waited for installation and explicitly consumed the required fourth argument, retaining Express error-middleware arity; reran typecheck/lint and 9 tests. Verification recorded in task 02.

@@ -61,11 +61,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-05 — HTTP headers and CORS**
+- [x] **BONUS04-05 — HTTP headers and CORS**
   - Tasks: CSP explicit origins, HSTS/preload directive for HTTPS only (not claim browser preload enrolment), nosniff, CORS allowlist and credential-safe policy.
   - Acceptance / verify: HTTP integration asserts headers, allowed origin, forbidden origin, preflight.
   - Commit: `feat(bonus04): 05 headers`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint, real HTTP and real TLS headers tests 2/2. Exact-origin credential-free CORS/preflight, forbidden/null/spoof origin denied, strict self CSP/nosniff. HSTS includeSubDomains/preload only actual TLS with scoped trusted test CA; forwarded-proto spoof cannot enable HSTS. Audit 0.
 
 
 

@@ -39,11 +39,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-02 — Post contract and request ID**
+- [x] **BONUS01-02 — Post contract and request ID**
   - Tasks: Zod UUID clientRequestId; Mongoose post timestamp/createdAt, unique index clientRequestId (or scoped owner+id with rationale), model schema.
   - Acceptance / verify: Test rejects invalid, index actually exists.
   - Commit: `feat(bonus01): 02 schema`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint; live Mongo schema test 1/1 verifies actual unique UUID and createdAt indexes, real createdAt/updatedAt timestamps, canonical DTO, duplicate-key rejection and invalid UUID/content/unknown-field guards. Dedicated random test database cleaned; global UUID scope rationale documented for public account-free demo.
 
 
 

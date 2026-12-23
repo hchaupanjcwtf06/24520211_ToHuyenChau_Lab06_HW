@@ -10,6 +10,8 @@
 
 > User-authorized path override (2026-12-24): use actual directory `hw1/` throughout; never rename user directories. Git root initialization on main and origin setup were explicitly authorized; no separate init commit.
 
+> User workflow override (2026-12-24): external blockers do not stop independent tasks; dependency order may override numeric order. Record blockers and user actions; never commit incomplete tasks or stage blocked changes with another task.
+
 ## Phạm vi và tiêu chí của đề
 
 Website social evidence feed với Stories, post cards, auth, upload trực tiếp, Pusher delta. Chọn Cloudinary signed upload (đề cho phép R2/S3/Cloudinary); backend Express 5 + MongoDB/Mongoose. Dùng nội dung minh họa trung tính/giả lập, không gán cáo buộc chưa kiểm chứng cho người thật. Không đưa media binary qua backend; Cloudinary nhận FormData native từ browser. API /api/v2/media/sign là contract chính; /sign-cloudinary chỉ cần nếu alias hợp lý. TTL theo contract Cloudinary 3600s; không giả claim provider đã enforce nếu chưa xác minh. Tối đa 5 MB, jpeg/png/webp; enforce ở client, signing API và chính sách upload provider nếu khả thi. Bảo vệ mọi mutation bằng Firebase v10+ Bearer, xác minh UID từ token, không lấy UID tự khai.
@@ -47,11 +49,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-03 — Xác thực Firebase**
+- [x] **HW01-03 — Xác thực Firebase**
   - Công việc: Modular Firebase client login/logout; Firebase Admin middleware verify ID token, UID trusted, 401 thiếu/sai token; bảo vệ mutation, auth listener cleanup.
   - Acceptance / verify: Test token thiếu/sai 401, login/logout với cấu hình thật khi sẵn sàng.
   - Commit: `feat(hw01): 03 auth`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd --prefix hw1 run typecheck; npm.cmd --prefix hw1 run lint; npm.cmd --prefix hw1 test -- tests/auth.test.ts (3/3 controlled verifier tests). npm.cmd run test:auth:live from hw1 PASS real email/password login, Admin token verification, logout/listener cleanup; temporary account deleted. User enabled provider; blocker resolved.
 
 
 

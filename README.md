@@ -15,3 +15,9 @@ Delivery evidence and live verification: pending; no screenshot or service succe
 Task 01: typecheck, lint, bootstrap HTTP test (1/1), production build passed on 2026-12-24. Gitignore checks confirm local env, reference directory, service-account JSON and private-key patterns are ignored. Official path is hw1/.
 
 Dependency limitation (task 02): npm audit reports 2 critical entries through MongoDB driver bundled with required Mongoose 8.24.15; suggested major upgrade to Mongoose 9 is outside the specification and has not been applied. Local MongoDB uses a loopback mongodb:// URI; no claim of general production safety.
+
+Task 03 is in progress, uncommitted: npm.cmd run typecheck and npm.cmd run lint passed; npm.cmd test -- tests/auth.test.ts passed 3/3 with controlled token verifiers. npm.cmd run test:auth:live reached real email/password sign-in and failed auth/operation-not-allowed; temporary Firebase account creation and cleanup succeeded. User must enable Firebase Authentication > Sign-in method > Email/Password in the configured project before sequential work can continue. No live login/logout success claimed. Completed commits: 45c4631 (01), 7587c1c (02); no screenshots or push yet.
+
+Firebase implementation references: https://firebase.google.com/docs/auth/web/password-auth and https://firebase.google.com/docs/auth/admin/verify-id-tokens .
+
+Task 03 blocker resolved after user enabled Email/Password: npm.cmd run test:auth:live PASS (real login, Admin verification, logout/listener cleanup; temporary account deleted). Shared AGENTS now records the user workflow override for all 8 exercises; only HW1 is being implemented.

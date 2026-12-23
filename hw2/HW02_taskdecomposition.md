@@ -37,11 +37,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-02 — MCP server/stdio protocol**
+- [x] **HW02-02 — MCP server/stdio protocol**
   - Công việc: registerTool, StdioServerTransport, log stderr, JSON-RPC stdout sạch; input/output schemas, structuredContent, isError, tool annotations.
   - Acceptance / verify: MCP client thực hiện initialize/list tools, parse envelope không lỗi.
   - Commit: `feat(hw02): 02 server`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run build; npm.cmd run lint; npm.cmd test -- tests/server.test.ts tests/bootstrap.test.ts (2/2). Real MCP v2 client initialized stdio, parsed structured recoverable error and listed exactly three schema/annotation-bearing tools. Diagnostic output stderr only; unimplemented tool behavior explicitly reports unavailable.
 
 
 

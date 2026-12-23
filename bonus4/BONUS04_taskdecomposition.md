@@ -45,11 +45,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-03 — Magic-byte sniffing**
+- [x] **BONUS04-03 — Magic-byte sniffing**
   - Tasks: Check JPEG/PNG/WebP signatures from buffer, compare declared MIME, reject masked files and truncated data; if feasible image decode validation, no execution.
   - Acceptance / verify: Tests genuine image, spoofed text/executable-like synthetic bytes, truncated invalid.
   - Commit: `feat(bonus04): 03 magic-bytes`
-  - Actual results: Not implemented yet.
+  - Actual result: PASS: strict types/lint, signature/decode and HTTP ingestion tests 4/4. Genuine PNG/JPEG/WebP decode to original 12x12 pixels; inert text/MZ fixtures, MIME mismatches, corrupt pixels and truncated data rejected 415. Sharp pixel/time/cache limits, no persistence.
 
 
 

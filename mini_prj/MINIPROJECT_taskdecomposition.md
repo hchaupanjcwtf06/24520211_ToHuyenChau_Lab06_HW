@@ -63,11 +63,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-05 — M2: Social Evidence + Reels**
+- [x] **MINIPROJECT-05 — M2: Social Evidence + Reels**
   - Tasks: Stories, evidence dossiers, post cards semantic buttons/accessibility, 60fps Handcam POV video using own/allowed clip, requestAnimationFrame telemetry HUD, adaptive media cleanup, no fake FPS claims.
   - Acceptance / verify: Reels playback and HUD actual frame measurement on test device; dossier and feed interactive.
   - Commit: `feat(miniproject): 05 track-a`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint; real Firebase story publication, direct Cloudinary video upload, verified owner reel attachment, Mongo reload and provider playback browser test; playback/HUD test 1/1 and routing test passed. Original VP9 360-frame/6-second 60 fps source verified by container reader. Actual rAF/decoded samples recorded locally; pause/visibility/offscreen/unmount cleanup, mobile no overflow. No playback-rate guarantee.
 
 
 

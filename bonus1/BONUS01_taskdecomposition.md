@@ -1,0 +1,144 @@
+# BONUS01 — Optimistic UI, Idempotency & Offline Queue
+
+**Source:** Lab 6 Web (1).pdf, slide 36.
+
+**Directory:** `BONUS01/` in the shared repo; this file is placed at `BONUS01/taskdecomposition.md`.
+
+## Prompt to send to Codex (copy unchanged)
+
+Carefully read BONUS01/taskdecomposition.md (if you are inside the BONUS01 directory, read taskdecomposition.md) and then EXCLUSIVELY execute BONUS01 – Optimistic UI, Idempotency & Offline Queue in the exact order of all 12 tasks; write all code entirely from scratch, closely following the slides and acceptance criteria, update checkboxes/results immediately upon completing each task, then create exactly 1 commit per corresponding message (exactly 12 in total), take only exactly 2 real screenshots, use the shared README.md/AI_FAILURE_AUDIT.md/AGENTS.md at the repo root, do not modify other exercises; perform practical testing and report blockers if lacking permissions/keys instead of simulating results, push normally to the correct branch of the repo https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW when safe (do not force/merge), and report the hash, testing, and final evidence.
+
+## Scope and Criteria of the Assignment
+
+Create a completely new social feed demo (React 19, Express 5, MongoDB/Mongoose, Pusher), focusing on races, idempotency, and offline capabilities. No need to redo all of HW1; use text posts with sufficient scope to prove functionality. clientRequestId UUID, unique index, canonical response, IndexedDB queue and Pending Sync; maintain the same ID across retries, avoid storing tokens in the queue.
+
+## Mandatory Execution Rules (apply to all 12 tasks)
+
+- Single repo: `https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`. Local root by username: `lab06 24520211 hw`. Check `git rev-parse --show-toplevel`, `git remote -v`, `git status --short` and the branch before working; do not init other repos, do not create nested Git, do not clone or copy source code from old Labs, old Exercises, or other HW/Bonus assignments. Write all necessary modules for this assignment completely from scratch.
+- Only modify the current assignment directory and necessary shared files at the root. Preserve the user's and other assignments' work/commits. Do not reset, rebase, force-push, amend, squash, delete data, or overwrite shared documents. Do not arbitrarily change the remote. If there are uncommitted conflicting changes by the user, stop and ask.
+- Each assignment is independent, with proper packages/configs, lockfiles, and running instructions in the root README. Use React 19/createRoot, TS strict (no 'any' to bypass errors), Zod, Express 5/Mongoose 8 when applicable; check package versions and actual APIs before installing. Do not use deprecated/fake APIs; if the version listed in the slides is unavailable or conflicting, document the evidence and request approval for a compatible approach if it changes the grading requirements. Do not disable strict mode, do not skip tests, do not fake results.
+- Only **one `README.md` and one `AI_FAILURE_AUDIT.md` at the root** for all 8 assignments. Create them if they do not exist; if they do, add/update the specific section by assignment ID without overwriting other sections. The README must include architecture, setup/run/test operations, environment variables (no secret values), actual results, 2 evidence paths, deploy URL when requested by the prompt, and limitations. The audit must only record actual AI errors: date, prompt, incorrect output, cause, fix, and verification commit/test; do not invent errors to meet a quota. If no errors have been encountered, explicitly state that no errors have been recorded, and do not treat this as fake audit evidence.
+- Use a shared `AGENTS.md` at the root if requested by the prompt/governance (create if not present; add assignment-specific rules); do not duplicate README/audit in subdirectories. Have a `.env.example` without secrets in individual app configurations if needed; gitignore `.env`, credentials, node_modules, build/cache. Do not use secrets in bundles, images, logs, commits, URLs. Do not require users to send keys via chat; use local env/secret stores and only ask when configuration is needed. Limit uploads, auth, schemas, and agent approval according to the prompt.
+- Each task is a **true unit of work** and corresponds to **exactly one commit**, totaling 12 commits (including docs/test/evidence, excluding history of other tasks). No empty or fake splits; no generated merge commits just to pad the count. Record the starting HEAD; if a task was previously started, check logs and status, continue from the correct uncompleted commit without repeating. Only stage paths/files belonging to the task; review the diff and appropriate tests, immediately update checklist box `[x]` with the actual execution results (command + pass/fail/blocked, do not fill in the hash of the commit itself before committing), then commit with the specified message. After committing, verify the commit count and record the hash in the final report or the next task, do not create a 13th commit just to add a hash. **Do not mark as Done if acceptance criteria are not met.**
+- Integration/QA criteria requiring credentials must be confirmed via actual execution. Test fixtures/mocks are permitted for automated unit/E2E if explicitly noted, but do not replace live service demos when required. Stop if credentials are missing or account/deploy actions require the user; do not fabricate live URLs, Lighthouse, Sentry, CI runs, approvals, images, or logs. At a minimum, check clean build, typecheck, lint, and related tests; for the first task where the pipeline is not yet fully set up, use appropriate testing.
+- Only **2 actual screenshot evidence images for this exercise**, saved correctly as `evidence/01.png` and `evidence/02.png` inside the exercise folder. Capture the actual interface/terminal/GitHub state, do not use staged images or modified results. Use a terminal/dashboard that can display multiple checks on a single screenshot without exposing secrets. Do not save additional test artifact screenshots to Git. You can save logs/test reports as text or CI links if needed to prove the remaining criteria.
+- Work sequentially task by task; absolutely do not run all 8 exercises at the same time. After task 12, verify the 12 commits specific to the exercise, 2 PNGs, checklist with all 12 items, root README/audit keeping other exercises' content, clean working tree regarding the exercise scope. Report the 12 commit hashes + pass/fail, 2 image paths, live URL if any, and blockers. Do not push when the remote/branch is unconfirmed or has conflicts; if pushing is authorized from the prompt, push the current working branch normally (no force). GitHub Actions prioritize running via real PR/push; do not auto-merge PRs. If CI must be checked before task 12, push the existing commits to the correct safe branch, then verify the final commit after pushing; if it fails, report a blocker instead of adding commits outside the 12 or rewriting history.
+
+
+## Checklist 12 task / 12 commit
+
+Each task line is a commit; append actual results under the task before committing.
+
+- [ ] **BONUS01-01 — Initialize independent demo**
+  - Tasks: React 19/TS strict/Zod, Express 5, Mongo config, Pusher config, test scripts, env example.
+  - Acceptance / verify: Build/typecheck passes.
+  - Commit: `chore(bonus01): 01 bootstrap`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-02 — Post contract and request ID**
+  - Tasks: Zod UUID clientRequestId; Mongoose post timestamp/createdAt, unique index clientRequestId (or scoped owner+id with rationale), model schema.
+  - Acceptance / verify: Test rejects invalid, index actually exists.
+  - Commit: `feat(bonus01): 02 schema`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-03 — API idempotent**
+  - Tasks: POST to create post; atomic write unique index; catch duplicate key, return canonical cached HTTP 200, validate request content conflict; GET feed.
+  - Acceptance / verify: Concurrent requests with same ID -> exactly one row, HTTP 200 replay.
+  - Commit: `feat(bonus01): 03 api`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-04 — Feed and status**
+  - Tasks: UI for post input, list stable keys and accessible controls, pending/sent/failed state, load/error.
+  - Acceptance / verify: Post list and keyboard work.
+  - Commit: `feat(bonus01): 04 ui`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-05 — React useOptimistic**
+  - Tasks: Generate crypto.randomUUID once upon submit; optimistic card, reconcile server response, avoid stale updater.
+  - Acceptance / verify: Test pending -> canonical, success without duplication.
+  - Commit: `feat(bonus01): 05 optimistic`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-06 — Change stream và dedup**
+  - Tasks: Pusher event from Mongo Change Streams, Zod event, dedup by _id/clientRequestId/reconcile canonical, cleanup.
+  - Acceptance / verify: Two clients, any local+event arrival order results in only 1 card.
+  - Commit: `feat(bonus01): 06 pusher`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-07 — Rollback và retry**
+  - Tasks: Timeout, network dropped, HTTP failures; visible failure/retry, keep ID on resend, do not retry auth validation errors infinitely.
+  - Acceptance / verify: Test network/HTTP errors, no ghost pending.
+  - Commit: `feat(bonus01): 07 rollback`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-08 — IndexedDB offline queue**
+  - Tasks: Persist failed network requests, schema/version, stable ID, pending state restore after reload; do not store secrets.
+  - Acceptance / verify: Queue survives reload; malformed records handled safely.
+  - Commit: `feat(bonus01): 08 idb`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-09 — Flush reconnect**
+  - Tasks: window online listener cleanup, queue processing serialized, exponential bounded retry, remove after success, handle duplicate cached response.
+  - Acceptance / verify: Offline -> online auto flush; concurrent triggers do not duplicate.
+  - Commit: `feat(bonus01): 09 flush`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-10 — Test concurrency và idempotency**
+  - Tasks: Vitest/API integration race, retry, unique key, Pusher reorder, IndexedDB schema.
+  - Acceptance / verify: Tests pass with real DB integration when configured.
+  - Commit: `test(bonus01): 10 concurrency-tests`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-11 — Playwright offline end-to-end**
+  - Tasks: Set offline, submit, reload, reconnect, double-submit, count canonical DOM/DB; typecheck/lint/build, a11y.
+  - Acceptance / verify: E2E proves exactly 1 post and queue cleared.
+  - Commit: `test(bonus01): 11 e2e`
+  - Actual result: Not implemented.
+
+
+
+- [ ] **BONUS01-12 — Evidence and documentation**
+  - Tasks: Capture 2 offline/online images, root README/audit/AGENTS, test result.
+  - Acceptance / verify: 12 tasks complete, 2 PNGs.
+  - Commit: `docs(bonus01): 12 delivery`
+  - Actual result: Not implemented.
+
+
+
+## Two screenshot evidences (no third image added)
+
+- BONUS01/evidence/01.png — Offline browser demo: pending card has Pending Sync, retry/rollback, and clear status.
+
+- BONUS01/evidence/02.png — Back online: only 1 canonical card, double-submit/retry/Pusher duplicate and IndexedDB flush tests pass.
+
+## Báo cáo sau khi hoàn thành
+
+- Number of commits specific to the task: 12; provide a list of 12 hashes + messages.
+
+- Checklist: 12/12 when truly achieved; list blockers if not achieved.
+
+- Testing: exact commands, real results, and CI/deployed URL link if applicable.
+
+- Evidence: exactly the two PNGs mentioned, no secrets exposed.
+
+- README.md and AI_FAILURE_AUDIT.md: update the task section at the root (do not create separate versions).

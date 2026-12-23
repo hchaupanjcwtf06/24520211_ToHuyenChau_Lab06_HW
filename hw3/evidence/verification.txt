@@ -1,0 +1,73 @@
+
+> hw03-man-dan-tracker@1.0.0 verify
+> npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e && npm run lighthouse
+
+
+> hw03-man-dan-tracker@1.0.0 typecheck
+> tsc --noEmit
+
+
+> hw03-man-dan-tracker@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> hw03-man-dan-tracker@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Windows/Documents/Lab06_24520211_HW/hw3
+
+
+ Test Files  6 passed (6)
+      Tests  9 passed (9)
+   Start at  01:42:04
+   Duration  4.67s (import 51%, environment 38%, tests 8%, transform 2%, worker 1%)
+
+    Isolate  6 workers spawned · ~394ms startup each (spawn + environment, per file)
+             at least ~1.97s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> hw03-man-dan-tracker@1.0.0 build
+> tsc --noEmit && vite build && tsc -p tsconfig.server.json
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 276 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.75 kB │ gzip:   0.49 kB
+dist/assets/index-XEkJKugG.css    4.77 kB │ gzip:   1.58 kB
+dist/assets/index-BDDoyNd6.js   486.58 kB │ gzip: 154.19 kB
+
+✓ built in 270ms
+
+> hw03-man-dan-tracker@1.0.0 test:e2e
+> playwright test
+
+
+Running 3 tests using 1 worker
+
+npm.cmd : (node:12864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:1
++ npm.cmd run verify *> evidence/verification.txt; $code=$LASTEXITCODE; ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:12864) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\browser\dashboard.spec.ts:2:1 › responsive dashboard, table and keyboard names; explicit loading, empty and error (1.0s)
+  ok 2 tests\browser\edges.spec.ts:2:1 › streak win/draw resets and pending/postponed exclusion with accessible keyboard submit (606ms)
+  ok 3 tests\browser\reactions.spec.ts:2:1 › two clients receive one persisted reaction, reconnect without duplicates or browser warnings (1.9s)
+
+  3 passed (7.6s)
+
+> hw03-man-dan-tracker@1.0.0 lighthouse
+> tsx scripts/lighthouse.ts
+
+{
+  "url": "http://127.0.0.1:4183/",
+  "fetchTime": "2026-12-23T18:42:36.756Z",
+  "lighthouseVersion": "13.9.1",
+  "accessibility": 100,
+  "failedAudits": []
+}

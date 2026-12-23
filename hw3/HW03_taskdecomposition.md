@@ -117,11 +117,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-12 — Final verification và 2 evidence**
+- [x] **HW03-12 — Final verification và 2 evidence**
   - Tasks: Capture 2 images as defined, root README/audit/AGENTS, link CI/Sentry/Lighthouse and live URL.
   - Acceptance / verify: 12 tasks complete, all quality gates pass genuinely, 2 PNGs.
   - Commit: `docs(hw03): 12 delivery`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS — full verify after proxy correction: strict types/lint/build, 6 Vitest files/9 tests, 3 Playwright tests; actual public Lighthouse 100. Normal Render deployment of 8bcc8d3 live, Actions 51410035069 success, live health 200/POST 201/two-client SSE and Sentry event/metrics HTTP 200. Exactly evidence/01.png and 02.png captured once and visually inspected; final harness typecheck/lint pass. All eight specifications translated only; shared original content and HW1 implementation preserved. Final commit CI is checked after safe push; no outstanding blocker, free-host persistence limits documented.
 
 
 

@@ -101,11 +101,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-10 — Security regression tests**
+- [x] **BONUS04-10 — Security regression tests**
   - Tasks: Vitest/API checks byte signatures, size/timeout, headers/CORS, malformed payload, no leak; typecheck/lint/build.
   - Acceptance / verify: Tests pass, no insecure bypass.
   - Commit: `test(bonus04): 10 security-tests`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint/build and all 7 Vitest files/12 tests. Regression covers inert signature spoofs, truncation/corrupt/pixel limit, real size/deadline/multipart, two concurrent sockets/429 and abort slot release, HTTPS HSTS/HTTP spoof/CSP/CORS, generic unknown500, no filesystem writes or leaked filename/stack. No bypass or disabled assertions.
 
 
 

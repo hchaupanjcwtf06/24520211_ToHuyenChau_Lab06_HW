@@ -109,11 +109,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-11 — Test agent và self-healing QA**
+- [x] **HW02-11 — Test agent và self-healing QA**
   - Công việc: Playwright baseline fixture -> audit -> approve patch -> re-audit, deny path; test cap, failure/timeout, typecheck lint build.
   - Acceptance / verify: Regression suite pass, phân biệt live provider với mock test.
   - Commit: `test(hw02): 11 qa-tests`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — strict typecheck/lint; QA, approval and agent regressions 4/4. Actual Edge+axe baseline defects, denied hash unchanged, controlled exact approval apply then zero-violation reaudit; cancellation/expiry and actual 15-step agent cap. Browser tests serialized because fixture intentionally binds one allowlisted port. Live Gemini separately exercised in task 08.
 
 
 

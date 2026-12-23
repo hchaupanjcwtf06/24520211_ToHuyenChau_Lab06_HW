@@ -93,11 +93,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-09 — Quản trị repo**
+- [x] **HW02-09 — Quản trị repo**
   - Công việc: Root AGENTS.md: setup, strict, allowed paths, no secret, approval/transport, verify commands; mô tả permission và security boundaries.
   - Acceptance / verify: AGENTS có quy tắc từng bài, no duplicate docs; security tests.
   - Commit: `feat(hw02): 09 governance`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — strict typecheck/lint; governance and secret-scan tests 2/2 verify ignored credentials/reference/control state, no forbidden tracked paths, bounded cleanup and real junction denial. Root AGENTS documents host approval trust boundary, 15-step budget and reproducible commands.
 
 
 

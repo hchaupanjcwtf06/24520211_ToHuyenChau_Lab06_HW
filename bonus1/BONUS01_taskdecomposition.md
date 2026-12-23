@@ -119,11 +119,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-12 — Evidence and documentation**
+- [x] **BONUS01-12 — Evidence and documentation**
   - Tasks: Capture 2 offline/online images, root README/audit/AGENTS, test result.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus01): 12 delivery`
-  - Actual result: Not implemented.
+  - Actual result: PASS: full verification 14 Vitest/9 Playwright, strict types/lint/build and final audit 0; exactly two genuine offline/online DevTools PNGs captured and visually inspected, actual capture JSON confirms 200/200 retries, four received deltas, one DOM/DB row and empty queue. Shared root docs/governance preserved. Eleven prior prescribed commits verified; this is the twelfth delivery commit. Only owned temporary capture resources cleaned; blocked Mini task11 remains unstaged.
 
 
 

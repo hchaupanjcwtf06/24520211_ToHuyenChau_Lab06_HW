@@ -1,0 +1,22 @@
+{
+  "verification": {
+    "command": "npm.cmd run verify",
+    "started": "2026-12-23T20:28:03.006Z",
+    "finished": "2026-12-23T20:28:58.135Z",
+    "exitCode": 0,
+    "vitestTests": 14,
+    "playwrightTests": 9
+  },
+  "current": {
+    "offlineReloadFromServiceWorker": true,
+    "replayStatuses": [
+      200,
+      200
+    ],
+    "duplicatePublishes": 3,
+    "receivedDeltas": 4,
+    "domCards": 1,
+    "databaseRows": 1,
+    "remainingQueue": 0
+  }
+}

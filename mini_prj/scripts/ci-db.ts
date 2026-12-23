@@ -1,0 +1,3 @@
+import {MongoMemoryReplSet} from 'mongodb-memory-server';import {mkdir,writeFile} from 'node:fs/promises';
+if(!process.env.CI)throw Error('This ephemeral database launcher is restricted to CI. Local work uses the configured isolated replica set.');
+const replica=await MongoMemoryReplSet.create({binary:{version:'8.2.0'},replSet:{count:1,name:'pulseLocal',ip:'127.0.0.1'},instanceOpts:[{port:27021}]});await mkdir('.local',{recursive:true});await writeFile('.local/ci-db-ready',replica.getUri());console.log('Ephemeral CI replica set ready on loopback.');for(const signal of ['SIGTERM','SIGINT'] as const)process.on(signal,()=>{void replica.stop().then(()=>process.exit(0));});

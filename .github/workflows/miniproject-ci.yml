@@ -1,0 +1,54 @@
+name: Mini Project CI
+on:
+  push:
+    branches: [main]
+    paths: ['mini_prj/**', '.github/workflows/miniproject-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: miniproject-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mini_prj
+    env:
+      CI: 'true'
+      MONGOMS_DISABLE_POSTINSTALL: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mini_prj/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Prepare isolated service configuration
+        env:
+          MINIPROJECT_SERVICES_JSON: ${{ secrets.MINIPROJECT_SERVICES_JSON }}
+        run: npx tsx scripts/ci-env.ts
+      - name: Start ephemeral Mongo replica set
+        run: |
+          npm run ci:db > .local/ci-db.log 2>&1 &
+          for attempt in $(seq 1 90); do
+            if test -f .local/ci-db-ready; then exit 0; fi
+            sleep 2
+          done
+          echo 'Ephemeral Mongo startup timed out; service log withheld.'
+          exit 1
+      - run: npm run verify
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: miniproject-measured-results
+          path: |
+            mini_prj/evidence/lighthouse.json
+            mini_prj/.local/handcam-metrics.json
+            mini_prj/.local/realtime-results.json

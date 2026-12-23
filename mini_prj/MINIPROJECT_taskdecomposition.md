@@ -115,7 +115,7 @@ Each task line is one commit; append actual results under the task before commit
   - Work: Root miniproject-ci.yml with workspace typecheck, lint, Vitest, Playwright headless, build; Sentry errors/CWV LCP INP CLS; deploy live staging and verify telemetry.
   - Acceptance / verify: Actual CI run, accessible URL, observed Sentry event/CWV; blockers explicit.
   - Commit: `feat(miniproject): 11 ci-deploy`
-  - Actual result: Not implemented.
+  - Actual result: IN PROGRESS: user supplied Atlas URI; real Atlas connection verified, fresh dedicated s3t_pulse database initially empty. Separate free Render service srv-dcm5kquc6qcc73dqh9vg live at https://miniproject-s3t-pulse-24520211.onrender.com, health 200; HW3 unchanged. Strict types/lint/build and actual local Sentry event/CWV ingestion 200 pass, privacy fixture redacted. This prescribed implementation commit enables the actual CI run and staging telemetry deployment; checkbox remains unchecked until those external acceptance checks pass, to be recorded in delivery task. No claim of unrun CI.
 
 
 
@@ -123,7 +123,7 @@ Each task line is one commit; append actual results under the task before commit
   - Work: Capture exactly 2 images; root README architecture, six Lab traceability, CI/run URL, setup, optional PG status; AI_FAILURE_AUDIT and AGENTS shared; final verify.
   - Acceptance / verify: All 12 tasks complete, 2 real PNG images, no leak/legacy, rubric 4x25 and security gates covered.
   - Commit: `docs(miniproject): 12 delivery`
-  - Actual result: Not implemented.
+  - Actual result: Pending task 11 actual CI and staging telemetry acceptance; capture the two required real evidence images only after verification.
 
 
 

@@ -20,13 +20,15 @@
     "qa:fixture": "tsx packages/mcp-audit/src/fixture.ts",
     "qa:agent": "tsx packages/mcp-audit/src/agent.ts",
     "qa:mcp": "tsx packages/mcp-audit/src/server.ts",
-    "lighthouse": "tsx scripts/lighthouse.ts"
+    "lighthouse": "tsx scripts/lighthouse.ts",
+    "ci:db": "tsx scripts/ci-db.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.148",
     "@axe-core/playwright": "^4.14.1",
     "@modelcontextprotocol/client": "^2.6.0",
     "@modelcontextprotocol/server": "^2.6.0",
+    "@sentry/react": "^11.29.0",
     "ai": "^7.1.18",
     "cloudinary": "^2.12.0",
     "dotenv": "^18.0.10",
@@ -40,6 +42,7 @@
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
     "use-webmcp-tool": "^0.5.0",
+    "web-vitals": "^6.2.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -50,11 +53,14 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/semver": "^7.8.0",
     "@vitejs/plugin-react": "^6.4.0",
     "chrome-launcher": "^1.2.3",
     "eslint": "^10.17.0",
     "jsdom": "^31.3.0",
+    "libsodium-wrappers": "^0.9.0",
     "lighthouse": "^13.9.1",
+    "mongodb-memory-server": "^12.1.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

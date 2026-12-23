@@ -1,0 +1,35 @@
+{
+  "origin": "http://127.0.0.1:51097",
+  "eventId": "f2601d2b623741d0b515893bce1b665b",
+  "flushed": true,
+  "privacyFixtureRedacted": true,
+  "vitals": {
+    "LCP": 1068,
+    "CLS": 0,
+    "INP": 104
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "workload": "One real click with an explicit controlled 80ms handler, not a production INP baseline",
+  "acknowledgements": [
+    {
+      "status": 200,
+      "items": [
+        "event"
+      ]
+    },
+    {
+      "status": 200,
+      "items": [
+        "trace_metric"
+      ]
+    },
+    {
+      "status": 200,
+      "items": []
+    }
+  ]
+}

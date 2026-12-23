@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import type { InferSchemaType } from 'mongoose';
 
 const postModelSchema = new Schema({
   text: { type: String, required: true, maxlength: 2000 },
@@ -10,6 +11,7 @@ const postModelSchema = new Schema({
 postModelSchema.index({ createdAt: -1 });
 postModelSchema.index({ authorUid: 1, clientMutationId: 1 }, { unique: true });
 export const PostModel = mongoose.model('Hw1Post', postModelSchema);
+export type StoredPost = InferSchemaType<typeof postModelSchema>;
 
 let connection: Promise<typeof mongoose> | undefined;
 export function connectDatabase(uri: string) {

@@ -6,16 +6,19 @@ import { v2 as cloudinary } from 'cloudinary';
 import { createApp } from '../../server/app';
 import { cloudConfig } from '../../server/media';
 import { liveAccount } from '../helpers/live';
+import { connectDatabase, disconnectDatabase, PostModel } from '../../server/model';
 let api: Server;
 let account: Awaited<ReturnType<typeof liveAccount>>;
 let publicId: string | undefined;
 test.beforeAll(async () => {
   account = await liveAccount();
+  await connectDatabase(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/hw01'); await PostModel.init();
   api = createApp().listen(3007, '127.0.0.1'); await once(api, 'listening');
 });
 test.afterAll(async () => {
   if (publicId) { const env = cloudConfig(); cloudinary.config({ cloud_name: env.CLOUDINARY_CLOUD_NAME, api_key: env.CLOUDINARY_API_KEY, api_secret: env.CLOUDINARY_API_SECRET }); await cloudinary.uploader.destroy(publicId); }
-  if (account) await account.cleanup();
+  if (account) { await PostModel.deleteMany({ authorUid: account.uid }); await account.cleanup(); }
+  await disconnectDatabase();
   if (api) await new Promise<void>(resolve => api.close(() => resolve()));
 });
 test('real Firebase login and direct browser upload to Cloudinary', async ({ page }) => {
@@ -34,7 +37,10 @@ test('real Firebase login and direct browser upload to Cloudinary', async ({ pag
   expect(response.status()).toBe(200);
   const result: unknown = await response.json();
   if (result && typeof result === 'object' && 'public_id' in result && typeof result.public_id === 'string') publicId = result.public_id;
-  await expect(page.getByRole('status', { name: '' }).filter({ hasText: 'Photo uploaded and ready.' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Your moment is shared.' })).toBeVisible();
+  await expect(page.getByRole('article').filter({ hasText: 'A fictional community garden moment.' })).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByRole('article').filter({ hasText: 'A fictional community garden moment.' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
 });

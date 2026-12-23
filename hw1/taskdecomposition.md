@@ -81,11 +81,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-07 — API đăng và đọc bài**
+- [x] **HW01-07 — API đăng và đọc bài**
   - Công việc: GET/POST /api/v2/posts, sort newest, Zod data và URL provider, authorUid từ token; secure mutation và persisted URL only; valid error statuses.
   - Acceptance / verify: Đăng bài thật và reload vẫn có; invalid 400, unauthorized 401.
   - Commit: `feat(hw01): 07 posts-api`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/posts.test.ts (4/4); npm.cmd run test:upload:live (1/1 real Firebase/Cloudinary/MongoDB). Browser posted photo and reloaded persisted card; test resources cleaned up. Invalid/spoofed 400 and unauthenticated 401 verified; newest sort and idempotency implemented.
 
 
 

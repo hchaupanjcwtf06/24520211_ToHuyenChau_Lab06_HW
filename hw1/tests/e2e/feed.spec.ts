@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { previewPosts } from '../../src/sample';
 test('feed, stories, keyboard dialog and mobile layout', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
+  await page.route('**/api/v2/posts', route => route.fulfill({ json: previewPosts }));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Life, a little closer.' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Open story:/ })).toHaveCount(3);

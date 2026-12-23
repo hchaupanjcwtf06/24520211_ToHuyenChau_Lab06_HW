@@ -77,11 +77,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-07 — Streaming UI baseline**
+- [x] **BONUS04-07 — Streaming UI baseline**
   - Tasks: Synthetic deterministic token stream or approved real provider; show loading/cancel/completion and baseline render measurement, bounded timer cleanup.
   - Acceptance / verify: Baseline interaction and stream test reproducible.
   - Commit: `feat(bonus04): 07 stream`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint/build, deterministic source unit1/1, real Edge stream/cancel interaction E2E1/1. All tokens complete in exact order, baseline requests exactly one update per token, actual text commits observed; input stays usable and cancellation prevents subsequent updates, timers cleaned.
 
 
 

@@ -1,0 +1,2 @@
+import {test,expect} from 'vitest';import {sourceText,tokens,tokenInterval} from '../src/stream-source.js';
+test('bounded deterministic synthetic source retains every character in order',()=>{expect(tokens.join('')).toBe(sourceText);expect(tokens.length).toBeGreaterThan(100);expect(tokens.length).toBeLessThan(1000);expect(tokens.every(token=>token.length>0&&token.length<=4)).toBe(true);expect(tokenInterval).toBe(4);});

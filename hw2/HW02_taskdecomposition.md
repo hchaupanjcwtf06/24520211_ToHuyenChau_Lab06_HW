@@ -53,11 +53,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-04 — Tạo web fixture kiểm thử a11y**
+- [x] **HW02-04 — Tạo web fixture kiểm thử a11y**
   - Công việc: Trang mới gồm nút unlabeled, form thiếu label, heading lỗi và trang tốt; route local, test fixture được đánh dấu.
   - Acceptance / verify: Playwright chạy trang lỗi và trang sạch; fixture không được deploy như app thật.
   - Commit: `feat(hw02): 04 fixture`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/fixture.test.ts (actual Edge rendered broken unlabeled button/input/heading and clean control route). Independent local-only test fixture; not a deployed application.
 
 
 

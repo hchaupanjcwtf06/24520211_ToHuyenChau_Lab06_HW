@@ -61,11 +61,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-05 — UI tracker**
+- [x] **HW03-05 — UI tracker**
   - Tasks: Streak card, standings table, rank changes, loading/empty/error states, accessible table/keyboard, charts if needed.
   - Acceptance / verify: Dashboard responsive, screen reader labels, stable keys.
   - Commit: `feat(hw03): 05 dashboard`
-  - Actual result: Not implemented.
+  - Actual result: PASS — strict production build/lint and actual Edge dashboard.spec.ts 1/1 at desktop/mobile: streak 3, league table, second-bottom label, keyboard skip link, no horizontal viewport overflow, loading/empty/error/retry states. Accessible table headers and stable entity keys.
 
 
 

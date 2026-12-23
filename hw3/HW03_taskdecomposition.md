@@ -85,11 +85,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-08 — Vitest regression suite**
+- [x] **HW03-08 — Vitest regression suite**
   - Tasks: Test streak/standing logic, validation, network error, error boundary and update race; strict types.
   - Acceptance / verify: npm test/typecheck/lint pass.
   - Commit: `test(hw03): 08 unit-tests`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS — npm.cmd run typecheck, npm.cmd run lint, npm.cmd test: 5 files / 8 tests. Includes streak/standing/validation, network and malformed response errors, actual React ErrorBoundary rendering fault, PII scrubbing, snapshot revision/dedup race and 12 concurrent persisted updates without lost writes; corrupt storage fails closed.
 
 
 

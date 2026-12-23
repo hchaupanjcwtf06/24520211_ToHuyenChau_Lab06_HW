@@ -95,11 +95,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-09 — M3: custom MCP + bounded ToolLoopAgent**
+- [x] **MINIPROJECT-09 — M3: custom MCP + bounded ToolLoopAgent**
   - Work: Fresh MCP dev QA server v2, scan secrets, Playwright audit route, propose a11y patch gated human approval, structuredContent/isError, stopWhen cap 15 and stdio safe logs, root AGENTS scopes.
   - Acceptance / verify: MCP integration actual tools, read-only scan, denied no writes, approved controlled patch, cap tests.
   - Commit: `feat(miniproject): 09 dev-agent`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint and compiled QA package; actual MCP v2 integration tests 3/3, redacted bounded scan, fixed-route Playwright/axe before/after, denied/no-write, controlled host-approved patch, stale/expired/replay/junction denial; SDK model loop exactly 15 steps and continuation refused. Real configured Gemini -> actual MCP scan completed 2 steps, stop, no tool errors. Interactive CLI approval fails closed unattended; no fabricated human consent.
 
 
 

@@ -40,3 +40,6 @@ HW02 task 07: importing actual AI SDK 7 ToolLoopAgent exposed upstream declarati
 HW02 task 08: initial MCP v2 callTool signature and approval input narrowing produced compiler errors; corrected to two arguments and Zod safeParse. Strict build passes. Actual configured Gemini run called MCP and completed in 2/15 steps; all values remained masked. AI SDK 7 uses toolApproval and responseMessages rather than deprecated slide APIs.
 
 HW02 final: evidence capture was started while browser verification still held port 4182; it failed EADDRINUSE before capturing any image. Waited for the pipeline to finish. Final run also discovered duplicate compiled test discovery (22 files); added explicit Vitest source-test include so reports count each test once, then reran. No result fabricated.
+
+## HW3
+2026-12-24, bootstrap request: an unnecessary empty data-URL CSS import caused Vite/PostCSS ENOENT. Removed the import; strict build rerun below. No Exercise files changed.

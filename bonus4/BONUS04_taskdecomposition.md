@@ -93,11 +93,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-09 — WCAG AA hardening**
+- [x] **BONUS04-09 — WCAG AA hardening**
   - Tasks: 44x44 touch sizes, contrast >=4.5:1, focus-visible, labels/semantic buttons, modal keyboard no trap, responsive dark theme.
   - Acceptance / verify: Computed sizes/contrast and Playwright keyboard check.
   - Commit: `feat(bonus04): 09 accessibility`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint/build; real Edge desktop/mobile axe WCAG AA, all defined text contrast pairs >=4.5, computed 44px controls, keyboard skip/dialog focus/Tab/Escape restoration and 360px no-overflow E2E1/1. Native semantic dialog, visible focus and responsive dark theme.
 
 
 

@@ -57,11 +57,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-04 — Giao diện Newsfeed và Stories**
+- [x] **HW01-04 — Giao diện Newsfeed và Stories**
   - Công việc: StoriesStrip, EvidenceUploadForm, PostStream, EvidencePostCard; responsive, stable _id keys, lazy image alt, label, native button, aria-pressed/aria-label, keyboard focus.
   - Acceptance / verify: Không console warnings, keyboard thao tác được, Stories và post hiện đúng.
   - Commit: `feat(hw01): 04 feed-ui`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd run test:e2e -- tests/e2e/feed.spec.ts (1/1, real Edge). Verified 3 stories, preview post, Enter/Escape focus restoration, 390px overflow and zero browser console/page errors. Preview post explicitly labeled fictional; no screenshots saved.
 
 
 

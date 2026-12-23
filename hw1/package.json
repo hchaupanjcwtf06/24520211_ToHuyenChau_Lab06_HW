@@ -12,7 +12,8 @@
         "test": "vitest run --maxWorkers 2",
         "build": "tsc --noEmit && vite build",
         "verify": "npm run typecheck && npm run lint && npm test && npm run build",
-        "test:auth:live": "tsx tests/live-auth.ts"
+        "test:auth:live": "tsx tests/live-auth.ts",
+        "test:e2e": "playwright test"
     },
     "dependencies": {
         "dotenv": "^18.0.10",
@@ -26,6 +27,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@playwright/test": "^1.66.1",
         "@types/express": "^5.0.6",
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",

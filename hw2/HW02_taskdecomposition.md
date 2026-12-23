@@ -61,11 +61,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-05 — Tool audit_wcag_route**
+- [x] **HW02-05 — Tool audit_wcag_route**
   - Công việc: Headless Playwright accessibility tree/ARIA snapshot tương thích phiên bản, kiểm tra label/button/heading và a11y checks; URL allowlist local/test, timeout, browser close finally, count+violations.
   - Acceptance / verify: Tool audit route thật phát hiện đúng lỗi, invalid URL/timeout có isError.
   - Commit: `feat(hw02): 05 wcag-tool`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/audit.test.ts (2/2). Real Edge+axe finds button-name, label and heading-order defects; clean route has zero violations. ARIA snapshot returned; nonallowlisted URL and timeout produce recoverable isError; browser closes finally.
 
 
 

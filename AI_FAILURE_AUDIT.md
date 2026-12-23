@@ -32,3 +32,5 @@ Task 12 verification outcome: full final pipeline passed after the Pusher lifecy
 
 ## HW2
 2026-12-24 — Initial read-only configuration-name inspection had an unmatched PowerShell brace and failed before reading files. Corrected the command and confirmed only variable names/configured flags were printed. No secret exposed. Application checks will be recorded per task.
+
+HW2 task 05 — Actual axe browser test failed because browser.newPage creates a single-page owned context and axe needs an additional analysis page. Corrected to browser.newContext plus context.newPage; kept browser close in finally. No a11y checks disabled.

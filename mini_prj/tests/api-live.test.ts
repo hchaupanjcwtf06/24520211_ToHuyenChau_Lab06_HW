@@ -47,3 +47,5 @@ test('real Mongo indexes, verified Firebase ownership, validation and idempotent
  expect((await call('/api/v2/posts/'+row._id,'DELETE')).status).toBe(204);
  expect(await db.Post.countDocuments()).toBe(0);
 },30000);
+
+test('verified post-match reaction persists as football content',async()=>{const response=await call('/api/v2/posts','POST',{clientRequestId:randomUUID(),title:'After the fictional final whistle',body:'A neutral supporter reaction to a simulated match.',track:'football',kind:'reaction'});expect(response.status).toBe(201);const row=await response.json() as {_id:string;kind:string;track:string};expect(row.kind).toBe('reaction');expect(row.track).toBe('football');expect(await db.Post.countDocuments({_id:row._id,ownerId:uids[0],kind:'reaction'})).toBe(1);});

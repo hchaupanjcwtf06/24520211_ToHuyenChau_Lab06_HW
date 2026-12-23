@@ -71,11 +71,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-06 — M2: FC tracker and reactions**
+- [x] **MINIPROJECT-06 — M2: FC tracker and reactions**
   - Tasks: Consecutive losing streak pure calculation, second-from-bottom standings delta, post-match stories/reaction feed; synthetic match seed labeled, tests win/draw/pending/ties.
   - Acceptance / verify: Tracker correct on edge cases, route responsive.
   - Commit: `feat(miniproject): 06 track-b`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint; pure football tests 2/2 for latest finals, win/draw reset, pending, duplicates, deterministic ties, second-bottom and delta; responsive Edge tracker/reaction-auth guard test 1/1; real Mongo/Firebase API tests 2/2 include persisted authenticated football reaction. Fixtures explicitly simulated.
 
 
 

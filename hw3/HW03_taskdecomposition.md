@@ -93,11 +93,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-09 — Playwright và Lighthouse**
+- [x] **HW03-09 — Playwright và Lighthouse**
   - Tasks: E2E streak edge & reaction update, keyboard/accessible name; measure Lighthouse a11y >=95 on main routes using a real browser.
   - Acceptance / verify: E2E passes, save text/JSON report if needed and actual measurement score.
   - Commit: `feat(hw03): 09 e2e-a11y`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS — strict build/typecheck/lint; Edge E2E 3/3 (responsive/states, win/draw/pending/postponed edges, keyboard names, two-client reaction dedup/persistence). Genuine Lighthouse 13.9.1 main-route accessibility 100/100, no failed audits; evidence/lighthouse.json. No test screenshots generated. Added final lighthouse gate and ignored compiled server output.
 
 
 

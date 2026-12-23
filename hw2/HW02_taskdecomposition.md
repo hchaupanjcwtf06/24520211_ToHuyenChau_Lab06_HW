@@ -85,11 +85,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-08 — ToolLoopAgent bounded**
+- [x] **HW02-08 — ToolLoopAgent bounded**
   - Công việc: MCP client/adapter đăng ký 3 tools, stopWhen isStepCount(15) hoặc tương đương đã kiểm chứng, approval tool mutating, provider key từ env.
   - Acceptance / verify: Thực chạy agent với model cấu hình thật khi cần; test deterministic 15-step cap, không ghi tự động.
   - Commit: `feat(hw02): 08 agent`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — strict build and lint; agent.test.ts 1/1 executes actual ToolLoopAgent against deterministic provider, exactly 15 MCP calls/model steps then refuses continuation. Configured live Gemini completed real MCP scan in 2/15 steps. Exactly three tools; signed approval requests, bounded calls, trusted-host one-use grants, noninteractive default deny.
 
 
 

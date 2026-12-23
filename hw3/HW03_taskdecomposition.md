@@ -53,11 +53,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-04 — Logic standings và delta**
+- [x] **HW03-04 — Logic standings và delta**
   - Tasks: Calculate rankings/points according to defined rules, position delta and second-from-bottom by league size; documented tie rules.
   - Acceptance / verify: Tests for rank change, n<2, ties, invalid data.
   - Commit: `feat(hw03): 04 standings`
-  - Actual result: Not implemented.
+  - Actual result: PASS — strict typecheck/lint; standings.test.ts 1/1 validates deterministic points/GD/GF/team-id ties, positive-up delta against previous final match, second-from-bottom for n>=2, n<2 null, duplicate/order stability and invalid scores/teams. Simulated Man Dan seed ranks 5/6 with 3 points.
 
 
 

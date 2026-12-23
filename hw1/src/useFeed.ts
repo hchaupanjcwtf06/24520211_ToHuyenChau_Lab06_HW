@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { postsSchema, postSchema, type CreatePost, type Post } from '../shared/contracts';
+import { postsSchema, postSchema, type CreatePost } from '../shared/contracts';
+import { reconcile, type FeedPost } from './feedState';
 import { token } from './auth';
 export async function savePost(input: CreatePost, signal?: AbortSignal) {
   const response = await fetch('/api/v2/posts', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify(input), ...(signal ? { signal } : {}) });
@@ -7,7 +8,7 @@ export async function savePost(input: CreatePost, signal?: AbortSignal) {
   return postSchema.parse(await response.json());
 }
 export function useFeed() {
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<FeedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
@@ -16,7 +17,7 @@ export function useFeed() {
     void fetch('/api/v2/posts', { signal: controller.signal }).then(async response => {
       if (!response.ok) throw new Error('Could not load moments. Please try again.');
       return postsSchema.parse(await response.json());
-    }).then(data => { if (!controller.signal.aborted) { setPosts(data); setLoading(false); } }).catch((failure: unknown) => {
+    }).then(data => { if (!controller.signal.aborted) { setPosts(current => current.reduce<FeedPost[]>((all, post) => reconcile(all, post), data)); setLoading(false); } }).catch((failure: unknown) => {
       if (!controller.signal.aborted) { setError(failure instanceof Error ? failure.message : 'Could not load moments.'); setLoading(false); }
     });
     return () => controller.abort();

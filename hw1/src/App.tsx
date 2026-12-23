@@ -2,9 +2,10 @@ import { useSession } from './auth';
 import { SessionPanel } from './SessionPanel';
 import { EvidenceUploadForm, PostStream, StoriesStrip } from './Feed';
 import { stories } from './sample';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { UploadStatus, useDirectUpload } from './useDirectUpload';
 import { savePost, useFeed } from './useFeed';
+import { reconcile, rollback } from './feedState';
 
 export function App() {
   const { user, ready } = useSession();
@@ -13,10 +14,25 @@ export function App() {
   const [sharing, setSharing] = useState(false);
   const [shareError, setShareError] = useState('');
   const [uploaded, setUploaded] = useState(false);
+  const attempt = useRef<{ text: string; file: File; uid: string; mediaUrl: string; clientMutationId: string } | null>(null);
   async function share(text: string, file: File) {
+    if (!user) return false;
     setUploaded(false); setShareError(''); setSharing(true);
-    try { const mediaUrl = await upload.upload(file); const post = await savePost({ text, mediaUrl, clientMutationId: crypto.randomUUID() }); feed.setPosts(current => [post, ...current.filter(item => item._id !== post._id)]); setUploaded(true); return true; }
-    catch (error: unknown) { setShareError(error instanceof Error ? error.message : 'Could not share your moment.'); return false; }
+    let mutationId: string | undefined;
+    try {
+      let current = attempt.current;
+      if (!current || current.file !== file || current.text !== text || current.uid !== user.uid) {
+        current = { text, file, uid: user.uid, mediaUrl: await upload.upload(file), clientMutationId: crypto.randomUUID() };
+        attempt.current = current;
+      }
+      mutationId = current.clientMutationId;
+      const createdAt = new Date().toISOString();
+      const pending = { _id: `pending:${mutationId}`, text, mediaUrl: current.mediaUrl, clientMutationId: mutationId, authorUid: user.uid, authorName: user.displayName ?? 'Community member', createdAt, updatedAt: createdAt, pending: true };
+      feed.setPosts(posts => reconcile(posts, pending));
+      const post = await savePost({ text, mediaUrl: current.mediaUrl, clientMutationId: mutationId });
+      feed.setPosts(posts => reconcile(posts, post)); setUploaded(true); attempt.current = null; return true;
+    }
+    catch (error: unknown) { if (mutationId) { const failedId = mutationId; feed.setPosts(posts => rollback(posts, failedId, user.uid)); } setShareError(error instanceof Error ? error.message : 'Could not share your moment.'); return false; }
     finally { setSharing(false); }
   }
   return <><a className="skip-link" href="#main">Skip to feed</a>

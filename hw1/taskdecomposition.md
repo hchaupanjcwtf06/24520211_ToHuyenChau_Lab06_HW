@@ -89,11 +89,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-08 — Optimistic UI**
+- [x] **HW01-08 — Optimistic UI**
   - Công việc: Thêm pending post, confirm bằng canonical _id, rollback/retry khi thất bại, chống click đôi ở UI; không refetch toàn bộ feed mỗi event.
   - Acceptance / verify: Test success/failure/duplicate click, không ghost card.
   - Commit: `feat(hw01): 08 optimistic`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/optimistic.test.ts (2/2); npm.cmd run test:e2e -- tests/e2e/optimistic.spec.ts (1/1 controlled Firebase/provider/API fixture). Verified pending, rollback, retry reuses mutation ID, double click sends once, canonical dedup and no publish-time full-feed GET.
 
 
 

@@ -95,11 +95,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-09 — Flush reconnect**
+- [x] **BONUS01-09 — Flush reconnect**
   - Tasks: window online listener cleanup, queue processing serialized, exponential bounded retry, remove after success, handle duplicate cached response.
   - Acceptance / verify: Offline -> online auto flush; concurrent triggers do not duplicate.
   - Commit: `feat(bonus01): 09 flush`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict types/lint/build; flusher tests 2/2 verify concurrent promise coalescing, serialized sends, persisted exponential backoff/five-attempt cap and permanent rejection without retry; Edge tests 2/2 include real Mongo offline/reload/reconnect, nine triggers -> one POST, one canonical DOM/DB row, native queue empty. Same UUID retained; cleanup aborts requests/timers/listeners.
 
 
 

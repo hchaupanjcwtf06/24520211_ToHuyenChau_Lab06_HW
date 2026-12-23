@@ -1,0 +1,4 @@
+import {useEffect,useRef,useState} from 'react';import type {z} from 'zod';
+export function useResource<T>(url:string,schema:z.ZodType<T>){const generation=useRef(0);const [state,setState]=useState<{data?:T;error?:string;loading:boolean}>({loading:true});
+ useEffect(()=>{const current=++generation.current,controller=new AbortController();setState({loading:true});void fetch(url,{signal:controller.signal}).then(async response=>{if(!response.ok)throw new Error('Request unavailable');return schema.parse(await response.json());}).then(data=>{if(!controller.signal.aborted&&generation.current===current)setState({loading:false,data});}).catch(()=>{if(!controller.signal.aborted&&generation.current===current)setState({loading:false,error:'Could not load this view. Please retry.'});});return()=>controller.abort();},[url,schema]);return state;
+}

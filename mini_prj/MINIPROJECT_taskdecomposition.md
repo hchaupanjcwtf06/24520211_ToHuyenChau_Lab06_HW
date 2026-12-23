@@ -37,11 +37,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-02 — M1: router, Split Context và forms**
+- [x] **MINIPROJECT-02 — M1: router, Split Context và forms**
   - Tasks: React Router v7 /dossier/:id, /tracker, feed; Split Context pure useReducer, FormContext synchronized fields, derived filters, request AbortController cleanup, keyboard navigation, native dialog.
   - Acceptance / verify: Routing/forms/filter/state isolation, no stale response, keyboard tests.
   - Commit: `feat(miniproject): 02 routing-state`
-  - Actual results: Not performed.
+  - Actual result: PASS — strict typecheck/lint; state.test.tsx 2/2 (pure reducer, dispatch context isolation, stale-response rejection and abort cleanup); actual Edge routing.spec.ts 1/1 routes/dossier, derived filters, synchronized FormContext fields, native dialog Escape and labeled local preview. Backend publication is intentionally gated until verified auth exists.
 
 
 

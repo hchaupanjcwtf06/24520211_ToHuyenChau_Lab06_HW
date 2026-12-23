@@ -1,0 +1,3 @@
+import express from 'express';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import {config} from 'dotenv';
+config({quiet:true});export function application(){const app=express();app.disable('x-powered-by');app.get('/api/health',(_request,response)=>response.json({ok:true,assignment:'bonus04'}));app.use(express.static(resolve('dist/web')));app.get('/{*page}',(_request,response)=>response.sendFile(resolve('dist/web/index.html')));return app;}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)application().listen(Number(process.env.PORT??4194),'127.0.0.1');

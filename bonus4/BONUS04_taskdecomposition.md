@@ -29,11 +29,11 @@ Create a new demo app including secure upload-ingestion and UI streaming/a11y. B
 
 Each task line is one commit; append actual results below the task before committing.
 
-- [ ] **BONUS04-01 — Initialize frontend/API demo**
+- [x] **BONUS04-01 — Initialize frontend/API demo**
   - Tasks: React 19 strict TS Zod, Express 5, test scripts, harmless fixture byte samples, env example, no legacy.
   - Acceptance / verify: Build/typecheck base pass.
   - Commit: `chore(bonus04): 01 bootstrap`
-  - Actual results: Not implemented yet.
+  - Actual result: PASS: Node 24.22 compatible; current Multer 2.5.0 >=2.3 and Sharp 0.35.6 installed, audit 0; strict typecheck/lint/build, harmless original image/invalid-fixture test 1/1 and real Edge dark-shell/keyboard/mobile test 1/1. Independent source/config, no credentials or legacy code; completed articles and blocked Mini changes excluded.
 
 
 
@@ -117,7 +117,7 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-12 — Evidence và root docs**
+- [ ] **BONUS04-12 — Evidence and root docs**
   - Work: 2 images, README/audit/AGENTS root, document measured performance/security and no unsupported claims.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus04): 12 delivery`
@@ -131,7 +131,7 @@ Each task line is one commit; append actual results below the task before commit
 
 - BONUS04/evidence/02.png — Accessible streaming interface, actual Lighthouse/contrast/keyboard and DevTools INP/interaction verification.
 
-## Báo cáo sau khi hoàn thành
+## Completion report
 
 - Number of commits for this exercise: 12; provide a list of 12 hashes + messages.
 

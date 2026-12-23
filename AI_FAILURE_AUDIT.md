@@ -94,3 +94,6 @@ Bonus 1 task 11: added explicit main tabindex -1 so keyboard skip navigation dem
 Bonus 1 task 12 capture: programmatic Vite preview defaulted to IPv6 localhost while capture opened IPv4, causing refusal before any screenshot. Confirmed the listener, closed only the owned headless browser/capture processes, and removed only the identified empty b01_evidence test database. Set preview host explicitly to 127.0.0.1 and made pre-capture failures clean up automatically. No screenshot was fabricated, overwritten or discarded.
 
 Bonus 1 task 12 continuation: screenshot01 and the real completed online flow were retained when DevTools rejected its WebSocket origin. Added a process-scoped allowlist for only devtools://devtools (no wildcard or Windows setting), then captured screenshot02 from a separate owned headless browser reloading the same canonical Mongo record. Console provenance is explicit; original screenshot01 unchanged. One resume command ran from root and could not find its ignored helper; reran from bonus1. Both genuine PNGs were visually inspected and all capture resources cleaned by validated test namespace/canonical ID. Final strict types/lint and npm audit passed (0 vulnerabilities).
+
+## Bonus 4
+2026-12-24: no Bonus 4 implementation error recorded at foundation creation; only actual findings will be appended.

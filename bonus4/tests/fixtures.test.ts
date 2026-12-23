@@ -1,0 +1,2 @@
+import {test,expect} from 'vitest';import sharp from 'sharp';import {imageBytes,harmlessExecutableLike,plainText} from './images.js';
+test('new harmless fixtures contain real tiny images and inert invalid samples',async()=>{for(const format of ['png','jpeg','webp'] as const){const metadata=await sharp(await imageBytes(format)).metadata();expect(metadata.format).toBe(format);expect(metadata.width).toBe(12);expect(metadata.height).toBe(12);}expect(harmlessExecutableLike.length).toBeLessThan(100);expect(plainText.toString()).toContain('This is text');});

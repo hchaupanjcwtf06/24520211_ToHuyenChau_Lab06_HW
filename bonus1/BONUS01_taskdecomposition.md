@@ -71,11 +71,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-06 — Change stream and dedup**
+- [x] **BONUS01-06 — Change stream and dedup**
   - Tasks: Pusher event from Mongo Change Streams, Zod event, dedup by _id/clientRequestId/reconcile canonical, cleanup.
   - Acceptance / verify: Two clients, any local+event arrival order results in only 1 card.
   - Commit: `feat(bonus01): 06 pusher`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint/build; live Mongo Change Streams -> Pusher -> two Edge clients test 1/1. HTTP response deliberately held while both clients render canonical Sent, then released; observer confirms all four actual events including three duplicates, still one DOM card and one DB row; cached retry 200. Isolated database cleaned; socket/listener/iterator cleanup implemented.
 
 
 

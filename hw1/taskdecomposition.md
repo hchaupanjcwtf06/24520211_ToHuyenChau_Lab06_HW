@@ -65,11 +65,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-05 — API cấp signed upload**
+- [x] **HW01-05 — API cấp signed upload**
   - Công việc: POST /api/v2/media/sign, kiểm tra MIME/size/positive integer, Firebase guard, private secret ở server; Cloudinary signed params folder/timestamp/key; TTL phù hợp provider, restrict upload.
   - Acceptance / verify: Test valid sign, 400 sai size/MIME, 401 unauth, bundle không có secret.
   - Commit: `feat(hw01): 05 sign-api`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/sign.test.ts (7/7); npm.cmd run build. Built bundle scanned against configured private secrets and Admin markers: PASS. Contract validates MIME/size and auth; provider timestamp TTL 3600s. Provider format restriction signed; provider 5MiB cap unverified and documented.
 
 
 

@@ -21,3 +21,5 @@ Task 03 is in progress, uncommitted: npm.cmd run typecheck and npm.cmd run lint 
 Firebase implementation references: https://firebase.google.com/docs/auth/web/password-auth and https://firebase.google.com/docs/auth/admin/verify-id-tokens .
 
 Task 03 blocker resolved after user enabled Email/Password: npm.cmd run test:auth:live PASS (real login, Admin verification, logout/listener cleanup; temporary account deleted). Shared AGENTS now records the user workflow override for all 8 exercises; only HW1 is being implemented.
+
+Upload policy: signing accepts only JPEG/PNG/WebP and a positive integer size <= 5 MiB. Cloudinary signatures use server-selected folder/public ID, no overwrite, allowed_formats=jpg,png,webp, SHA-256 and provider timestamp validity 3600 seconds. This does not bind the file bytes or guarantee provider enforcement of the declared size. Provider-level 5 MiB enforcement remains unverified; persisted uploads will be checked against provider metadata. Source: https://cloudinary.com/documentation/authentication_signatures .

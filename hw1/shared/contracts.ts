@@ -34,3 +34,19 @@ export type Post = z.infer<typeof postSchema>;
 export type CreatePost = z.infer<typeof createPostSchema>;
 export type Story = z.infer<typeof storySchema>;
 export type SignRequest = z.infer<typeof signRequestSchema>;
+export const signResponseSchema = z.strictObject({
+  uploadUrl: z.url().regex(/^https:\/\/api\.cloudinary\.com\/v1_1\/[a-z0-9_-]+\/image\/upload$/),
+  cloudName: z.string().regex(/^[a-z0-9_-]+$/),
+  apiKey: z.string().min(1),
+  signature: z.string().regex(/^[a-f0-9]{64}$/),
+  expiresAt: z.number().int().positive(),
+  ttlSeconds: z.literal(3600),
+  params: z.strictObject({
+    timestamp: z.number().int().positive(),
+    folder: z.string().regex(/^hw1\/[a-f0-9]{64}$/),
+    public_id: z.uuid(),
+    overwrite: z.literal('false'),
+    allowed_formats: z.literal('jpg,png,webp')
+  })
+});
+export type SignResponse = z.infer<typeof signResponseSchema>;

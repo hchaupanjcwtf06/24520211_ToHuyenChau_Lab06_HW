@@ -113,11 +113,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-11 — Rà bảo mật và accessibility**
+- [x] **HW01-11 — Rà bảo mật và accessibility**
   - Công việc: Rà secret leak, CORS, legacy APIs, malformed requests, failed fetch, auth status, upload guard và a11y; Multer >=2.3.0 nếu thực sự có proxy avatar (không thêm proxy media để làm số).
   - Acceptance / verify: Rà build output và console sạch; không leak, test regression pass.
   - Commit: `feat(hw01): 11 hardening`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/security.test.ts tests/auth.test.ts tests/sign.test.ts tests/posts.test.ts tests/realtime.test.ts (19/19); npm.cmd run test:e2e -- tests/e2e/accessibility.spec.ts (desktop/mobile axe A/AA zero violations after contrast fix); npm.cmd run build; npm.cmd run check:secrets PASS. CORS, 400/401/403/413/429, headers, upload guard and sanitized errors verified. Mongoose 8 dependency risk and provider-size limitation documented, not claimed fixed.
 
 
 

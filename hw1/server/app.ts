@@ -6,14 +6,21 @@ import { createPostSchema, signRequestSchema, postsSchema } from '../shared/cont
 import { createSignature } from './media';
 import { mongoPosts, verifyMedia, type PostRepository, type MediaValidator } from './posts';
 import { publishPost, type PostPublisher } from './realtime';
+import { securityHeaders, mutationLimit } from './security';
 export function createApp(verify?: TokenVerifier, sign = createSignature, posts: PostRepository = mongoPosts, validateMedia: MediaValidator = verifyMedia, publish: PostPublisher = publishPost) {
   const app = express();
+  securityHeaders(app);
   app.use(express.json({ limit: '16kb' }));
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.get('/api/v2/session', firebaseGuard(verify), (_req, res) => { res.json(res.locals.identity); });
   app.get('/api/v2/posts', async (_req, res) => { res.json(postsSchema.parse(await posts.list())); });
   app.use('/api/v2', (req, res, next) => {
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return firebaseGuard(verify)(req, res, next);
+    next();
+  });
+  const limit = mutationLimit();
+  app.use('/api/v2', (req, res, next) => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return limit(req, res, next);
     next();
   });
   app.post('/api/v2/media/sign', (req, res) => {

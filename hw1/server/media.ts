@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { v2 as cloudinary } from 'cloudinary';
 import { z } from 'zod';
 import { signResponseSchema, type SignResponse } from '../shared/contracts';
+import { HttpError } from './errors';
 cloudinary.config({ signature_algorithm: 'sha256' });
 
 const cloudConfigSchema = z.object({
@@ -9,7 +10,11 @@ const cloudConfigSchema = z.object({
   CLOUDINARY_API_KEY: z.string().min(1),
   CLOUDINARY_API_SECRET: z.string().min(1)
 });
-export function cloudConfig() { return cloudConfigSchema.parse(process.env); }
+export function cloudConfig() {
+  const parsed = cloudConfigSchema.safeParse(process.env);
+  if (!parsed.success) throw new HttpError(503, 'Image service is not configured');
+  return parsed.data;
+}
 export function authorFolder(uid: string) { return `hw1/${createHash('sha256').update(uid).digest('hex')}`; }
 export function createSignature(uid: string): SignResponse {
   const env = cloudConfig();

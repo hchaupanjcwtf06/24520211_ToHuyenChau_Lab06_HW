@@ -21,3 +21,4 @@ Lab06_24520211/
 **/*.pfx
 **/secrets/
 **/.credentials/
+**/*credentials*.json

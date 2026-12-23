@@ -19,6 +19,7 @@ export function attachRealtime(client: FeedConnection, receive: (post: Post) => 
   channel.bind('pusher:subscription_error', offline);
   client.connection.bind('disconnected', offline);
   client.connection.bind('unavailable', offline);
+  client.connection.bind('connecting', offline);
   client.connection.bind('error', offline);
   return () => {
     channel.unbind('post:created', delta);
@@ -26,6 +27,7 @@ export function attachRealtime(client: FeedConnection, receive: (post: Post) => 
     channel.unbind('pusher:subscription_error', offline);
     client.connection.unbind('disconnected', offline);
     client.connection.unbind('unavailable', offline);
+    client.connection.unbind('connecting', offline);
     client.connection.unbind('error', offline);
     client.unsubscribe('hw1-feed'); client.disconnect();
   };

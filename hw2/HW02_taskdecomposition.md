@@ -117,11 +117,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-12 — Evidence và tài liệu chung**
+- [x] **HW02-12 — Evidence và tài liệu chung**
   - Công việc: Chụp đúng 2 ảnh, root README/audit/AGENTS, kiểm tra end-to-end.
   - Acceptance / verify: 12 task đủ, 2 ảnh thật, no leak.
   - Commit: `docs(hw02): 12 delivery`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run verify: strict build + ESLint + 11 source test files / 14 tests. Exactly two genuine browser DevTools screenshots captured and visually inspected; measured stdio/approval/audit results and verification log saved. Local env/reference/control state ignored, no secrets staged. Live Gemini completed real MCP scan. No HW2 deployment or CI required.
 
 
 

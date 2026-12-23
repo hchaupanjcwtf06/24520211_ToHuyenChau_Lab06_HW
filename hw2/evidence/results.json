@@ -1,0 +1,100 @@
+{
+  "first": {
+    "source": "Actual MCP v2 stdio client; isolated synthetic fixture",
+    "cleanScan": {
+      "ok": true,
+      "data": {
+        "files": 0,
+        "findings": [],
+        "count": 0
+      }
+    },
+    "maskedScan": {
+      "ok": true,
+      "data": {
+        "files": 1,
+        "findings": [
+          {
+            "path": "synthetic.ts",
+            "line": 1,
+            "kind": "ast-secret-literal",
+            "value": "[redacted]"
+          }
+        ],
+        "count": 1
+      }
+    },
+    "audit": {
+      "ok": true,
+      "count": 3,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "count": 1,
+          "targets": [
+            [
+              "#save"
+            ]
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "count": 1,
+          "targets": [
+            [
+              "h3"
+            ]
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "count": 1,
+          "targets": [
+            [
+              "#email"
+            ]
+          ]
+        }
+      ],
+      "snapshot": "- main:\n  - paragraph: TEST FIXTURE — deliberate defects, never a production application.\n  - heading \"Accessibility repair lab\" [level=1]\n  - heading \"Settings\" [level=3]\n  - textbox\n  - button\n- complementary: Audit this page, preview the exact patch, then request human approval."
+    }
+  },
+  "second": {
+    "source": "Actual controlled approval fixture, not unattended human consent",
+    "preview": {
+      "beforeHash": "143324d545afd9b8e2ebe588d37d4862f65f2b8731c52b287aa8e44283f53fc9",
+      "afterHash": "36fa45a587d16efe8e6bc24e11195f0e49e382d488ea8a4bceacc210f0e20418",
+      "diff": "Index: fixture/broken.html\n===================================================================\n--- fixture/broken.html\tbefore\n+++ fixture/broken.html\tafter\n@@ -1,1 +1,1 @@\n-<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>HW2 intentional accessibility fixture</title><style>body{font:18px system-ui;background:#f4f6f0;color:#24372c;margin:60px;max-width:900px}main{background:white;padding:32px;border:1px solid #bac8b8;border-radius:12px}button,input{font:inherit;padding:12px;margin:12px}button{min-width:60px;min-height:45px}aside{color:#42573f}</style></head><body><main><p>TEST FIXTURE — deliberate defects, never a production application.</p><h1>Accessibility repair lab</h1><h3>Settings</h3><input id=\"email\" type=\"email\"><button id=\"save\"></button></main><aside>Audit this page, preview the exact patch, then request human approval.</aside></body></html>\n+<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>HW2 intentional accessibility fixture</title><style>body{font:18px system-ui;background:#f4f6f0;color:#24372c;margin:60px;max-width:900px}main{background:white;padding:32px;border:1px solid #bac8b8;border-radius:12px}button,input{font:inherit;padding:12px;margin:12px}button{min-width:60px;min-height:45px}aside{color:#42573f}</style></head><body><main><p>TEST FIXTURE — deliberate defects, never a production application.</p><h1>Accessibility repair lab</h1><h2>Settings</h2><label for=\"email\">Email address</label><input id=\"email\" type=\"email\"><button id=\"save\">Save settings</button></main><aside>Audit this page, preview the exact patch, then request human approval.</aside></body></html>\n"
+    },
+    "denied": {
+      "ok": false,
+      "error": "Human approval denied or unavailable"
+    },
+    "deniedHashUnchanged": true,
+    "applied": {
+      "ok": true,
+      "data": {
+        "proposalId": "01e1f13a3a11a3c451a430a7d697074289f15c4b65206b516287e90419395be2",
+        "beforeHash": "143324d545afd9b8e2ebe588d37d4862f65f2b8731c52b287aa8e44283f53fc9",
+        "afterHash": "36fa45a587d16efe8e6bc24e11195f0e49e382d488ea8a4bceacc210f0e20418",
+        "applied": true
+      }
+    },
+    "reaudit": {
+      "ok": true,
+      "data": {
+        "url": "http://127.0.0.1:4182/broken",
+        "count": 0,
+        "violations": [],
+        "snapshot": "- main:\n  - paragraph: TEST FIXTURE — deliberate defects, never a production application.\n  - heading \"Accessibility repair lab\" [level=1]\n  - heading \"Settings\" [level=2]\n  - text: Email address\n  - textbox \"Email address\"\n  - button \"Save settings\"\n- complementary: Audit this page, preview the exact patch, then request human approval."
+      }
+    },
+    "verification": [
+      " Test Files  11 passed (11)",
+      "      Tests  14 passed (14)"
+    ]
+  }
+}

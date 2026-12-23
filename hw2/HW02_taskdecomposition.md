@@ -101,11 +101,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW02-10 — Test MCP contract và lỗi**
+- [x] **HW02-10 — Test MCP contract và lỗi**
   - Công việc: Integration qua stdio client, list/call đủ 3 tool, Zod bad input, structured outputs, recoverable isError, stderr/stdout separation.
   - Acceptance / verify: Vitest protocol/tests pass, process teardown.
   - Commit: `test(hw02): 10 protocol-tests`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — strict build/lint; protocol.test.ts 1/1 real stdio initialize/list/call all three tools, schema rejection, structuredContent/isError, subsequent recovery, stderr diagnostics and finally client/server teardown.
 
 
 

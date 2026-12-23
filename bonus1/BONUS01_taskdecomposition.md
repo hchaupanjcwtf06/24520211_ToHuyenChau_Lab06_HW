@@ -103,11 +103,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-10 — Test concurrency and idempotency**
+- [x] **BONUS01-10 — Test concurrency and idempotency**
   - Tasks: Vitest/API integration race, retry, unique key, Pusher reorder, IndexedDB schema.
   - Acceptance / verify: Tests pass with real DB integration when configured.
   - Commit: `test(bonus01): 10 concurrency-tests`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint; all 7 Vitest files/14 tests. New real-Mongo regressions cover committed-but-lost response followed by persisted-queue reopen and canonical HTTP200, two independent workers racing one UUID -> 201/200 and one row, all 24 optimistic/HTTP/Pusher/failure permutations, abort preserving durable entry. Native browser/Pusher checks remain separate and real; fake-indexeddb is explicitly unit-only.
 
 
 

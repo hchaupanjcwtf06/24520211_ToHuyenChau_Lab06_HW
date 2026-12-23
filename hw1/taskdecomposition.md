@@ -97,11 +97,11 @@ Mỗi dòng task là một commit; bổ sung kết quả thực tế dưới tas
 
 
 
-- [ ] **HW01-09 — Realtime delta sync**
+- [x] **HW01-09 — Realtime delta sync**
   - Công việc: MongoDB Change Streams (replica set/Atlas) hoặc event adapter hiện rõ; Pusher broadcast insert; hook parse Zod, prepend dedup _id, reconcile pending, unbind/unsubscribe/disconnect.
   - Acceptance / verify: Hai client nhận một post, reload/teardown không listener leak.
   - Commit: `feat(hw01): 09 pusher`
-  - Kết quả thực tế: Chưa thực hiện.
+  - Kết quả thực tế: PASS — npm.cmd run typecheck; npm.cmd run lint; npm.cmd test -- tests/realtime.test.ts tests/optimistic.test.ts tests/posts.test.ts (7/7); npm.cmd run test:upload:live (1/1 real Firebase/Cloudinary/Mongo/Pusher, rerun with WebSocket frame counting). Two independent clients received post; 3 identical insert events yielded 1 card with no extra feed GET. Reload persisted; unit verifies every listener removed, unsubscribe/disconnect. Explicit API event adapter documented.
 
 
 

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { postsSchema, postSchema, type CreatePost } from '../shared/contracts';
 import { reconcile, type FeedPost } from './feedState';
 import { token } from './auth';
+import Pusher from 'pusher-js';
+import { attachRealtime } from './realtime';
 export async function savePost(input: CreatePost, signal?: AbortSignal) {
   const response = await fetch('/api/v2/posts', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify(input), ...(signal ? { signal } : {}) });
   if (!response.ok) throw new Error(response.status === 401 ? 'Sign in again to share.' : 'Could not share your moment. Please try again.');
@@ -12,6 +14,14 @@ export function useFeed() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const key = import.meta.env.VITE_PUSHER_KEY as string | undefined;
+    const cluster = import.meta.env.VITE_PUSHER_CLUSTER as string | undefined;
+    if (!key || !cluster) return;
+    const client = new Pusher(key, { cluster, forceTLS: true });
+    return attachRealtime(client, post => setPosts(current => reconcile(current, post)), setLive);
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     void fetch('/api/v2/posts', { signal: controller.signal }).then(async response => {
@@ -22,5 +32,5 @@ export function useFeed() {
     });
     return () => controller.abort();
   }, [revision]);
-  return { posts, setPosts, loading, error, reload: () => { setLoading(true); setError(''); setRevision(value => value + 1); } };
+  return { posts, setPosts, loading, error, live, reload: () => { setLoading(true); setError(''); setRevision(value => value + 1); } };
 }

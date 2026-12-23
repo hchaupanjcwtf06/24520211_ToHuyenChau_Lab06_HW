@@ -9,7 +9,8 @@ const input = { text: 'A garden moment', mediaUrl: 'https://res.cloudinary.com/f
 function setup() {
   const repository: PostRepository = { list: vi.fn().mockResolvedValue(previewPosts), insert: vi.fn().mockResolvedValue({ post: previewPosts[0], inserted: true }) };
   const media = vi.fn().mockResolvedValue(undefined);
-  return { app: createApp(async () => identity, undefined, repository, media), repository, media };
+  const publish = vi.fn().mockResolvedValue(undefined);
+  return { app: createApp(async () => identity, undefined, repository, media, publish), repository, media, publish };
 }
 test('GET uses validated response and POST verifies media with trusted UID', async () => {
   const { app, repository, media } = setup();

@@ -5,7 +5,8 @@ import type { Identity } from './auth';
 import { createPostSchema, signRequestSchema, postsSchema } from '../shared/contracts';
 import { createSignature } from './media';
 import { mongoPosts, verifyMedia, type PostRepository, type MediaValidator } from './posts';
-export function createApp(verify?: TokenVerifier, sign = createSignature, posts: PostRepository = mongoPosts, validateMedia: MediaValidator = verifyMedia) {
+import { publishPost, type PostPublisher } from './realtime';
+export function createApp(verify?: TokenVerifier, sign = createSignature, posts: PostRepository = mongoPosts, validateMedia: MediaValidator = verifyMedia, publish: PostPublisher = publishPost) {
   const app = express();
   app.use(express.json({ limit: '16kb' }));
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
@@ -25,6 +26,12 @@ export function createApp(verify?: TokenVerifier, sign = createSignature, posts:
     const identity = res.locals.identity as Identity;
     await validateMedia(input.mediaUrl, identity.uid);
     const result = await posts.insert(input, identity);
+    // Explicit application event adapter: publish only inserts made through this API,
+    // after MongoDB commit. Direct database writes do not produce events.
+    if (result.inserted) {
+      try { await publish(result.post); }
+      catch { console.warn('Realtime publish unavailable; the post remains saved. Reload to recover.'); }
+    }
     res.status(result.inserted ? 201 : 200).json(result.post);
   });
   app.use(errorHandler);

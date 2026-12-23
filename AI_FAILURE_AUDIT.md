@@ -29,3 +29,6 @@ This records an actual failed operation; it is not a claim of application testin
 - 2026-12-24 — Task 12 captured the genuine feed image, then its API-probe harness requested a token immediately after reload before Firebase session restoration completed. The harness correctly failed and did not create 02.png. Correction: await the signed-in UI before token access; preserve the already inspected 01.png and resume only the missing second view with fresh live validation. Reran strict typecheck/lint; no existing screenshot overwritten and no extra screenshot captured.
 
 Task 12 verification outcome: full final pipeline passed after the Pusher lifecycle fix (37 unit/API tests, 5 controlled browser tests, real auth and real two-client upload/post checks). Evidence harness readiness correction passed typecheck/lint and a fresh real-service run. Exactly two screenshots were saved and visually inspected; both real runs cleaned up their temporary accounts/assets/posts. All task hashes, including delivery, are reported after committing, not guessed in advance.
+
+## HW2
+2026-12-24 — Initial read-only configuration-name inspection had an unmatched PowerShell brace and failed before reading files. Corrected the command and confirmed only variable names/configured flags were printed. No secret exposed. Application checks will be recorded per task.

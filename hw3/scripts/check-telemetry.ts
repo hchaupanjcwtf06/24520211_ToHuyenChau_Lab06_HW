@@ -10,5 +10,5 @@ try{const context=await browser.newContext();const page=await context.newPage();
  const measured=final.vitals??result.vitals;
  const output={url,eventId:result.eventId,flushed:result.flushed,ingestion:received,vitals:measured,claim:'Actual browser SDK envelope ingestion HTTP acknowledgements; dashboard indexing not independently queried.'};
  console.log(JSON.stringify(output,null,2)); if(!result.flushed||!received.some(r=>r.status===200&&r.types.includes('event'))||!['LCP','INP','CLS'].every(n=>measured.some(v=>v.name===n)))throw new Error('Missing actual error ingestion or measured Web Vital');
- await mkdir('evidence',{recursive:true});await writeFile('evidence/telemetry.json',JSON.stringify(output,null,2));console.log(JSON.stringify(output,null,2));
+ await mkdir('evidence',{recursive:true});await writeFile(process.env.TELEMETRY_REPORT??'evidence/telemetry.json',JSON.stringify(output,null,2));
 }finally{await browser.close();}

@@ -1,0 +1,11 @@
+{
+  "url": "https://hw03-man-dan-24520211.onrender.com",
+  "health": 200,
+  "post": 201,
+  "twoClients": true,
+  "deduplicated": true,
+  "persistedAfterReload": true,
+  "browserErrors": [],
+  "source": "Simulated dataset; real deployed API/SSE browser operations",
+  "verifiedAt": "2026-12-23T18:41:47.603Z"
+}

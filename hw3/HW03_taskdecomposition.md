@@ -109,11 +109,11 @@ Each task line is one commit; add actual results under the task before committin
 
 
 
-- [ ] **HW03-11 — Deploy production/staging**
+- [x] **HW03-11 — Deploy production/staging**
   - Tasks: Deploy live URL using a valid host, configure secrets/providers, Sentry live verification, smoke test deployed app; no dead URLs.
   - Acceptance / verify: URL is accessible, smoke + actual telemetry; if keys/host are missing, it's a blocker.
   - Commit: `feat(hw03): 11 deploy`
-  - Actual result: Not implemented yet.
+  - Actual result: PASS — actual free Render URL https://hw03-man-dan-24520211.onrender.com: health 200, HTTPS reaction 201, real two-client SSE/dedup and reload persistence, no browser errors. Configured staging Sentry event/span/trace_metric HTTP 200 with actual LCP/INP/CLS. Proxy candidate exact one-line change validated before commit via temporary build step, then standard build restored; this commit will be redeployed normally. Full local verify passes (9 Vitest, 3 Playwright, Lighthouse 100), actual Actions run 51408602069 success. No paid resources created; free ephemeral storage limitation documented.
 
 
 

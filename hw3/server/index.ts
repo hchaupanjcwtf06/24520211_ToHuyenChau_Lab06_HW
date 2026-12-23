@@ -2,7 +2,7 @@ import express from 'express';import {resolve} from 'node:path';import {pathToFi
 import {Store} from './store.js';
 import {realtime} from './realtime.js';
 export const store=new Store(resolve(process.env.DATA_FILE??'.local/data.json'));
-export const app=express();app.disable('x-powered-by');app.get('/api/health',(_req,res)=>{res.json({ok:true,source:'simulated'});});
+export const app=express();app.set('trust proxy',1);app.disable('x-powered-by');app.get('/api/health',(_req,res)=>{res.json({ok:true,source:'simulated'});});
 app.get('/api/snapshot',async(_req,res)=>{try{res.setHeader('Cache-Control','no-store');res.json(await store.read());}catch{res.status(503).json({error:'Match data unavailable. Please retry.'});}});
 app.use(express.json({limit:'2kb'}));realtime(app,store);
 app.use(express.static(resolve('dist')));

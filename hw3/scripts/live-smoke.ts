@@ -1,0 +1,9 @@
+import {chromium,expect} from '@playwright/test';import {writeFile} from 'node:fs/promises';
+const url=process.env.VERIFY_URL;if(!url?.startsWith('https://'))throw new Error('Set actual HTTPS VERIFY_URL');
+const health=await fetch(url+'/api/health',{signal:AbortSignal.timeout(60000)});if(!health.ok)throw new Error('Live health failed');
+const browser=await chromium.launch({channel:process.env.CI?undefined:'msedge'});
+try{const context=await browser.newContext();const page=await context.newPage(),other=await context.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));other.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await other.goto(url);await expect(page.getByLabel('3 consecutive losses')).toBeVisible();await expect(page.getByRole('table')).toBeVisible();await expect(page.getByText('Second from bottom. Every point matters.')).toBeVisible();
+ const text=`Controlled staging verification · ${new Date().toISOString()}`;await page.getByLabel('Your reaction').fill(text);const post=page.waitForResponse(r=>r.url()===url+'/api/reactions'&&r.request().method()==='POST');await page.getByRole('button',{name:'Share reaction'}).click();const response=await post;if(response.status()!==201)throw new Error('Live reaction POST failed');await expect(other.getByText(text,{exact:true})).toHaveCount(1);await other.reload();await expect(other.getByText(text,{exact:true})).toHaveCount(1);if(errors.length)throw new Error('Live browser errors');
+ const result={url,health:health.status,post:response.status(),twoClients:true,deduplicated:true,persistedAfterReload:true,browserErrors:errors,source:'Simulated dataset; real deployed API/SSE browser operations',verifiedAt:new Date().toISOString()};await writeFile('evidence/live-smoke.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+}finally{await browser.close();}

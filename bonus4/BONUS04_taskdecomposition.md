@@ -85,11 +85,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-08 — INP performance batching**
+- [x] **BONUS04-08 — INP performance batching**
   - Tasks: Buffer tokens in requestAnimationFrame/startTransition, abort cleanup, correct ordering, prevent per-token state update.
   - Acceptance / verify: Exact full text, lower update frequency, measure actual INP without guarantees.
   - Commit: `feat(bonus04): 08 batching`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint/build; actual Edge comparison/restart/cancel E2E1/1. Identical full text in order; baseline 484 requests/484 observed text commits, animation-frame buffering 150/150 on this run. Final flush retained, no subsequent updates after cancel. INP still to measure in task11, no speed guarantee.
 
 
 

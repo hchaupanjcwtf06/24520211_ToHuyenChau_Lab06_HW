@@ -79,11 +79,11 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-07 — M2: atomic petition and realtime**
+- [x] **MINIPROJECT-07 — M2: atomic petition and realtime**
   - Tasks: Mongo atomic $inc petition counter with guarded idempotency, Change Streams fullDocument -> Pusher, update both track feeds, delta dedup/reconnect cleanup and optimistic reconcile.
   - Acceptance / verify: Concurrent petition increments correct, two clients update exactly once.
   - Commit: `feat(miniproject): 07 realtime`
-  - Actual results: Not implemented.
+  - Actual result: PASS: strict types/lint; real Mongo/Firebase API tests 3/3 include 30 concurrent petition requests -> exactly two signatures for two accounts; reconciliation unit test 1/1 for duplicate/reversed/stale HTTP/delta/snapshot orders; live Edge two-browser Mongo Change Streams fullDocument -> Pusher test 1/1, both tracks, petition replay 200 unchanged, offline edit/reconnect/reload convergence. All temporary test users/databases cleaned.
 
 
 

@@ -47,11 +47,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-03 — API idempotent**
+- [x] **BONUS01-03 — API idempotent**
   - Tasks: POST to create post; atomic write unique index; catch duplicate key, return canonical cached HTTP 200, validate request content conflict; GET feed.
   - Acceptance / verify: Concurrent requests with same ID -> exactly one row, HTTP 200 replay.
   - Commit: `feat(bonus01): 03 api`
-  - Actual result: Not implemented.
+  - Actual result: PASS: strict typecheck/lint; real Mongo API tests 2/2, 40 concurrent same-UUID requests -> one 201, thirty-nine canonical 200, exactly one row; replay identical DTO, content conflict 409, typed no-store feed, safe invalid UUID/extra token/malformed JSON 400 and size 413 without persistence. Temporary database cleaned.
 
 
 

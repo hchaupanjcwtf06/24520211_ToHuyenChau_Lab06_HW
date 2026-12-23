@@ -1,0 +1,9 @@
+{
+  "transport": "real Mongo Change Streams -> Pusher -> two Edge clients",
+  "browserClients": 2,
+  "replayStatus": 200,
+  "rows": 1,
+  "receivedEvents": 4,
+  "extraDuplicateEvents": 3,
+  "pusherBeforeHttp": true
+}

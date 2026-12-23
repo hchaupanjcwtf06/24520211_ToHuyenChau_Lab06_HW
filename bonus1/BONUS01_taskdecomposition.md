@@ -111,11 +111,11 @@ Each task line is a commit; append actual results under the task before committi
 
 
 
-- [ ] **BONUS01-11 — Playwright offline end-to-end**
+- [x] **BONUS01-11 — Playwright offline end-to-end**
   - Tasks: Set offline, submit, reload, reconnect, double-submit, count canonical DOM/DB; typecheck/lint/build, a11y.
   - Acceptance / verify: E2E proves exactly 1 post and queue cleared.
   - Commit: `test(bonus01): 11 e2e`
-  - Actual result: Not implemented.
+  - Actual result: PASS full npm run verify: strict types/lint/build, 7 Vitest files/14 tests and 9 Edge E2E; real native offline double-submit/reload/reconnect, two canonical 200 retries, one DOM/DB row, queue cleared, zero unexpected JS errors. Actual axe WCAG AA, keyboard skip-focus and 44px/mobile checks passed. Pure shell empty-read fixture reran 1/1 after full run; original raw log/real JSON reports retained.
 
 
 

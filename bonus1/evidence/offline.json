@@ -1,0 +1,12 @@
+{
+  "offlineDoubleSubmit": true,
+  "reloadFromServiceWorker": true,
+  "replayStatuses": [
+    200,
+    200
+  ],
+  "domCards": 1,
+  "databaseRows": 1,
+  "remainingQueue": 0,
+  "unexpectedJavaScriptErrors": []
+}

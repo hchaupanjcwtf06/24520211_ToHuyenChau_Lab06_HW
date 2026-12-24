@@ -8,3 +8,10 @@
 .standings{margin-block:24px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;min-width:550px;width:100%}caption{text-align:left;font-size:13px;margin-bottom:16px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:14px}.our-club{background:#e8f2d6}.matches{list-style:none;padding:0}.matches li{display:flex;gap:24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}textarea{width:100%}
 
 .overview{margin-top:48px}.overview>.columns{align-items:start}.overview .reel{margin-top:0}.league-preview h3{font-size:30px}.overview table{min-width:320px}.sync-status{font-size:12px;color:var(--muted)}
+
+/* Bound intrinsic video, form and flex sizes across browser/platform fonts. */
+.card,.columns>*,.account label{min-width:0}.account label{max-width:100%}.account input{width:100%;max-width:100%;min-width:0}.reel video{min-width:0;max-width:100%}.hud span{overflow-wrap:anywhere}
+
+input[type=file]{width:100%;max-width:100%;min-width:0}label{min-width:0;max-width:100%}
+
+#root{container-type:inline-size}

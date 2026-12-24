@@ -8,7 +8,7 @@ import {firebaseAuth} from '../apps/api/src/auth.js';
 config({quiet:true});
 let db:Awaited<ReturnType<typeof database>>;
 let server:Server;let base='';let token='';let otherToken='';
-const prefix='pulse_test_'+randomUUID().replaceAll('-','');
+const prefix='pulse_test_'+randomUUID().replaceAll('-','').slice(0,16);
 const uids=['pulse-test-'+randomUUID(),'pulse-test-'+randomUUID()];
 const created:string[]=[];
 beforeAll(async()=>{
@@ -22,7 +22,7 @@ beforeAll(async()=>{
 },60000);
 afterAll(async()=>{
  if(server){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
- if(db){if(db.connection.name!==prefix||!prefix.startsWith('pulse_test_'))throw Error('Unsafe cleanup refused');await db.connection.dropDatabase();await db.connection.close();}
+ if(db){if(db.connection.name!==prefix||!prefix.startsWith('pulse_test_'))throw Error('Unsafe cleanup refused');for(const collection of Object.values(db.connection.collections))await collection.drop();await db.connection.close();}
  for(const uid of created)await firebaseAuth().deleteUser(uid);
 },30000);
 function call(path:string,method='GET',body?:unknown,identity=token){return fetch(base+path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+identity},...(body===undefined?{}:{body:JSON.stringify(body)})});}

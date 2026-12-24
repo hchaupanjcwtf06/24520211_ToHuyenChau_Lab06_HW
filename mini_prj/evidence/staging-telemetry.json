@@ -1,0 +1,35 @@
+{
+  "origin": "https://miniproject-s3t-pulse-24520211.onrender.com",
+  "eventId": "627006d9efbd49a7829956358b3415f3",
+  "flushed": true,
+  "privacyFixtureRedacted": true,
+  "vitals": {
+    "LCP": 1024,
+    "CLS": 0,
+    "INP": 112
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "workload": "One real click with an explicit controlled 80ms handler, not a production INP baseline",
+  "acknowledgements": [
+    {
+      "status": 200,
+      "items": [
+        "event"
+      ]
+    },
+    {
+      "status": 200,
+      "items": []
+    },
+    {
+      "status": 200,
+      "items": [
+        "trace_metric"
+      ]
+    }
+  ]
+}

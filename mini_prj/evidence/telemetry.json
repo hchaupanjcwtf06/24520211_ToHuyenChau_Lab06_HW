@@ -1,10 +1,10 @@
 {
-  "origin": "http://127.0.0.1:51097",
-  "eventId": "f2601d2b623741d0b515893bce1b665b",
+  "origin": "http://127.0.0.1:55528",
+  "eventId": "a5b76e68e8704c528d0dfce266668cf1",
   "flushed": true,
   "privacyFixtureRedacted": true,
   "vitals": {
-    "LCP": 1068,
+    "LCP": 712,
     "CLS": 0,
     "INP": 104
   },
@@ -18,18 +18,21 @@
     {
       "status": 200,
       "items": [
+        "trace_metric"
+      ]
+    },
+    {
+      "status": 200,
+      "items": [
         "event"
       ]
     },
     {
       "status": 200,
       "items": [
-        "trace_metric"
+        "transaction",
+        "transaction"
       ]
-    },
-    {
-      "status": 200,
-      "items": []
     }
   ]
 }

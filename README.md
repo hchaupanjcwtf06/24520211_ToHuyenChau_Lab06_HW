@@ -141,3 +141,22 @@ Starting HEAD: e2cabfa. Fresh independent React 19/createRoot, strict TypeScript
 A separate Render Free service runs the Node 24 Mini workspace at https://miniproject-s3t-pulse-24520211.onrender.com (service srv-dcm5kquc6qcc73dqh9vg). HW3 is unchanged. MongoDB Atlas uses the dedicated initially empty s3t_pulse database; secrets are Render environment settings, never browser bundles or Git. Auto-deploy is off; deploy only the intended verified main revision via `npx tsx scripts/render.ts deploy`. Shared outbound CIDRs are 74.220.52.0/24 and 74.220.60.0/24 (query the API again if the region changes). Only Free compute is allowed; no disks, dedicated IPs or paid fallback.
 
 The Mini GitHub workflow uses an encrypted service secret and an ephemeral replica set for isolated tests, real configured Firebase/Cloudinary/Pusher integration, strict types/lint/Vitest/build/Edge-compatible Chromium E2E/Lighthouse. Actual CI and staging telemetry acceptance are pending this implementation push and will be recorded at delivery. Local Sentry ingestion returned HTTP 200 for the event and CWV metric envelope; measured LCP 1068 ms, INP 104 ms, CLS 0 under an explicit controlled 80 ms click handler, not a production baseline. Privacy opt-outs redact identity, request bodies, breadcrumbs, logs and synthetic sensitive values. Ingest acknowledgement does not claim dashboard access.
+
+### Mini delivery verification and approved commit exception
+
+The Atlas prerequisite described earlier is resolved: the configured dedicated database is reachable and the separate Free Render app returns health200. Local final verification passes strict types/lint,12 Vitest tests,8 Edge E2E and Lighthouse100. Final QA found an actual Linux CI mobile file-input overflow; bound intrinsic form/video/grid sizes without hiding overflow. Added the slide41 CSS-module/container-query compose drawer and tested its360px native-dialog sizing, Escape and focus restoration. Atlas-compatible isolated test names fit38bytes; cleanup drops only verified-owned test collections instead of requesting dropDatabase privilege. The two users/data left by that failed cleanup were identified by exact test database, known fixture content, UUIDs and creation window, then removed. Sentry uses traceLifecycle static so its transaction redaction hook is honored; real local event/CWV/transaction ingestion200 and privacy redaction pass.
+
+User-approved delivery exception (2026-12-24): prescribed Mini commit12 may publish the responsive/verification fixes to run actual CI. Tasks11/12 stay unchecked until CI and deployment are observed passing. The Bonus4 delivery commit may then include only remaining Mini checklist/results/README/evidence updates, never Mini source. Keep exactly12 Mini commits, no history rewrite or13th commit. Actual final links/results will be appended after acceptance, not predicted.
+
+Six-Lab traceability (slide41):
+
+| Lab | Implemented modules and verification |
+|---|---|
+|01|Semantic landmarks, Grid/Flex, theme tokens,44px/WCAG checks; responsive container-query compose drawer.|
+|02|Modern async/await, native FormData, keyboard navigation/dialogs and Zod client validation.|
+|03|Reusable useResource/lifecycle hooks, AbortController cleanup, derived filters, theme and compose CSS module.|
+|04|Router7 dossier/tracker, synchronized FormContext, Express5 REST CRUD and approved exact Mongoose9.13.6.|
+|05|Split Context, original360frame/60fps source and actual playback HUD, atomic petition/Change Streams/Pusher, native WebMCP tools.|
+|06|Strict TS/Zod, direct signed Cloudinary upload, football hub, MCPv2/15-step developer agent, actual CI/Sentry integration.|
+
+Rubric coverage is mapped rather than self-scored: frontend/types/a11y (tests/e2e/accessibility,shell,routing,reel); direct media/API/auth (api-live and media E2E); dual agents/governance (mcp tests, native webmcp E2E, shared AGENTS); CI/observability/audit (workflow, telemetry/CI reports and this shared audit). PostgreSQL/Prisma is optional and intentionally omitted. No Redis/remote-reviewer expansion. No real incidents or unlicensed footage.

@@ -29,5 +29,5 @@ if(command==='deploy'){console.log(z.object({id:z.string(),status:z.string()}).p
 else{
  const outbound=z.object({type:z.string(),ips:z.array(z.string())}).parse(await request('/services/'+id+'/outbound-ips'));
  const rows=z.array(z.object({deploy:z.object({id:z.string(),status:z.string(),commit:z.object({id:z.string()}).optional()})})).parse(await request('/services/'+id+'/deploys?limit=1'));
- const report={id,name:service.name,url:service.serviceDetails.url,plan:service.serviceDetails.plan,outbound,latest:rows[0]?.deploy};await writeFile('evidence/deploy.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+ const report={id,name:service.name,url:service.serviceDetails.url,plan:service.serviceDetails.plan,outbound,latest:rows[0]?.deploy};if(!process.argv.includes('--no-save'))await writeFile('evidence/deploy.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }

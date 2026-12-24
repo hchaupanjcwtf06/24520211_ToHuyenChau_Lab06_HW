@@ -2,10 +2,10 @@ import {test,expect} from '@playwright/test';
 import {config} from 'dotenv';import {randomUUID} from 'node:crypto';import type {Server} from 'node:http';
 import {database} from '../../apps/api/src/models.js';import {createApi} from '../../apps/api/src/app.js';import {firebaseAuth} from '../../apps/api/src/auth.js';import {provider} from '../../apps/api/src/media.js';
 config({quiet:true});
-const uid='pulse-media-'+randomUUID(),email=uid+'@example.com',password='Pulse!'+randomUUID(),name='pulse_media_test_'+randomUUID().replaceAll('-','');
+const uid='pulse-media-'+randomUUID(),email=uid+'@example.com',password='Pulse!'+randomUUID(),name='pulse_media_test_'+randomUUID().replaceAll('-','').slice(0,16);
 let db:Awaited<ReturnType<typeof database>>,server:Server,created=false;
 test.beforeAll(async()=>{const uri=new URL(process.env.MONGODB_URI!);uri.pathname='/'+name;db=await database(uri.toString());server=createApi(db).listen(4190,'127.0.0.1');await new Promise<void>(r=>server.once('listening',r));await firebaseAuth().createUser({uid,email,password});created=true;});
-test.afterAll(async()=>{if(server){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}if(db){for(const asset of await db.Media.find({ownerId:uid}).lean()){if(asset.publicId==='s3t-pulse/'+asset.grantId)await provider().uploader.destroy(asset.publicId,{resource_type:asset.resourceType as 'image'|'video'});}if(db.connection.name!==name||!name.startsWith('pulse_media_test_'))throw Error('Unsafe cleanup refused');await db.connection.dropDatabase();await db.connection.close();}if(created)await firebaseAuth().deleteUser(uid);});
+test.afterAll(async()=>{if(server){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}if(db){for(const asset of await db.Media.find({ownerId:uid}).lean()){if(asset.publicId==='s3t-pulse/'+asset.grantId)await provider().uploader.destroy(asset.publicId,{resource_type:asset.resourceType as 'image'|'video'});}if(db.connection.name!==name||!name.startsWith('pulse_media_test_'))throw Error('Unsafe cleanup refused');for(const collection of Object.values(db.connection.collections))await collection.drop();await db.connection.close();}if(created)await firebaseAuth().deleteUser(uid);});
 test('real direct browser upload, provider verification and URL persistence; denied invalid requests',async({page,request})=>{
  test.setTimeout(90000);
  expect((await request.post('http://127.0.0.1:4190/api/v2/media/sign',{data:{mime:'image/png',bytes:100}})).status()).toBe(401);

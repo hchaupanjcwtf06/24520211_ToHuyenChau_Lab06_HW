@@ -31,7 +31,7 @@ Security version exception approved by the user (2026-12-24): Mongoose 9.13.6 re
 
 Each task line is one commit; append actual results under the task before committing.
 
-- [x] **MINIPROJECT-01 — M1: monorepo và app shell**
+- [x] **MINIPROJECT-01 — M1: monorepo and app shell**
   - Tasks: apps/web, apps/api, packages/mcp-audit, tests/e2e; Vite React 19/createRoot TS strict no any, Zod, responsive landmarks, CSS grid/flex/container queries, 44px controls, theme tokens.
   - Acceptance / verify: Workspace build/typecheck, accessible shell, root governance baseline.
   - Commit: `chore(miniproject): 01 foundation`
@@ -39,7 +39,7 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [x] **MINIPROJECT-02 — M1: router, Split Context và forms**
+- [x] **MINIPROJECT-02 — M1: router, Split Context and forms**
   - Tasks: React Router v7 /dossier/:id, /tracker, feed; Split Context pure useReducer, FormContext synchronized fields, derived filters, request AbortController cleanup, keyboard navigation, native dialog.
   - Acceptance / verify: Routing/forms/filter/state isolation, no stale response, keyboard tests.
   - Commit: `feat(miniproject): 02 routing-state`
@@ -123,7 +123,7 @@ Each task line is one commit; append actual results under the task before commit
   - Work: Capture exactly 2 images; root README architecture, six Lab traceability, CI/run URL, setup, optional PG status; AI_FAILURE_AUDIT and AGENTS shared; final verify.
   - Acceptance / verify: All 12 tasks complete, 2 real PNG images, no leak/legacy, rubric 4x25 and security gates covered.
   - Commit: `docs(miniproject): 12 delivery`
-  - Actual result: Pending task 11 actual CI and staging telemetry acceptance; capture the two required real evidence images only after verification.
+  - Actual result: USER-APPROVED EXCEPTION: prescribed commit12 publishes real responsive/platform/telemetry fixes and verified local results (12 Vitest,8 Edge E2E,Lighthouse100). CI on prior commit failed mobile intrinsic input sizing; no false success claimed. Remain unchecked until actual CI and free Render deployment of this source pass. Remaining checklist/results/two screenshots may be recorded in Bonus4 delivery, documentation/evidence only, no Mini source or13th commit.
 
 
 
@@ -133,7 +133,7 @@ Each task line is one commit; append actual results under the task before commit
 
 - MINIPROJECT/evidence/02.png — Real consolidated verification: two agents and approval/CI/E2E, Lighthouse accessibility >=95, Sentry CWV; additional links/reports in root README.
 
-## Báo cáo sau khi hoàn thành
+## Completion report
 
 - Number of commits for the assignment: 12; provides a list of 12 hashes + messages.
 

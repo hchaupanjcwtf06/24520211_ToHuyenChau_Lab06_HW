@@ -64,12 +64,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS real sandboxed Edge accessibility snapshot/axe detects the seeded unnamed button, actual Chrome tracing/LCP/available INP measured. Missing INP stays null. Fixed Node fixture local, actual Docker proof separately in CI; no provider success implied.
 
 
-- [ ] **BONUS03-06 — Expose read-only audit tools**
+- [x] **BONUS03-06 — Expose read-only audit tools**
   - Task: Register snake_case tools for PR/preview a11y/perf, Zod in/out and structuredContent; path/url allowlist, no write/merge tools.
   - Acceptance / verify: List/call via MCP HTTP and invalid input tests.
   - Commit: `feat(bonus03): 06 mcp-tools`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS real authenticated modern MCP HTTP lists/calls read-only PR/accessibility/performance tools with Zod structured output. Invalid arbitrary routes/URLs and missing merge tool rejected; provider failures return isError. PR context is host-selected and explicitly fixture-labeled when local.
 
 
 - [ ] **BONUS03-07 — Gemini reviewer integration**

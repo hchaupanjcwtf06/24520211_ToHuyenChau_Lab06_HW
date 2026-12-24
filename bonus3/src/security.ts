@@ -2,10 +2,11 @@ import express from 'express';
 import {timingSafeEqual} from 'node:crypto';
 import {z} from 'zod';
 import {createReviewer} from './transport.js';
+import type {ReviewerTools} from './tools.js';
 const inputSchema=z.object({token:z.string().min(32).refine(v=>!v.startsWith('REPLACE')),origin:z.url().refine(value=>{const parsed=new URL(value);return ['http:','https:'].includes(parsed.protocol)&&parsed.origin===value;}),timeoutMs:z.number().int().min(25).max(30000).default(15000),maximumRequests:z.number().int().min(1).max(100).default(40)});
 const rpcSchema=z.object({jsonrpc:z.literal('2.0'),id:z.union([z.string().max(100),z.number()]).optional(),method:z.string().max(60),params:z.record(z.string(),z.unknown()).optional()}).strict();
-export function secureReviewer(input:z.input<typeof inputSchema>){
- const options=inputSchema.parse(input),inner=createReviewer(),app=express();app.disable('x-powered-by');app.set('trust proxy',false);let active=0,count=0,windowEnd=Date.now()+60000;
+export function secureReviewer(input:z.input<typeof inputSchema>,tools?:ReviewerTools){
+ const options=inputSchema.parse(input),inner=createReviewer(undefined,tools),app=express();app.disable('x-powered-by');app.set('trust proxy',false);let active=0,count=0,windowEnd=Date.now()+60000;
  app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'});if(req.path!=='/mcp'){next();return;}
   const origin=req.get('Origin');if(origin!==options.origin){res.status(403).json({error:'Origin forbidden'});return;}
   let hostname='';try{hostname=new URL('http://'+req.get('Host')).hostname;}catch{/* Invalid Host remains rejected. */}if(!['127.0.0.1','localhost','[::1]'].includes(hostname)){res.status(403).json({error:'Host forbidden'});return;}

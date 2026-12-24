@@ -33,8 +33,7 @@ Each task line corresponds to a commit; append the actual results under the task
   - Tasks: Strict TS, MCP HTTP SDK, Express/runtime compatible, Gemini SDK, Playwright/DevTools, Dockerfile fixture, env example.
   - Acceptance / verify: Typecheck/build và preview container start.
   - Commit: `chore(bonus03): 01 bootstrap`
-  - Actual result: Not implemented.
-
+  - Actual result: PENDING VERIFICATION under explicit user-approved bootstrap exception2026-12-24. Strict TS/lint/build,2 real fixture/config tests and audit0 pass locally; this prescribed commit publishes the first real Docker CI. Checkbox remains unchecked until actual CI success is recorded in task02; no container success fabricated.
 
 
 - [ ] **BONUS03-02 — Stateless POST /mcp**

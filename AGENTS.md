@@ -49,3 +49,6 @@ Bonus2 runtime/fixture governance: use separate APP_DATABASE_URL with the non-ow
 
 
 Bonus2 final approved exception2026-12-24: exact Mongoose9.13.6 replaces latest8.24.15 only because two critical advisories lacked a compatible8 fix. Node24.22 supports it; full19 database tests/2 Edge E2E/types/lint/build/audit0 verified. Preserve completed Bonus2 after its twelfth prescribed delivery commit. Do not claim post-push CI until observed.
+
+
+User-approved Bonus3 exceptions2026-12-24 supersede pending gates: bootstrap01 may be committed Pending Verification to activate Docker Actions; mark it Done only after actual CI, in02. Separate official stateless Gemini compatibility endpoint is allowed with unchanged strict /mcp Origin/auth/read-only limits. Solo Human Maintainer is repository owner; no independent approving review required. Prepare PR/CI protection when feasible, never AI-approve or merge; human confirmation and manual merge remain pending user actions. Exactly12 prescribed commits, no extra integration commit.

@@ -1,0 +1,41 @@
+{
+  "name": "bonus03-http-pr-reviewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "start": "node dist/src/main.js",
+    "dev": "tsx src/main.ts",
+    "preview": "node preview/server.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.12.0",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/express": "2.0.3",
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "web-vitals": "^6.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

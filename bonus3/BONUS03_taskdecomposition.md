@@ -36,12 +36,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PENDING VERIFICATION under explicit user-approved bootstrap exception2026-12-24. Strict TS/lint/build,2 real fixture/config tests and audit0 pass locally; this prescribed commit publishes the first real Docker CI. Checkbox remains unchecked until actual CI success is recorded in task02; no container success fabricated.
 
 
-- [ ] **BONUS03-02 — Stateless POST /mcp**
+- [x] **BONUS03-02 — Stateless POST /mcp**
   - Tasks: Streamable HTTP stateless, JSON-RPC schemas/version/Mcp-Method contract per SDK, no shared session leakage, status codes, structured output.
   - Acceptance / verify: HTTP client initializes/lists/calls following the protocol correctly.
   - Commit: `feat(bonus03): 02 transport`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS actual modern SDK HTTP discovery/list/call, protocol/method/name headers, fresh per-request instances and no session leakage. Includes explicit Docker listener entrypoint and failure diagnostics after real bootstrap CI51517029161 built image but health failed. Task01 remains Pending Verification until corrected actual Docker CI passes; no container success claimed.
 
 
 - [ ] **BONUS03-03 — Zero-trust Origin gate**

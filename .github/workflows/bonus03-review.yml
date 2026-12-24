@@ -37,6 +37,9 @@ jobs:
             fi
             sleep 1
           done
+          docker logs bonus03-preview
+          docker inspect --format '{{json .State}}' bonus03-preview
+          docker exec bonus03-preview node -e "fetch('http://127.0.0.1:4188/health').then(r=>r.text()).then(console.log)"
           exit 1
       - name: Clean only this preview
         if: always()

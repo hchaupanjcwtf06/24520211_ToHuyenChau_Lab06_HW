@@ -143,3 +143,8 @@ Bonus2 final E2E actual errors (2026-12-24): initial axe run used browser.newPag
 ## Bonus2 Mongoose9 compatibility - 2026-12-24
 
 Prompt: apply the approved security exception without unrelated upgrades. Actual error: initial post-upgrade typecheck rejected a widened string status in the pagination filter (TS2769). Cause: Mongoose9 query types require the visible/hidden literal union. Fix: preserve the visible literal with as const, without changing query behavior. Verification: full19 actual database tests,2 Edge E2E, typecheck/lint/build and audit0 pass; only Mongoose family changed. Earlier failed audit remains historical, not erased.
+
+
+## Bonus3 bootstrap CI health failure - 2026-12-24
+
+Actual CI51517029161 passed types/lint/tests/build and image build, but its host health probe timed out; scoped cleanup passed. Underlying network versus guarded-entrypoint cause is not yet proven. Task02 uses an explicit container listener command and retains strict internal-network/non-root isolation, adding logs/state/in-container health diagnostics on failure. Bootstrap01 remains Pending Verification until a real corrected run succeeds. User approved bootstrap sequencing exception; no extra commit or fabricated Docker result.

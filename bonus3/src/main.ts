@@ -1,6 +1,3 @@
-import express from 'express';
 import {settings} from './config.js';
-const env=settings(),app=express();app.disable('x-powered-by');
-app.get('/health',(_req,res)=>res.json({ok:true,assignment:'bonus03',transport:'not-yet-configured'}));
-const server=app.listen(env.PORT,'127.0.0.1',()=>console.log('Bonus03 foundation listening on loopback:'+env.PORT));
-const close=()=>{server.closeAllConnections();server.close();};process.once('SIGINT',close);process.once('SIGTERM',close);
+import {createReviewer} from './transport.js';
+const env=settings(),reviewer=createReviewer();const server=reviewer.app.listen(env.PORT,'127.0.0.1',()=>console.log('Stateless Bonus03 MCP HTTP ready on loopback:'+env.PORT));async function close(){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await reviewer.close();}process.once('SIGINT',()=>void close());process.once('SIGTERM',()=>void close());

@@ -41,8 +41,29 @@ model ModerationAudit {
   actorId         String   @map("actor_id") @db.Uuid
   actor           User     @relation(fields:[actorId],references:[id],onDelete:Restrict)
   action          String   @db.VarChar(16)
+  revision        Int      @default(1)
   reason          String   @db.VarChar(200)
   actionTimestamp DateTime @default(now()) @map("action_timestamp") @db.Timestamptz(3)
+  outbox          ModerationOutbox?
   @@index([targetId,actionTimestamp])
   @@map("moderation_audit")
+}
+
+model ModerationState {
+  targetId String @id @map("target_id") @db.Uuid
+  revision Int @default(0)
+  @@map("moderation_state")
+}
+
+model ModerationOutbox {
+  requestId String @id @map("request_id") @db.Uuid
+  audit ModerationAudit @relation(fields:[requestId],references:[requestId],onDelete:Restrict)
+  targetId String @map("target_id") @db.Uuid
+  revision Int
+  desiredStatus String @map("desired_status") @db.VarChar(16)
+  processedAt DateTime? @map("processed_at") @db.Timestamptz(3)
+  attempts Int @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  @@index([processedAt,createdAt])
+  @@map("moderation_outbox")
 }

@@ -69,11 +69,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-06 — CRUD and cross-store boundary**
+- [x] **BONUS02-06 — CRUD and cross-store boundary**
   - Task: API reads/creates content, assigns role from PG, moderation audit transaction in PG; cross-db consistency explicit (retry/outbox or reconcile), no invented distributed atomicity.
   - Acceptance / verify: Test denied mutation no write, failure case recoverable audit/data consistency.
   - Commit: `feat(bonus02): 06 api`
-  - Actual result: Not implemented.
+  - Actual result: PASS Prisma generate/migrate, strict typecheck/lint and2 actual dual-database integration tests: denied moderation403 writes neither DB; author creation201/replay200 creates one owned document. Explicit test-only Mongo failure leaves one committed immutable audit plus pending SQL outbox; replay recovers without duplicate, newer revision is never reverted, reconciliation drains. Production API verifies roles before writes, validates bounded input, has no distributed-atomicity claim; audit/outbox commit in one PostgreSQL transaction, Mongo applies monotonically and retries. Runtime DB login has only required grants; worker drained on shutdown.
 
 
 

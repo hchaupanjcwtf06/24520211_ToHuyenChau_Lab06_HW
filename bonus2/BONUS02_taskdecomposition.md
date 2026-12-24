@@ -101,11 +101,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-10 — Rate limit/hardening**
+- [x] **BONUS02-10 — Rate limit/hardening**
   - Tasks: If Redis exists: atomic INCR/EXPIRE quota for signing route, sliding/window semantics and tests; if not: write optional not exercised, review access isolation/query pagination/failure recovery.
   - Acceptance / verify: Real quota test if Redis; if absent verify other hardening, no faking.
   - Commit: `feat(bonus02): 10 quota`
-  - Actual result: Not implemented.
+  - Actual result: PASS strict types/lint,9 related hardening/cross-store/RBAC tests, stronger4-test hardening rerun and actual Firebase/PG/Mongo/Pusher UI smoke with CSP. Real HTTP429 per-IP despite spoofed forwarding, actor write31 denied, bounded quota expiry/capacity, Origin403, malformed400/oversize413/no-store/nosniff, stable keyset pagination/equal-time UUID ties and hidden filtering verified. Redis optional and not implemented; process-local quotas have explicit limits. SQL/Mongo/socket timeouts and separate runtime permissions retained. CI now has a real npm audit security gate; known2 critical Mongoose8 findings block delivery pending user-approved major upgrade, never reported audit-clean.
 
 
 

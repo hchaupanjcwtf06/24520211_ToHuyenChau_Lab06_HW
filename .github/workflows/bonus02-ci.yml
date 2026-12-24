@@ -54,3 +54,5 @@ jobs:
           echo 'Replica startup timed out; raw service log withheld.'
           exit 1
       - run: npm run typecheck && npm run lint && npm test && npm run build && npm run check:connections
+      - name: Dependency security gate
+        run: npm audit --audit-level=high

@@ -1,0 +1,2 @@
+export const previewContainer='bonus03-preview',previewNetwork='bonus03-isolated';
+export function containerArguments(){return ['run','-d','--name',previewContainer,'--network',previewNetwork,'--user','1000:1000','--cap-drop=ALL','--security-opt=no-new-privileges','--read-only','--memory=128m','--cpus=1','--pids-limit=64','--dns=127.0.0.1','--tmpfs','/tmp:rw,noexec,nosuid,size=64m','-e','CI=true','bonus03-preview'];}

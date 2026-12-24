@@ -24,25 +24,12 @@ jobs:
           cache-dependency-path: bonus3/package-lock.json
       - run: npm ci
       - run: npm run typecheck && npm run lint && npm test && npm run build
-      - name: Build actual isolated preview image
-        run: docker build -t bonus03-preview -f preview/Dockerfile preview
-      - name: Start actual preview container and verify health
-        run: |
-          docker network create --internal bonus03-isolated
-          docker run -d --name bonus03-preview --network bonus03-isolated --cap-drop=ALL --security-opt=no-new-privileges --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -e CI=true -p 127.0.0.1:4188:4188 bonus03-preview
-          for attempt in $(seq 1 40); do
-            if curl --fail --silent http://127.0.0.1:4188/health > /dev/null; then
-              node -e "fetch('http://127.0.0.1:4188/health').then(r=>r.json()).then(d=>{if(!d.ok||d.uid===0)process.exit(1);console.log(JSON.stringify(d))})"
-              exit $?
-            fi
-            sleep 1
-          done
-          docker logs bonus03-preview
-          docker inspect --format '{{json .State}}' bonus03-preview
-          docker exec bonus03-preview node -e "fetch('http://127.0.0.1:4188/health').then(r=>r.text()).then(console.log)"
-          exit 1
+      - name: Build and inspect actual isolated preview container
+        run: npx tsx scripts/container.ts start
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bonus03-container
+          path: bonus3/evidence/container.json
       - name: Clean only this preview
         if: always()
-        run: |
-          docker rm -f bonus03-preview 2>/dev/null || true
-          docker network rm bonus03-isolated 2>/dev/null || true
+        run: npx tsx scripts/container.ts stop

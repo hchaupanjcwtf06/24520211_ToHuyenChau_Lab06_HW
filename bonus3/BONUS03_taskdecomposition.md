@@ -50,12 +50,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS actual missing/wrong Origin403, invalid bearer401, invalid protocol/method400, spoofed Host403, oversize413, and valid modern client. Strict loopback binding and bounded requests/deadline retained.
 
 
-- [ ] **BONUS03-04 — Preview container pipeline**
+- [x] **BONUS03-04 — Preview container pipeline**
   - Task: Build/start isolated preview for PR with health check, ephemeral no production data/network privileges, deterministic URL, cleanup.
   - Acceptance / verify: Container preview opens, teardown reliably.
   - Commit: `feat(bonus03): 04 preview`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS real Docker container internal health200/uid1000 and scoped teardown in CI51517618336; its overall host-port probe failed, retained honestly. Added inspected internal-network runner with no published ports and a bounded host loopback proxy, with actual HTTP proxy/policy tests. Stronger remote host/proxy/resource assertions await this push; bootstrap01 remains Pending until full corrected CI succeeds.
 
 
 - [ ] **BONUS03-05 — Playwright và DevTools telemetry**

@@ -1,0 +1,16 @@
+{
+  "executedAt": "2026-12-24T01:45:05.517Z",
+  "passed": false,
+  "actualAudits": 0,
+  "observed": [
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    }
+  ],
+  "errorType": "BadRequestError",
+  "httpStatus": "400",
+  "details": "Private diagnostics retained only in ignored local file; no fake model/tool success"
+}

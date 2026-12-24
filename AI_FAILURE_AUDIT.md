@@ -148,3 +148,6 @@ Prompt: apply the approved security exception without unrelated upgrades. Actual
 ## Bonus3 bootstrap CI health failure - 2026-12-24
 
 Actual CI51517029161 passed types/lint/tests/build and image build, but its host health probe timed out; scoped cleanup passed. Underlying network versus guarded-entrypoint cause is not yet proven. Task02 uses an explicit container listener command and retains strict internal-network/non-root isolation, adding logs/state/in-container health diagnostics on failure. Bootstrap01 remains Pending Verification until a real corrected run succeeds. User approved bootstrap sequencing exception; no extra commit or fabricated Docker result.
+
+
+Bonus3 Gemini actual errors2026-12-24: strict native integration returned400 because provider handshake lacks2026 headers, so the user-approved separate official stateless2025 endpoint was implemented and independently security-tested. First successful provider audit then hit a response parser error because store:false returned no id despite SDK static type; parser now retains a missing ID as null without changing success/tool-result requirements. A subsequent real call completed with2 actual audits and MCP results. No native2026 success or PR review was fabricated.

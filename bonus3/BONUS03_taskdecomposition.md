@@ -29,11 +29,11 @@ Create an independent reviewer using MCP Streamable HTTP stateless, GitHub Actio
 
 Each task line corresponds to a commit; append the actual results under the task before committing.
 
-- [ ] **BONUS03-01 — Service initialization and fixture preview**
+- [x] **BONUS03-01 — Service initialization and fixture preview**
   - Tasks: Strict TS, MCP HTTP SDK, Express/runtime compatible, Gemini SDK, Playwright/DevTools, Dockerfile fixture, env example.
   - Acceptance / verify: Typecheck/build và preview container start.
   - Commit: `chore(bonus03): 01 bootstrap`
-  - Actual result: PENDING VERIFICATION under explicit user-approved bootstrap exception2026-12-24. Strict TS/lint/build,2 real fixture/config tests and audit0 pass locally; this prescribed commit publishes the first real Docker CI. Checkbox remains unchecked until actual CI success is recorded in task02; no container success fabricated.
+  - Actual result: PASS bootstrap acceptance now verified by real corrected Docker CI51518084756 at c5a2a5d: types/lint/tests/build, image build, actual inspected non-root/internal-network/resource-limited container health through bounded loopback proxy and scoped cleanup all pass. Earlier failed host probes retained in audit; approved Pending Verification exception resolved here without extra commit.
 
 
 - [x] **BONUS03-02 — Stateless POST /mcp**

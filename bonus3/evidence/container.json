@@ -1,0 +1,38 @@
+{
+  "actualDocker": true,
+  "healthy": true,
+  "inspect": {
+    "Id": "6db04d0233fa0c302c38e1dbb5b51c5d7f6b14e3ad874f312f98f1a80e92fa2a",
+    "Config": {
+      "User": "1000:1000"
+    },
+    "HostConfig": {
+      "ReadonlyRootfs": true,
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "Memory": 134217728,
+      "NanoCpus": 1000000000,
+      "PidsLimit": 64,
+      "PortBindings": {}
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "bonus03-isolated": {
+          "IPAddress": "172.18.0.2"
+        }
+      }
+    },
+    "State": {
+      "Running": true
+    }
+  },
+  "internalNetwork": true,
+  "context": "preview",
+  "productionSecretsPassed": false,
+  "access": "Host-owned127.0.0.1 proxy to inspected private container; no Docker published port, no container egress"
+}

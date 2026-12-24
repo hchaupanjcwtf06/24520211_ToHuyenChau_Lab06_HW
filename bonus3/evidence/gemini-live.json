@@ -1,0 +1,141 @@
+{
+  "executedAt": "2026-12-24T05:26:07.594Z",
+  "passed": true,
+  "actualAudits": 2,
+  "observed": [
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "missing",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    },
+    {
+      "method": "missing",
+      "version": "2025-11-25",
+      "originValid": true,
+      "authorizationPresent": true
+    }
+  ],
+  "result": {
+    "id": null,
+    "status": "completed",
+    "model": "gemini-3.5-flash-lite",
+    "stepTypes": [
+      "mcp_server_tool_call",
+      "mcp_server_tool_result",
+      "mcp_server_tool_call",
+      "mcp_server_tool_result",
+      "thought",
+      "model_output"
+    ],
+    "text": "Based on the local fixture data source (`hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW`), the accessibility audit on route `/` (ax_node_count: 41) revealed one critical violation:\n\n- **Violation ID:** `button-name` (Impact: critical)\n- **Description:** Ensure buttons have discernible text.\n- **Evidence:** `<button type=\"button\" data-review-control=\"\"><span aria-hidden=\"true\">+</span></button>`\n- **Context:** The interactive button within the \"Inside the notebook\" region omits an accessible name, containing only a presentation-hidden `+` symbol (`aria-hidden=\"true\"`). The accompanying paragraph notes that the candidate intentionally omitted this accessible name on route `/` (while the baseline route provides it).",
+    "automaticContinuation": false,
+    "maxOutputTokens": 1200,
+    "apiAttempts": 1
+  },
+  "transport": "official-SDK stateless compatibility endpoint",
+  "native2026Verified": false,
+  "source": "Real Gemini Interactions mcp_server over temporary HTTPS; controlled local fixture, no PR/Docker claim"
+}

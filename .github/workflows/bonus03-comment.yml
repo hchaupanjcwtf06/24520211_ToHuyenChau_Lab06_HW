@@ -1,0 +1,48 @@
+name: Bonus03 sanitized review comment
+on:
+  workflow_run:
+    workflows: ['Bonus03 HTTP reviewer']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  publish-comment:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: bonus3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: bonus3/package-lock.json
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v7
+        with:
+          name: bonus03-preview-audit
+          path: bonus3/.local/incoming
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Fetch checksum-verified official temporary MCP tunnel binary
+        run: npx tsx scripts/get-tunnel.ts
+      - name: Validate run/PR/artifact and publish escaped Markdown only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.BONUS03_GEMINI_API_KEY }}
+        run: npx tsx scripts/publish.ts
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: bonus03-gemini-review
+          path: bonus3/evidence/pr-gemini.json

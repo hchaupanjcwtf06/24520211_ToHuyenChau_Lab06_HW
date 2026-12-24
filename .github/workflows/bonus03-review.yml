@@ -2,12 +2,18 @@ name: Bonus03 HTTP reviewer
 on:
   push:
     branches: [main]
-    paths: ['bonus3/**', '.github/workflows/bonus03-review.yml']
+    paths: ['bonus3/**', '.github/workflows/bonus03-review.yml', '.github/workflows/bonus03-comment.yml']
+  pull_request:
+    branches: [main, bonus03-proof-base]
+    paths: ['bonus3/**', '.github/workflows/bonus03-review.yml', '.github/workflows/bonus03-comment.yml']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: bonus03-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
-  foundation:
+  preview-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -16,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -23,13 +30,24 @@ jobs:
           cache: npm
           cache-dependency-path: bonus3/package-lock.json
       - run: npm ci
-      - run: npm run typecheck && npm run lint && npm test && npm run build
+      - run: npm run typecheck && npm run lint && npm test && npm run build && npm audit --audit-level=high
+      - name: Fetch fixed untrusted preview files without another checkout
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/fetch-preview.ts
       - name: Build and inspect actual isolated preview container
         run: npx tsx scripts/container.ts start
+      - name: Measure actual preview and create bounded review artifact
+        run: npx tsx scripts/ci-audit.ts
       - uses: actions/upload-artifact@v7
         with:
-          name: bonus03-container
-          path: bonus3/evidence/container.json
+          name: bonus03-preview-audit
+          path: |
+            bonus3/evidence/audit-envelope.json
+            bonus3/evidence/container.json
+            bonus3/evidence/review.json
+            bonus3/evidence/review.md
       - name: Clean only this preview
         if: always()
         run: npx tsx scripts/container.ts stop

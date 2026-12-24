@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {z} from 'zod';
+import {browserAuditor} from '../src/audit.js';
+import {deriveReview,renderReview} from '../src/review.js';
+import {repository,envelopeSchema} from '../src/artifact.js';
+import {prContextSchema,type PRContext} from '../src/tools.js';
+const run=z.coerce.number().int().positive().parse(process.env.GITHUB_RUN_ID),event=JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH!,'utf8')) as unknown;const sha=z.string().regex(/^[a-f0-9]{40}$/).parse(process.env.GITHUB_SHA);let context:PRContext;
+if(process.env.GITHUB_EVENT_NAME==='pull_request'){const data=z.object({repository:z.object({full_name:z.literal(repository)}),pull_request:z.object({number:z.number().int().positive(),head:z.object({sha:z.string().regex(/^[a-f0-9]{40}$/)})})}).parse(event);context=prContextSchema.parse(JSON.parse(await readFile('.local/pr-context.json','utf8')));if(context.source!=='github_pull_request'||context.number!==data.pull_request.number||context.head_sha!==data.pull_request.head.sha)throw Error('Verified PR context mismatch');}
+else context={source:'local_fixture',repository,number:0,head_sha:null,title:'Trusted push preview (not live PR proof)',files:['bonus3/preview/index.html']};
+await mkdir('.local',{recursive:true});await mkdir('evidence',{recursive:true});await writeFile('.local/pr-context.json',JSON.stringify(context));const audit=browserAuditor('http://127.0.0.1:4188'),candidate=await audit('/'),baseline=await audit('/baseline');const envelope=envelopeSchema.parse({repository,run_id:run,source_sha:context.head_sha??sha,context,candidate,baseline});await writeFile('evidence/audit-envelope.json',JSON.stringify(envelope,null,2)+'\n');const review=deriveReview(context,candidate,baseline);await writeFile('evidence/review.json',JSON.stringify(review,null,2)+'\n');await writeFile('evidence/review.md',renderReview(review));console.log('Actual isolated preview audit and bounded review artifact produced; Gemini synthesis is separately gated, no model success inferred.');

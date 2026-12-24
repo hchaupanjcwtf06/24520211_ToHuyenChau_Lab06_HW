@@ -1,0 +1,6 @@
+import {readFile} from 'node:fs/promises';
+import {expect,it} from 'vitest';
+import {verifyEnvelope} from '../src/artifact.js';
+it('artifact validation binds actual captured audit shapes to trusted run/PR/SHA and refuses forged scope',async()=>{
+ const captured=JSON.parse(await readFile('evidence/browser-audits.json','utf8')) as {candidate:unknown;baseline:unknown};const sha='a'.repeat(40),context={source:'github_pull_request',repository:'hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW',number:1,head_sha:sha,title:'Explicit unit metadata fixture, not actual PR proof',files:['bonus3/preview/index.html']};const envelope={repository:context.repository,run_id:123,source_sha:sha,context,candidate:captured.candidate,baseline:captured.baseline};const expected={runId:123,sha,prNumber:1};expect(verifyEnvelope(envelope,expected).run_id).toBe(123);expect(()=>verifyEnvelope(envelope,{...expected,runId:456})).toThrow();expect(()=>verifyEnvelope(envelope,{...expected,sha:'b'.repeat(40)})).toThrow();expect(()=>verifyEnvelope({...envelope,candidate:{...(captured.candidate as Record<string,unknown>),url:'http://169.254.169.254/'}},expected)).toThrow();expect(()=>verifyEnvelope({...envelope,repository:'different/repository'},expected)).toThrow();
+});

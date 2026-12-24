@@ -86,12 +86,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS deterministic structured Markdown finding table: severity/evidence/reference/baseline/remediation, escaped untrusted text, null metrics unavailable, unchecked owner Human Maintainer sign-off. Baseline is a declared fixed reference route, not a historical Git revision.
 
 
-- [ ] **BONUS03-09 — GitHub Actions PR automation**
+- [x] **BONUS03-09 — GitHub Actions PR automation**
   - Work: Run isolated preview/tests unprivileged pull_request; read-only reviewer, no secrets forks; privileged comment job only consumes validated safe output, least privilege, human merge gate.
   - Acceptance / verify: Review YAML and permission tests; no pull_request_target checkout untrusted.
   - Commit: `ci(bonus03): 09 workflow`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS workflow/permission/artifact policy tests: trusted-main reviewer, six fixed untrusted preview files fetched without executing PR tools, isolated Docker preview, separate least-privilege workflow_run comment publisher. No fork production secrets, source-write or automatic merge. Owner confirmation/manual merge procedure replaces independent approval by explicit user instruction.
 
 
 - [ ] **BONUS03-10 — Security and behavior regression**

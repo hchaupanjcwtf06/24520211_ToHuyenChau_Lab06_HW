@@ -1,0 +1,7 @@
+import {z} from 'zod';
+import {auditSchema} from './audit.js';
+import {prContextSchema} from './tools.js';
+export const repository='hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW';
+export const envelopeSchema=z.object({repository:z.literal(repository),run_id:z.number().int().positive(),source_sha:z.string().regex(/^[a-f0-9]{40}$/),context:prContextSchema,candidate:auditSchema,baseline:auditSchema}).strict();
+export function verifyEnvelope(input:unknown,expected:{runId:number;sha:string;prNumber:number}){const value=envelopeSchema.parse(input);if(value.run_id!==expected.runId||value.source_sha!==expected.sha||value.context.head_sha!==expected.sha||value.context.number!==expected.prNumber||value.context.source!=='github_pull_request')throw Error('Artifact/run/PR identity mismatch');for(const [report,path]of [[value.candidate,'/'],[value.baseline,'/baseline']]as const){const url=new URL(report.url);if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.pathname!==path||url.username||url.password||url.search||report.route!==path)throw Error('Unexpected artifact preview scope');if(report.snapshot.length>60000||report.violations.length>20)throw Error('Artifact exceeds audit bounds');}return value;}
+export function protectedEngineChanged(paths:string[]){return paths.some(path=>/^\.github\/workflows\/bonus03-|^bonus3\/(?:src\/|scripts\/(?:ci-audit|publish)\.ts$|package(?:-lock)?\.json$)/.test(path));}

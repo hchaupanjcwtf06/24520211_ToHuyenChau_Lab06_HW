@@ -1,0 +1,65 @@
+{
+  "runId": 51474355026,
+  "source": "b8abd4bf10b43373cf4967b08bd65d7cb94478e1",
+  "artifact": "miniproject-measured-results",
+  "jobs": [
+    {
+      "id": 159071172373,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare isolated service configuration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Start ephemeral Mongo replica set",
+          "conclusion": "success"
+        },
+        {
+          "name": "Typecheck, lint, unit, build and browser tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Lighthouse accessibility with runner system Chrome",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

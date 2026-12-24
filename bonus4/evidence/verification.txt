@@ -1,0 +1,77 @@
+
+> bonus04-security-performance@1.0.0 verify
+> npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e && npm run performance && npm run lighthouse
+
+
+> bonus04-security-performance@1.0.0 typecheck
+> tsc --noEmit
+
+
+> bonus04-security-performance@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> bonus04-security-performance@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Windows/Documents/Lab06_24520211_HW/bonus4
+
+
+ Test Files  7 passed (7)
+      Tests  12 passed (12)
+   Start at  07:13:16
+   Duration  7.01s (tests 54%, import 43%, transform 2%, worker 1%)
+
+    Isolate  7 workers spawned · ~179ms startup each (spawn + environment, per file)
+             at least ~1.07s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> bonus04-security-performance@1.0.0 build
+> tsc --noEmit && vite build && tsc -p tsconfig.api.json
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 117 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                   0.48 kB │ gzip:  0.34 kB
+dist/web/assets/index-DZAVK3lc.css    3.10 kB │ gzip:  1.22 kB
+dist/web/assets/index-CqH4fEFl.js   299.94 kB │ gzip: 93.26 kB
+
+✓ built in 389ms
+
+> bonus04-security-performance@1.0.0 test:e2e
+> playwright test
+
+npm.cmd : [WebServer] (node:3116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:3 char:1
++ npm.cmd run verify *> .local/final-verification.txt; $result=$LASTEXI ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:9380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\accessibility.spec.ts:3:1 › WCAG AA, measured contrast and 44px targets, keyboard modal Escape restores focus, mobile no overflow (1.8s)
+Observed text updates/commits: [{"mode":"baseline","updates":484,"commits":484},{"mode":"batched","updates":138,"commits":138}]
+  ok 2 tests\e2e\batching.spec.ts:2:1 › same source, exact final output with fewer actual text updates/commits; cancellation and restart clean (8.9s)
+  ok 3 tests\e2e\foundation.spec.ts:1:46 › independent dark workspace has landmarks, keyboard skip and responsive width (339ms)
+  ok 4 tests\e2e\stream.spec.ts:2:1 › baseline exact stream order and measured updates; cancellation stops all future text updates (3.0s)
+  ok 5 tests\e2e\upload.spec.ts:2:1 › real native multipart UI accepts decoded image, rejects disguised bytes, keeps status accessible (424ms)
+
+  5 passed (18.6s)
+
+> bonus04-security-performance@1.0.0 performance
+> tsx scripts/performance.ts
+
+{"browser":"Installed Microsoft Edge, Chromium CDP trace","viewport":{"width":1366,"height":1000},"workload":"Same deterministic source at 4 ms/token; focus probe and type same measured workload with 30 ms key delay; no artificial busy handler, no CPU throttling","samples":[{"mode":"baseline","INP":184,"updates":484,"commits":484,"marks":[{"name":"boundary-stream-baseline:start","time":412.69999998807907},{"name":"boundary-stream-baseline:end","time":3100.400000035763}],"trace":{"bytes":4544499,"events":20814,"counts":{"EventDispatch":212,"FunctionCall":2341,"Paint":302,"UpdateLayoutTree":31,"Layout":203,"EventTiming":276}},"browserIssues":[]},{"mode":"batched","INP":32,"updates":154,"commits":154,"marks":[{"name":"boundary-stream-batched:start","time":198.30000001192093},{"name":"boundary-stream-batched:end","time":2825.7000000476837}],"trace":{"bytes":3922411,"events":18459,"counts":{"EventDispatch":213,"FunctionCall":1438,"UpdateLayoutTree":31,"Layout":179,"Paint":308,"EventTiming":276}},"browserIssues":[]}],"INPDeltaMs":-152,"limitations":"Single sequential sample per mode on this machine; tracing adds overhead. Lower update frequency does not guarantee lower INP. Raw Chrome-format traces are in ignored .local, no synthetic performance result."}
+
+> bonus04-security-performance@1.0.0 lighthouse
+> tsx scripts/lighthouse.ts
+
+{"version":"13.9.1","fetchTime":"2026-12-24T00:14:14.257Z","accessibility":100,"failed":[]}

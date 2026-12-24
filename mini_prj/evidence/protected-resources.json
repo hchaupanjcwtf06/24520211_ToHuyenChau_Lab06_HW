@@ -1,0 +1,14 @@
+{
+  "protectedHW3ServiceId": "srv-dcm19jegekts739sn4lg",
+  "configurationUnchanged": true,
+  "verifiedFields": [
+    "id",
+    "name",
+    "rootDir",
+    "branch",
+    "autoDeployTrigger",
+    "updatedAt",
+    "serviceDetails"
+  ],
+  "action": "Read-only comparison with pre-Mini service snapshot; no HW3 mutation issued"
+}

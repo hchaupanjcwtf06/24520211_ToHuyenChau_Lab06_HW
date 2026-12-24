@@ -117,11 +117,11 @@ Each task line is one commit; append actual results below the task before commit
 
 
 
-- [ ] **BONUS04-12 — Evidence and root docs**
+- [x] **BONUS04-12 — Evidence and root docs**
   - Work: 2 images, README/audit/AGENTS root, document measured performance/security and no unsupported claims.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus04): 12 delivery`
-  - Actual result: Not done.
+  - Actual result: PASS full npm run verify: strict typecheck/lint/build,12 Vitest in7 files,5 real Edge E2E, actual CDP/web-vitals INP184ms baseline vs32ms batched (484 vs154 observed commits), Lighthouse100; npm audit0. Capture-helper types/lint pass and exactly two real visually inspected PNGs, no image editing. Shared root docs appended. Approved Mini follow-up includes only checklist/docs/evidence after real CI51474355026 success and matching Free staging b8abd4b; Mini source unchanged. Exactly12 prescribed Bonus4 commits after delivery, no extra commit.
 
 
 

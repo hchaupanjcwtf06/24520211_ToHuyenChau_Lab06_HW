@@ -1,12 +1,12 @@
 {
   "origin": "https://miniproject-s3t-pulse-24520211.onrender.com",
-  "eventId": "627006d9efbd49a7829956358b3415f3",
+  "eventId": "552e2768fcd34ec49c64cb8157df82bc",
   "flushed": true,
   "privacyFixtureRedacted": true,
   "vitals": {
-    "LCP": 1024,
+    "LCP": 836,
     "CLS": 0,
-    "INP": 112
+    "INP": 96
   },
   "units": {
     "LCP": "ms",
@@ -18,17 +18,13 @@
     {
       "status": 200,
       "items": [
-        "event"
+        "trace_metric"
       ]
     },
     {
       "status": 200,
-      "items": []
-    },
-    {
-      "status": 200,
       "items": [
-        "trace_metric"
+        "event"
       ]
     }
   ]

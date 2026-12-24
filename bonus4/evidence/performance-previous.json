@@ -1,0 +1,70 @@
+{
+  "browser": "Installed Microsoft Edge, Chromium CDP trace",
+  "viewport": {
+    "width": 1366,
+    "height": 1000
+  },
+  "workload": "Same deterministic source at 4 ms/token; focus probe and type same measured workload with 30 ms key delay; no artificial busy handler, no CPU throttling",
+  "samples": [
+    {
+      "mode": "baseline",
+      "INP": 168,
+      "updates": 484,
+      "commits": 484,
+      "marks": [
+        {
+          "name": "boundary-stream-baseline:start",
+          "time": 576.8999999761581
+        },
+        {
+          "name": "boundary-stream-baseline:end",
+          "time": 3400.600000023842
+        }
+      ],
+      "trace": {
+        "bytes": 4652732,
+        "events": 21419,
+        "counts": {
+          "EventDispatch": 214,
+          "FunctionCall": 2346,
+          "Paint": 318,
+          "UpdateLayoutTree": 31,
+          "Layout": 214,
+          "EventTiming": 276
+        }
+      },
+      "browserIssues": []
+    },
+    {
+      "mode": "batched",
+      "INP": 24,
+      "updates": 156,
+      "commits": 156,
+      "marks": [
+        {
+          "name": "boundary-stream-batched:start",
+          "time": 164
+        },
+        {
+          "name": "boundary-stream-batched:end",
+          "time": 2855.600000023842
+        }
+      ],
+      "trace": {
+        "bytes": 3941477,
+        "events": 18614,
+        "counts": {
+          "EventDispatch": 213,
+          "FunctionCall": 1446,
+          "UpdateLayoutTree": 31,
+          "Layout": 181,
+          "Paint": 312,
+          "EventTiming": 276
+        }
+      },
+      "browserIssues": []
+    }
+  ],
+  "INPDeltaMs": -144,
+  "limitations": "Single sequential sample per mode on this machine; tracing adds overhead. Lower update frequency does not guarantee lower INP. Raw Chrome-format traces are in ignored .local, no synthetic performance result."
+}

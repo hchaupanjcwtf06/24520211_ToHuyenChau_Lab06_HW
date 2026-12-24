@@ -1,0 +1,13 @@
+{
+  "origin": "https://miniproject-s3t-pulse-24520211.onrender.com",
+  "statuses": {
+    "unauthorized": 401,
+    "create": 201,
+    "petition": 201,
+    "replay": 200,
+    "remove": 204
+  },
+  "petitionCount": 1,
+  "actualBrowserObservedPusherInsertAndDelete": true,
+  "cleanup": "Only the owned temporary staging post and Firebase user removed"
+}

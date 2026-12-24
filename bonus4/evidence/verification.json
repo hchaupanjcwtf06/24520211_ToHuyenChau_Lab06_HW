@@ -1,0 +1,8 @@
+{
+  "command": "npm.cmd run verify",
+  "exitCode": 0,
+  "vitestFiles": 7,
+  "vitestTests": 12,
+  "playwrightTests": 5,
+  "lighthouseAccessibility": 100
+}

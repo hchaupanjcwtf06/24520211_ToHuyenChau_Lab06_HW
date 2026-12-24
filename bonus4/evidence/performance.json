@@ -8,28 +8,28 @@
   "samples": [
     {
       "mode": "baseline",
-      "INP": 152,
+      "INP": 184,
       "updates": 484,
       "commits": 484,
       "marks": [
         {
           "name": "boundary-stream-baseline:start",
-          "time": 459
+          "time": 412.69999998807907
         },
         {
           "name": "boundary-stream-baseline:end",
-          "time": 3180.399999976158
+          "time": 3100.400000035763
         }
       ],
       "trace": {
-        "bytes": 4571224,
-        "events": 20875,
+        "bytes": 4544499,
+        "events": 20814,
         "counts": {
-          "EventDispatch": 213,
-          "FunctionCall": 2338,
-          "Paint": 308,
+          "EventDispatch": 212,
+          "FunctionCall": 2341,
+          "Paint": 302,
           "UpdateLayoutTree": 31,
-          "Layout": 210,
+          "Layout": 203,
           "EventTiming": 276
         }
       },
@@ -37,34 +37,34 @@
     },
     {
       "mode": "batched",
-      "INP": 24,
-      "updates": 159,
-      "commits": 159,
+      "INP": 32,
+      "updates": 154,
+      "commits": 154,
       "marks": [
         {
           "name": "boundary-stream-batched:start",
-          "time": 455.0999999642372
+          "time": 198.30000001192093
         },
         {
           "name": "boundary-stream-batched:end",
-          "time": 3180.899999976158
+          "time": 2825.7000000476837
         }
       ],
       "trace": {
-        "bytes": 3980890,
-        "events": 18809,
+        "bytes": 3922411,
+        "events": 18459,
         "counts": {
-          "EventDispatch": 214,
-          "FunctionCall": 1459,
+          "EventDispatch": 213,
+          "FunctionCall": 1438,
           "UpdateLayoutTree": 31,
-          "Layout": 184,
-          "Paint": 318,
+          "Layout": 179,
+          "Paint": 308,
           "EventTiming": 276
         }
       },
       "browserIssues": []
     }
   ],
-  "INPDeltaMs": -128,
+  "INPDeltaMs": -152,
   "limitations": "Single sequential sample per mode on this machine; tracing adds overhead. Lower update frequency does not guarantee lower INP. Raw Chrome-format traces are in ignored .local, no synthetic performance result."
 }

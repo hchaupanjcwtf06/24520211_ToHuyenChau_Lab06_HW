@@ -111,19 +111,19 @@ Each task line is one commit; append actual results under the task before commit
 
 
 
-- [ ] **MINIPROJECT-11 — M4: CI/Sentry/live deployment**
+- [x] **MINIPROJECT-11 — M4: CI/Sentry/live deployment**
   - Work: Root miniproject-ci.yml with workspace typecheck, lint, Vitest, Playwright headless, build; Sentry errors/CWV LCP INP CLS; deploy live staging and verify telemetry.
   - Acceptance / verify: Actual CI run, accessible URL, observed Sentry event/CWV; blockers explicit.
   - Commit: `feat(miniproject): 11 ci-deploy`
-  - Actual result: IN PROGRESS: user supplied Atlas URI; real Atlas connection verified, fresh dedicated s3t_pulse database initially empty. Separate free Render service srv-dcm5kquc6qcc73dqh9vg live at https://miniproject-s3t-pulse-24520211.onrender.com, health 200; HW3 unchanged. Strict types/lint/build and actual local Sentry event/CWV ingestion 200 pass, privacy fixture redacted. This prescribed implementation commit enables the actual CI run and staging telemetry deployment; checkbox remains unchecked until those external acceptance checks pass, to be recorded in delivery task. No claim of unrun CI.
+  - Actual result: PASS actual GitHub Actions run51474355026 on b8abd4b: strict typecheck/lint,12 Vitest, production build,8 headless E2E, actual Lighthouse13.9.1 accessibility100. Shared root launcher correction is in Bonus2 bootstrap, no extra commit or Mini source change. Matching Free Render deploy dep-dcm6i0qjnfac73cksdp0 is live at https://miniproject-s3t-pulse-24520211.onrender.com; actual Atlas/Firebase/API/Pusher browser smoke401/201/201/200/204 passes and owned temporary data was cleaned. Fresh staging Sentry event552e2768fcd34ec49c64cb8157df82bc/event and CWV acknowledgements200, measured LCP836ms/INP96ms/CLS0 under explicit controlled80ms click; privacy fixture redacted. Protected HW3 Render configuration unchanged.
 
 
 
-- [ ] **MINIPROJECT-12 — M4: evidence and final documentation**
+- [x] **MINIPROJECT-12 — M4: evidence and final documentation**
   - Work: Capture exactly 2 images; root README architecture, six Lab traceability, CI/run URL, setup, optional PG status; AI_FAILURE_AUDIT and AGENTS shared; final verify.
   - Acceptance / verify: All 12 tasks complete, 2 real PNG images, no leak/legacy, rubric 4x25 and security gates covered.
   - Commit: `docs(miniproject): 12 delivery`
-  - Actual result: USER-APPROVED EXCEPTION: prescribed commit12 publishes real responsive/platform/telemetry fixes and verified local results (12 Vitest,8 Edge E2E,Lighthouse100). CI on prior commit failed mobile intrinsic input sizing; no false success claimed. Remain unchecked until actual CI and free Render deployment of this source pass. Remaining checklist/results/two screenshots may be recorded in Bonus4 delivery, documentation/evidence only, no Mini source or13th commit.
+  - Actual result: PASS exactly12 prescribed Mini commits retained; local full verification12 unit/8 Edge E2E/Lighthouse100 plus actual green CI/live matching deploy. Exactly two genuine visually inspected staging/DevTools PNGs captured, no image editing. Root six-Lab/rubric/setup/security/agent/audit docs preserved and acceptance results appended. User-approved remaining docs/checklist/evidence follow-up is in Bonus4 delivery only; Mini source frozen after b54602a.
 
 
 

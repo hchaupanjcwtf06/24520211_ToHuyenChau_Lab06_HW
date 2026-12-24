@@ -1,0 +1,21 @@
+{
+  "statuses": [
+    {
+      "label": "original PNG",
+      "status": 200
+    },
+    {
+      "label": "renamed text",
+      "status": 415
+    },
+    {
+      "label": "oversize",
+      "status": 413
+    }
+  ],
+  "allowlistedOrigin": 200,
+  "unlistedOrigin": 403,
+  "CSP": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  "nosniff": "nosniff",
+  "HSTS": "HTTP intentionally has none; actual TLS HSTS tested by verified Vitest"
+}

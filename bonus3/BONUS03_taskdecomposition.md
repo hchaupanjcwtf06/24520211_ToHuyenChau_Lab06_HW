@@ -79,12 +79,11 @@ Each task line corresponds to a commit; append the actual results under the task
 
 
 
-- [ ] **BONUS03-08 — Generate Markdown review**
+- [x] **BONUS03-08 — Generate Markdown review**
   - Task: Structured findings table severity, evidence, route/file reference, regression vs baseline, recommended remediation; sanitize untrusted markdown, human final sign-off, no autonomous merge.
   - Acceptance / verify: Output deterministic test on sample findings, no hidden write.
   - Commit: `feat(bonus03): 08 review-format`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS deterministic structured Markdown finding table: severity/evidence/reference/baseline/remediation, escaped untrusted text, null metrics unavailable, unchecked owner Human Maintainer sign-off. Baseline is a declared fixed reference route, not a historical Git revision.
 
 
 - [ ] **BONUS03-09 — GitHub Actions PR automation**

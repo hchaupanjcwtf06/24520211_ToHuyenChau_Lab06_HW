@@ -1,6 +1,7 @@
 import {randomUUID,randomBytes} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {Pool} from 'pg';
+import mongoose from 'mongoose';
 import type {TestProject} from 'vitest/node';
 import {settings} from '../src/config.js';
 export default async function setup(project:TestProject){
@@ -17,5 +18,5 @@ export default async function setup(project:TestProject){
   const mongo=new URL(base.MONGODB_URI);mongo.pathname='/'+database;
   project.provide('databaseURL',testURL.toString());project.provide('runtimeURL',runtime.toString());project.provide('mongoURL',mongo.toString());
  }catch(error){await owner.query('DROP DATABASE "'+database+'" WITH (FORCE)');await owner.end();throw error;}
- return async()=>{if(!/^bonus02_test_[a-f0-9]{12}$/.test(database)||!/^bonus02_rt_[a-f0-9]{12}$/.test(role))throw Error('Unsafe test cleanup');await owner.query('DROP DATABASE "'+database+'" WITH (FORCE)');await owner.query('DROP ROLE "'+role+'"');await owner.end();};
+ return async()=>{if(!/^bonus02_test_[a-f0-9]{12}$/.test(database)||!/^bonus02_rt_[a-f0-9]{12}$/.test(role))throw Error('Unsafe test cleanup');const mongo=new URL(base.MONGODB_URI);mongo.pathname='/'+database;const testMongo=await mongoose.createConnection(mongo.toString()).asPromise();try{if(testMongo.name!==database)throw Error('Wrong test Mongo namespace');await testMongo.dropDatabase();}finally{await testMongo.close();}await owner.query('DROP DATABASE "'+database+'" WITH (FORCE)');await owner.query('DROP ROLE "'+role+'"');await owner.end();};
 }

@@ -61,11 +61,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-05 — MongoDB dynamic data models**
+- [x] **BONUS02-05 — MongoDB dynamic data models**
   - Task: Post/Reel/Streak Zod schemas, Mongoose model, createdAt descending, clientRequestId dedup/index, payload by type.
   - Acceptance / verify: Model/index validation and duplicate test.
   - Commit: `feat(bonus02): 05 mongo-models`
-  - Actual result: Not implemented.
+  - Actual result: PASS typecheck/lint and2 real Mongo replica integration tests. Mongoose discriminators store Post/Reel/Streak with type-specific strict payloads, server timestamps, descending createdAt plus owner/time indexes and global unique clientRequestId. Real cross-type duplicate insert rejects11000; Zod rejects foreign/unknown payload fields and ODM rejects malformed streak. Test namespace is independently generated and only that owned Mongo database is dropped at privileged teardown; unrelated data untouched. Mongoose security release blocker remains accurately documented.
 
 
 

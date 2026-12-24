@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-24T05:43:35.196Z",
+  "branch": "bonus03-human-review",
+  "headBeforeDelivery": "38cd5701c9bf5bdebcc8f380c92071be3aa44bba",
+  "commitsBeforeOwnDelivery": 95,
+  "preservation": {
+    "hw1hw2hw3bonus1": true,
+    "miniSource": true,
+    "bonus4": true,
+    "bonus2AfterDelivery": true
+  },
+  "exerciseTrackedFiles": "",
+  "trackedPrivateEnvFiles": "",
+  "evidence": [
+    {
+      "path": "hw1/evidence/01.png",
+      "bytes": 814150,
+      "width": 1440,
+      "height": 1566
+    },
+    {
+      "path": "hw1/evidence/02.png",
+      "bytes": 58957,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "hw2/evidence/01.png",
+      "bytes": 129053,
+      "width": 1800,
+      "height": 1600
+    },
+    {
+      "path": "hw2/evidence/02.png",
+      "bytes": 221551,
+      "width": 1800,
+      "height": 1600
+    },
+    {
+      "path": "hw3/evidence/01.png",
+      "bytes": 110439,
+      "width": 1440,
+      "height": 1971
+    },
+    {
+      "path": "hw3/evidence/02.png",
+      "bytes": 86422,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "path": "mini_prj/evidence/01.png",
+      "bytes": 178925,
+      "width": 1480,
+      "height": 1875
+    },
+    {
+      "path": "mini_prj/evidence/02.png",
+      "bytes": 362661,
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "path": "bonus1/evidence/01.png",
+      "bytes": 64271,
+      "width": 1366,
+      "height": 1068
+    },
+    {
+      "path": "bonus1/evidence/02.png",
+      "bytes": 292188,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "path": "bonus2/evidence/01.png",
+      "bytes": 162422,
+      "width": 1480,
+      "height": 2561
+    },
+    {
+      "path": "bonus2/evidence/02.png",
+      "bytes": 279986,
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "path": "bonus3/evidence/01.png",
+      "bytes": 235665,
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "path": "bonus3/evidence/02.png",
+      "bytes": 186241,
+      "width": 1800,
+      "height": 1500
+    },
+    {
+      "path": "bonus4/evidence/01.png",
+      "bytes": 345853,
+      "width": 1740,
+      "height": 1100
+    },
+    {
+      "path": "bonus4/evidence/02.png",
+      "bytes": 323491,
+      "width": 1740,
+      "height": 1100
+    }
+  ],
+  "sourceProvenance": {
+    "successfulAutomatedPRReview": "20d90790917c13767b804fc01b7dd3bea4262886",
+    "runtimePreviewAndWorkflowDiffSinceThatReview": "none"
+  },
+  "pendingHumanActions": [
+    "Owner confirmation comment",
+    "Owner manual merge"
+  ]
+}

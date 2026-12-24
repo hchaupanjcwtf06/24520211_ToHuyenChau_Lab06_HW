@@ -48,7 +48,12 @@ Final Mini acceptance verified2026-12-24: real CI51474355026 success/Lighthouse1
 Bonus2 runtime/fixture governance: use separate APP_DATABASE_URL with the non-owner runtime login; owner credentials are migration/seed/test administration only. Ledger UPDATE/DELETE/TRUNCATE and trigger alteration must fail for runtime. Cross-store moderation commits immutable SQL audit/outbox first, then applies monotonic Mongo revisions; retry bounded batches, never claim distributed atomicity. Private Pusher hints carry only validated metadata; clients refetch authorized data and deduplicate recent revisions. demo:setup writes three newly generated fictional accounts only to ignored local metadata; cleanup verifies exact ownership before removing those test identities/content, retaining immutable SQL history. Never print demo passwords or include login forms with filled credentials in screenshots.
 
 
+
+
 Bonus2 final approved exception2026-12-24: exact Mongoose9.13.6 replaces latest8.24.15 only because two critical advisories lacked a compatible8 fix. Node24.22 supports it; full19 database tests/2 Edge E2E/types/lint/build/audit0 verified. Preserve completed Bonus2 after its twelfth prescribed delivery commit. Do not claim post-push CI until observed.
 
 
 User-approved Bonus3 exceptions2026-12-24 supersede pending gates: bootstrap01 may be committed Pending Verification to activate Docker Actions; mark it Done only after actual CI, in02. Separate official stateless Gemini compatibility endpoint is allowed with unchanged strict /mcp Origin/auth/read-only limits. Solo Human Maintainer is repository owner; no independent approving review required. Prepare PR/CI protection when feasible, never AI-approve or merge; human confirmation and manual merge remain pending user actions. Exactly12 prescribed commits, no extra integration commit.
+
+
+Final Bonus3 solo-maintainer policy2026-12-24: approved bootstrap exception resolved by actual Docker CI; official separate Gemini compatibility endpoint verified, strict native2026 success never claimed. Main PR/preview-audit protection is actually enabled with admins enforced and0 independent approvals. Owner confirmation comment and manual merge remain pending user actions; do not impersonate approval or merge. Exactly96 prescribed task commits across all8 exercises are the delivery target; final3 Bonus3 tasks are in bonus03-human-review PR1. Never create an extra integration commit, squash/rebase/amend or force-push. Preserve completed source/checklists; future maintenance needs new user scope.

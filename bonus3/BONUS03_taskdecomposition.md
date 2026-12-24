@@ -31,7 +31,7 @@ Each task line corresponds to a commit; append the actual results under the task
 
 - [x] **BONUS03-01 — Service initialization and fixture preview**
   - Tasks: Strict TS, MCP HTTP SDK, Express/runtime compatible, Gemini SDK, Playwright/DevTools, Dockerfile fixture, env example.
-  - Acceptance / verify: Typecheck/build và preview container start.
+  - Acceptance / verify: Typecheck/build and preview container start.
   - Commit: `chore(bonus03): 01 bootstrap`
   - Actual result: PASS bootstrap acceptance now verified by real corrected Docker CI51518084756 at c5a2a5d: types/lint/tests/build, image build, actual inspected non-root/internal-network/resource-limited container health through bounded loopback proxy and scoped cleanup all pass. Earlier failed host probes retained in audit; approved Pending Verification exception resolved here without extra commit.
 
@@ -54,10 +54,10 @@ Each task line corresponds to a commit; append the actual results under the task
   - Task: Build/start isolated preview for PR with health check, ephemeral no production data/network privileges, deterministic URL, cleanup.
   - Acceptance / verify: Container preview opens, teardown reliably.
   - Commit: `feat(bonus03): 04 preview`
-  - Actual result: PASS real Docker container internal health200/uid1000 and scoped teardown in CI51517618336; its overall host-port probe failed, retained honestly. Added inspected internal-network runner with no published ports and a bounded host loopback proxy, with actual HTTP proxy/policy tests. Stronger remote host/proxy/resource assertions await this push; bootstrap01 remains Pending until full corrected CI succeeds.
+  - Actual result: PASS actual corrected Docker CI51518084756 at c5a2a5d: inspected non-root1000:1000/read-only/cap-drop/no-new-privileges/internal network/memory128MiB/CPU1/PIDs64, host-only bounded loopback proxy health and scoped cleanup. Prior internal health200 but failed published-port runs are retained in the audit.
 
 
-- [x] **BONUS03-05 — Playwright và DevTools telemetry**
+- [x] **BONUS03-05 — Playwright and DevTools telemetry**
   - Task: Real headless accessibility-tree snapshot; Chrome DevTools trace LCP/INP measured with interaction, handle absent metric honestly; bounded browser cleanup.
   - Acceptance / verify: Audit fixture detects seeded flaw and measures available metrics.
   - Commit: `feat(bonus03): 05 browser-audits`
@@ -71,12 +71,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS real authenticated modern MCP HTTP lists/calls read-only PR/accessibility/performance tools with Zod structured output. Invalid arbitrary routes/URLs and missing merge tool rejected; provider failures return isError. PR context is host-selected and explicitly fixture-labeled when local.
 
 
-- [ ] **BONUS03-07 — Gemini reviewer integration**
+- [x] **BONUS03-07 — Gemini reviewer integration**
   - Task: @google/genai Interactions API with actual supported snake_case MCP tool bindings over Streamable HTTP; bounded calls, prompt injection isolation PR data, env key.
   - Acceptance / verify: Run live Gemini audit when key available; deterministic tests separately, no fake claims.
   - Commit: `feat(bonus03): 07 gemini`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS approved separate official SDK stateless2025 Gemini endpoint after actual strict2026 provider HTTP400. Origin/bearer/read-only/body/version/budget/timeout limits remain; strict /mcp unchanged. Native2026 success is not claimed. Real official Interactions call and audit result recorded in gemini-live.json.
 
 
 - [x] **BONUS03-08 — Generate Markdown review**
@@ -107,12 +106,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS actual authorized PR#1 into main at20d9079, real isolated-preview CI51518844473 and actual GitHub Actions bot Gemini review comment8022189450 from successful trusted publisher51519014674. Verified downloaded artifact/run/PR/SHA and real official Gemini completed/tool-result provenance. Main requires PR+preview-audit with admins enforced; independent approvals0 by explicit solo-coursework approval. Owner confirmation comment/manual merge remain PENDING, never simulated. Delivery continues on bonus03-human-review; no extra integration commit or AI merge.
 
 
-- [ ] **BONUS03-12 — Evidence và root docs**
+- [x] **BONUS03-12 — Evidence and root docs**
   - Work: Capture 2 real screenshots, root README/audit/AGENTS; document transport, threat model, run links, proof.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus03): 12 delivery`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS full automated verification: strict types/lint/build,17 tests across13 files and npm audit0, actual Docker CI and official Gemini compatibility, real PR#1/workflow/bot review, actual PR+CI protection and exactly two genuine inspected PNGs. Root docs/audit/governance updated; native2026 success and human approval are not claimed. Owner confirmation comment and manual merge remain pending under the approved solo-coursework procedure. Final delivery uses the twelfth prescribed commit only; post-push CI is checked separately, no extra commit or AI merge.
 
 
 ## Two evidence screenshots (no third image added)
@@ -121,7 +119,7 @@ Each task line corresponds to a commit; append the actual results under the task
 
 - BONUS03/evidence/02.png — GitHub Actions/real PR showing Markdown review and human review required; run/PR link + security/regression results in root README.
 
-## Báo cáo sau khi hoàn thành
+## Completion report
 
 - Number of commits for the assignment: 12; provide a list of 12 hashes + messages.
 

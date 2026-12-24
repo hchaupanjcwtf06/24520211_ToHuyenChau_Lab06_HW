@@ -140,6 +140,15 @@ Mongoose8 ChangeStream declarations suggested tryNext but its wrapper did not im
 Bonus2 final E2E actual errors (2026-12-24): initial axe run used browser.newPage temporary contexts and failed; explicit browser.newContext fixes the harness. Mobile axe then found the real horizontally scrollable audit table was not keyboard-focusable; added named focusable region and focus outline, did not exclude the rule. Browser console also caught missing favicon404; added an original inline-SVG asset and actual link instead of filtering the error. Two E2E then passed, including actual three-account/private-WebSocket/audit flow and axe desktop/mobile. Verification helper initially failed strict ProcessEnv inference and ESLint control-regex; typed the child environment and used Node stripVTControlCharacters. Latest full functional pipeline passes19 unit/2 E2E; full verification correctly remains failed on2 critical dependency advisories, pending approval rather than hidden or force-fixed.
 
 
+## Bonus3 actual preparation errors - 2026-12-24
+
+Prompt: finish HTTP reviewer with actual tests/container/model/PR evidence and exactly12 commits. No Bonus3 commit while first-container CI sequencing approval is unanswered. Local15 tests/types/lint/build/audit0 pass; Node fixture is not called Docker/live PR proof.
+
+Fixed real errors: JS globals missing from ESLint glob; Node fetch ignored spoofed Host, replaced by native HTTP403 probe; consumed JSON body not forwarded to MCP adapter, now passed through documented argument; v2 cancellation is ctx.mcpReq.signal, not ctx.signal. Web-vitals IIFE scope caused actual TypeError/null samples; explicitly bound loaded library, real measurements then passed. Missing INP stays null. Actual timeout test exposed ERR_HTTP_HEADERS_SENT/unhandled rejection despite assertions passing; caught adapter cancellation and reran5 related tests clean. Manual Gemini-blocked status is not labeled model synthesis.
+
+Native Gemini actually reached HTTPS with valid Origin/bearer but no mandatory2026 headers, correctly400 and actualAudits0. Requested compatibility approval, no fabricated model success. Portable tunnel shut down. DevTools automatic-workspace probe triggered strict-CSP capture-only diagnostic; preserved report instead of relaxing CSP. Normal measured browser audit has no warnings/errors.
+
+
 ## Bonus2 Mongoose9 compatibility - 2026-12-24
 
 Prompt: apply the approved security exception without unrelated upgrades. Actual error: initial post-upgrade typecheck rejected a widened string status in the pagination filter (TS2769). Cause: Mongoose9 query types require the visible/hidden literal union. Fix: preserve the visible literal with as const, without changing query behavior. Verification: full19 actual database tests,2 Edge E2E, typecheck/lint/build and audit0 pass; only Mongoose family changed. Earlier failed audit remains historical, not erased.
@@ -156,3 +165,8 @@ Bonus3 Gemini actual errors2026-12-24: strict native integration returned400 bec
 ## Bonus3 actual CI timing failure and real PR verification - 2026-12-24
 
 Actual main task09 CI51518750864 first attempt failed one tools test when its15s reviewer deadline fired. Exact runner-load cause is unproven; no timeout/security bypass or skipped assertion was introduced. The independent real PR run51518844473 passed the same trusted-main suite plus actual Docker/browser auditing. One failed-main-job rerun was requested for verification; original failure remains recorded. Trusted publisher51519014674 then completed real official Gemini MCP analysis and published the actual PR comment. Owner sign-off/merge are explicitly pending, never authored as human approval by Codex.
+
+
+## Bonus3 final checklist staging correction - 2026-12-24
+
+Actual error: the partial-index helper based each checklist update on HEAD, so staging bootstrap01 acceptance after task07 in the same commit accidentally displaced the already-updated task07 checkbox from the index; the working checklist correctly retained it. Detected by final Git diff. Fix: delivery stages the complete accurate Bonus3 checklist, retaining real task07 Gemini evidence and its existing prescribed commit. No history rewrite, extra commit, fabricated test or unchecked task marked without acceptance. The index helper is ignored host tooling. Earlier preparation blockers are historical and have been resolved by explicit user exceptions and actual CI/model/PR execution.

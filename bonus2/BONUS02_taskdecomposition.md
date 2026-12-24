@@ -85,11 +85,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-08 — Create dashboard demo**
+- [x] **BONUS02-08 — Create dashboard demo**
   - Tasks: UI list roles, content types, moderation actions, and append-only audit view; accessibility/validation.
   - Acceptance / verify: Demo reads data from two DBs, permitted moderation displayed.
   - Commit: `feat(bonus02): 08 demo-ui`
-  - Actual result: Not implemented.
+  - Actual result: PASS strict server/browser types, lint, production React19/Vite/API build and actual live-services browser UI smoke. Real Firebase moderator sign-in sees PostgreSQL role directory plus all3 Mongo content types; private Pusher connects, moderation appends a real ledger row, reader sign-in hides composer/ledger. Fictional fixture accounts provisioned only in dedicated stores; credentials confined to ignored local metadata. Browser contracts separated from server code; no screenshots captured before final delivery. Shared root architecture/run/governance/actual-error audit appended.
 
 
 

@@ -1,0 +1,9 @@
+{
+  "actualFirebaseSignIn": true,
+  "actualPostgreSQLRoles": true,
+  "actualMongoThreeTypes": true,
+  "privatePusherConnected": true,
+  "moderationAuditObserved": true,
+  "readerControlsRestricted": true,
+  "screenshotsCaptured": 0
+}

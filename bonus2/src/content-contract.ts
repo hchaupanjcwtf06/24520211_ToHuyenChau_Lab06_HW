@@ -1,0 +1,11 @@
+import {z} from 'zod';
+const request={clientRequestId:z.uuid()};
+export const postPayload=z.object({text:z.string().trim().min(1).max(1000)}).strict();
+export const reelPayload=z.object({caption:z.string().trim().min(1).max(160),durationSeconds:z.number().positive().max(60),frameRate:z.number().int().min(1).max(120)}).strict();
+export const streakPayload=z.object({team:z.string().trim().min(1).max(60),consecutiveLosses:z.number().int().min(0).max(30),matchIds:z.array(z.uuid()).min(1).max(30)}).strict();
+const post=z.object({...request,kind:z.literal('Post'),payload:postPayload}).strict(),reel=z.object({...request,kind:z.literal('Reel'),payload:reelPayload}).strict(),streak=z.object({...request,kind:z.literal('Streak'),payload:streakPayload}).strict();
+export const contentInput=z.discriminatedUnion('kind',[post,reel,streak]);
+export type ContentInput=z.infer<typeof contentInput>;
+const view={id:z.uuid(),ownerId:z.uuid(),status:z.enum(['visible','hidden']),revision:z.number().int().nonnegative(),createdAt:z.iso.datetime()};
+export const contentViewSchema=z.discriminatedUnion('kind',[post.extend(view),reel.extend(view),streak.extend(view)]);
+export type ContentView=z.infer<typeof contentViewSchema>;

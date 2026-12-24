@@ -126,3 +126,12 @@ Mini CI: source b54602a passed12 unit and8 E2E tests, then its bundled Chromium 
 
 
 Mini/Bonus4 acceptance closure (2026-12-24): actual Mini run51474355026 passed all checks and system-Chrome Lighthouse100, matched Free live Render b8abd4b, fresh service/telemetry smoke passed. Earlier extra-CI-commit blocker is resolved by bundling shared root configuration with real Bonus2 bootstrap, without an extra commit. Mini screenshot02 initially had a narrow console and stale blank screencast; captured the same actual view again after resizing the real DevTools splitter and waiting for a fresh frame. Both images visually inspected; no bitmap editing or fabricated evidence. Approved Mini checklist/evidence follow-up is included only in Bonus4 delivery.
+
+
+## Bonus2 tasks02-08 actual implementation errors - 2026-12-24
+
+Prompt: implement the dual-store bridge with real verification and exact task commits. PowerShell Out-File UTF8 added a BOM to generated SQL, causing actual P3018/42601 before DDL. Removed BOM, marked only the failed newly owned migration rolled back, reapplied successfully; real FK/unique/index tests passed in64b1fbe. No reset or previous data alteration.
+
+Supertest7.2.0 failed loading should. Updated only the relevant test library to7.3.2; actual RBAC tests passed inb0735a2. A conditional union of discriminator model create overloads did not typecheck; narrowed each payload/model branch explicitly. Express error middleware initially had an unused next parameter; now forwards already-sent responses. Strict types/lint and actual dual-store failure/recovery tests pass ind17203b.
+
+Mongoose8 ChangeStream declarations suggested tryNext but its wrapper did not implement it at runtime. Used the actual native driver collection from the same Mongoose connection, with fullDocument:updateLookup. Actual private Pusher insert and update tests passed in3ff4803, no hidden stub. Pusher-js CommonJS runtime exports its constructor directly while declarations export default; the Node-only test uses a typed createRequire bridge, and browser sources use their proper Bundler module resolution. Browser-safe contracts are separate from server modules. Dashboard real Firebase/PG/Mongo/Pusher smoke then passed, including moderator audit and reader restrictions; no screenshot or approval fabricated.

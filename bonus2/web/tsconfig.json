@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {"module":"ESNext","moduleResolution":"Bundler","types":["vite/client"]},
+  "include":[".","../src/content-contract.ts","../src/ui-contract.ts","../src/feed-contract.ts","../src/event-gate.ts"],
+  "exclude":["../node_modules","../dist","../.local"]
+}

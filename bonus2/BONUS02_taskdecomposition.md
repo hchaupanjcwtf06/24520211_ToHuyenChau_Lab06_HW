@@ -29,11 +29,11 @@ Create an independent data platform demo: PostgreSQL + Prisma for users/roles/us
 
 Each task line is a commit; append the actual results under the task before committing.
 
-- [ ] **BONUS02-01 — Initialize polyglot service**
+- [x] **BONUS02-01 — Initialize polyglot service**
   - Tasks: TS strict, Express 5, Prisma, Mongoose, Pusher, docker/dev config or real services, env example; scripts.
   - Acceptance / verify: Typecheck, two separate connections clean teardown.
   - Commit: `chore(bonus02): 01 bootstrap`
-  - Actual result: Not implemented.
+  - Actual result: PASS npm run typecheck, lint, test (1 configuration test), build and check:connections. Real dedicated PostgreSQL 18.6 on loopback:55432 and Mongo replica pulseLocal connected independently and closed cleanly. Prisma 7.10.1/config, Express 5, strict TS, Zod and Pusher installed; Actions uses postgres:18.6 service container plus an isolated Mongo replica. Mongoose 8.24.15 follows the required major; release remains BLOCKED by two critical driver advisories despite 6.22.0 override, pending user approval for 9.13.6 (not deployed). Shared root Mini CI launcher correction retains all checks and actual Lighthouse threshold; its remote result is pending, never claimed successful here.
 
 
 
@@ -63,13 +63,13 @@ Each task line is a commit; append the actual results under the task before comm
 
 - [ ] **BONUS02-05 — MongoDB dynamic data models**
   - Task: Post/Reel/Streak Zod schemas, Mongoose model, createdAt descending, clientRequestId dedup/index, payload by type.
-  - Acceptance / verify: Model/index validation và duplicate test.
+  - Acceptance / verify: Model/index validation and duplicate test.
   - Commit: `feat(bonus02): 05 mongo-models`
   - Actual result: Not implemented.
 
 
 
-- [ ] **BONUS02-06 — CRUD và cross-store boundary**
+- [ ] **BONUS02-06 — CRUD and cross-store boundary**
   - Task: API reads/creates content, assigns role from PG, moderation audit transaction in PG; cross-db consistency explicit (retry/outbox or reconcile), no invented distributed atomicity.
   - Acceptance / verify: Test denied mutation no write, failure case recoverable audit/data consistency.
   - Commit: `feat(bonus02): 06 api`
@@ -93,7 +93,7 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-09 — Integration tests hai DB**
+- [ ] **BONUS02-09 — Integration tests for two databases**
   - Tasks: DB constraints/migrations role/audit, parameterization, Mongo indexes, duplicate write, Cross-store failure/resolution.
   - Acceptance / verify: Vitest integration with real DB or container, separated results.
   - Commit: `test(bonus02): 09 integration`
@@ -117,7 +117,7 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-12 — Evidence và root docs**
+- [ ] **BONUS02-12 — Evidence and root docs**
   - Tasks: Take 2 screenshots, update README/audit/AGENTS, describe migration/seed, optional Redis.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus02): 12 delivery`
@@ -131,7 +131,7 @@ Each task line is a commit; append the actual results under the task before comm
 
 - BONUS02/evidence/02.png — Terminal integration test PostgreSQL constraints + append-only audit + MongoDB dedup/change stream (and Redis if implemented), all with real results.
 
-## Báo cáo sau khi hoàn thành
+## Completion report
 
 - Number of commits for this task: 12; provides a list of 12 hashes + messages.
 

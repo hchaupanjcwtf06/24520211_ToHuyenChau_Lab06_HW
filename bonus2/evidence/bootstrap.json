@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-24",
+  "node": "24.22.0",
+  "postgresql": "18.6",
+  "postgresqlDatabase": "bonus02_lab",
+  "mongoReplicaSet": "pulseLocal",
+  "independentConnections": true,
+  "cleanTeardown": true,
+  "configurationTests": 1,
+  "audit": {"critical":2,"high":0,"status":"release-blocked-awaiting-Mongoose-major-approval"},
+  "dependencyNotes": "Mongoose8.24.15/driver6.22.0 remains vulnerable. Prisma7.10.1 uses scoped compatible effect3.22.6/mysql2-3.27.0 patches; no audit fix --force."
+}

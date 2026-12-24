@@ -43,7 +43,33 @@ jobs:
           done
           echo 'Ephemeral Mongo startup timed out; service log withheld.'
           exit 1
-      - run: npm run verify
+      - name: Typecheck, lint, unit, build and browser tests
+        run: npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e
+      - name: Lighthouse accessibility with runner system Chrome
+        env:
+          CHROME_PATH: /opt/google/chrome/chrome
+          PORT: '4190'
+        run: |
+          npm start > .local/lighthouse-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4190/api/health > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          npx lighthouse http://127.0.0.1:4190 --chrome-flags="--headless=new" --only-categories=accessibility --output=json --output-path=.local/lighthouse-raw.json --quiet
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const lhr=JSON.parse(readFileSync('.local/lighthouse-raw.json','utf8'));
+          const score=lhr.categories.accessibility.score;
+          if(typeof score!=='number') throw Error('Missing real accessibility score');
+          const report={url:lhr.finalDisplayedUrl,fetchTime:lhr.fetchTime,version:lhr.lighthouseVersion,accessibility:score*100,failed:Object.values(lhr.audits).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,title:a.title,score:a.score}))};
+          writeFileSync('evidence/lighthouse.json',JSON.stringify(report,null,2)+'\n');
+          console.log(JSON.stringify(report));
+          if(score<.95) throw Error('Accessibility below 95');
+          JS
       - uses: actions/upload-artifact@v7
         if: success()
         with:

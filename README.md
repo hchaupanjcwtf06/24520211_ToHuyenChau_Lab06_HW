@@ -160,3 +160,14 @@ Six-Lab traceability (slide41):
 |06|Strict TS/Zod, direct signed Cloudinary upload, football hub, MCPv2/15-step developer agent, actual CI/Sentry integration.|
 
 Rubric coverage is mapped rather than self-scored: frontend/types/a11y (tests/e2e/accessibility,shell,routing,reel); direct media/API/auth (api-live and media E2E); dual agents/governance (mcp tests, native webmcp E2E, shared AGENTS); CI/observability/audit (workflow, telemetry/CI reports and this shared audit). PostgreSQL/Prisma is optional and intentionally omitted. No Redis/remote-reviewer expansion. No real incidents or unlicensed footage.
+
+
+## Bonus 2 - independent polyglot bridge (bootstrap)
+
+Latest scope includes Bonus2 and Bonus3 after the pending Mini/Bonus4 acceptance work. Completed HW1/HW2/HW3/Bonus1 source and checklists stay unchanged. The new Bonus2 service uses strict TypeScript, Express5, Zod, Prisma7.10.1/PostgreSQL and Mongoose8.24.15/MongoDB, with separate pools, bounded connection timeouts and clean teardown; Pusher is installed for the later change-stream task. Prisma7 preserves the specified schema/migration workflow; Node24.22 satisfies its engine. Source is newly written. No data from other exercises is reused.
+
+From bonus2: npm ci; configure ignored .env from .env.example; npm run check:connections; npm run typecheck; npm run lint; npm test; npm run build; npm start. Required variables are DATABASE_URL and MONGODB_URI (replica set); PORT4196/WEB_ORIGIN are local defaults. Pusher configuration is reserved for task07. Production secrets never enter tracked files. PostgreSQL18.6 was verified as a portable process on127.0.0.1:55432 in ignored .local, with a dedicated bonus02_lab database; no service installation, Windows settings or ACL changes. Actions uses postgres:18.6 and an isolated actual Mongo replica. Bootstrap passes typecheck/lint/build,1 configuration test and both live connections/teardown. Later models, auth, UI, screenshots and delivery remain incomplete.
+
+Security blocker: Mongoose8.24.15 with MongoDB6.22.0 still reports2 critical vulnerabilities; approval requested to extend the earlier Mongoose9.13.6 exception to Bonus2. It is used only for local bootstrap verification, not released or represented as audit-clean. Scoped compatible Prisma transitive patches are being checked separately.
+
+Mini CI correction is shared root configuration bundled with Bonus2 task01 (no additional commit): all original typecheck/lint/unit/build/E2E checks remain, followed by official Lighthouse CLI using preinstalled runner Chrome with sandbox enabled and the same accessibility>=95 requirement. Mini source and scripts are unchanged. Prior launcher failures and staging results remain accurately recorded; task11/12 acceptance waits for real green CI plus matching live deployment. The approved Mini documentation/evidence follow-up stays in Bonus4 delivery.

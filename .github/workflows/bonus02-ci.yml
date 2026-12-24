@@ -1,0 +1,51 @@
+name: Bonus02 dual-store CI
+on:
+  push:
+    branches: [main]
+    paths: ['bonus2/**', '.github/workflows/bonus02-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18.6
+        env:
+          POSTGRES_USER: bonus02_owner
+          POSTGRES_PASSWORD: isolated-ci-only
+          POSTGRES_DB: bonus02_lab
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U bonus02_owner -d bonus02_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    defaults:
+      run:
+        working-directory: bonus2
+    env:
+      DATABASE_URL: postgresql://bonus02_owner:isolated-ci-only@127.0.0.1:5432/bonus02_lab
+      MONGODB_URI: mongodb://127.0.0.1:27021/bonus02_lab?replicaSet=bonus02Local
+      MONGOMS_DISABLE_POSTINSTALL: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: bonus2/package-lock.json
+      - run: npm ci
+      - name: Start isolated real Mongo replica
+        run: |
+          mkdir -p .local
+          npx tsx scripts/ci-db.ts > .local/mongo.log 2>&1 &
+          for attempt in $(seq 1 90); do
+            if test -f .local/mongo-ready; then exit 0; fi
+            sleep 2
+          done
+          echo 'Replica startup timed out; raw service log withheld.'
+          exit 1
+      - run: npm run typecheck && npm run lint && npm test && npm run build && npm run check:connections

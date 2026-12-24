@@ -93,12 +93,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS workflow/permission/artifact policy tests: trusted-main reviewer, six fixed untrusted preview files fetched without executing PR tools, isolated Docker preview, separate least-privilege workflow_run comment publisher. No fork production secrets, source-write or automatic merge. Owner confirmation/manual merge procedure replaces independent approval by explicit user instruction.
 
 
-- [ ] **BONUS03-10 — Security and behavior regression**
+- [x] **BONUS03-10 — Security and behavior regression**
   - Work: Verify Origin, version, read-only, max requests, SSRF/path restrictions, no fork secrets, malformed tool output, timeout; build/typecheck/lint.
   - Acceptance / verify: Suite pass and permission review documented.
   - Commit: `test(bonus03): 10 security-tests`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS security regressions for actual429/deadline abort, malformed provider output, strict Origin/version/tool/SSRF/provenance, whitelisted browser environment and no fork secrets; full types/lint/build/audit0 and related tests recorded. No false AI/human approvals.
 
 
 - [ ] **BONUS03-11 — End-to-end real PR proof**

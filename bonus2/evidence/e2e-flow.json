@@ -1,0 +1,12 @@
+{
+  "actualFirebaseIdentities": 3,
+  "postgresqlRoleEnforced": true,
+  "mongoCreatedOnce": true,
+  "actualPrivateWebSocketInsertAndModerationHints": true,
+  "readerDenied": 403,
+  "moderationAuditObserved": true,
+  "restoredExactlyOne": true,
+  "axeViolations": 0,
+  "browserIssues": [],
+  "screenshots": 0
+}

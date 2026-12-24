@@ -109,11 +109,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-11 — Cross-system flow testing**
+- [x] **BONUS02-11 — Cross-system flow testing**
   - Tasks: Playwright/API verify role -> post -> realtime -> moderate -> audit; failure cases; typecheck lint build.
   - Acceptance / verify: E2E passes on dual real DB environment, safe seeding.
   - Commit: `test(bonus02): 11 e2e`
-  - Actual result: Not implemented.
+  - Actual result: PASS full functional verification: strict server/browser types, lint,19 Vitest in9 files, production build, real PostgreSQL18.6/Mongo replica connections and2 actual Edge E2E. Three real Firebase users exercise author create, directly observed private Pusher WebSocket insert/moderation hints, reader403, hide/restore and immutable audit. Desktop/mobile axe0,360px no page overflow,44px controls, keyboard skip and clean browser console. Fixed actual scroll-region keyboard access/favicon404, no ignored failures. CI isolates per-run Pusher channel and cleans owned Firebase fixtures. Full verify exits1 solely on real npm audit2 critical Mongoose8 findings; task12 security/delivery remains blocked pending approval, not falsely Done.
 
 
 

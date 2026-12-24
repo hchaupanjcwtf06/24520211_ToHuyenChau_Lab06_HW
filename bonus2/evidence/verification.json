@@ -1,0 +1,14 @@
+{
+  "executedAt": "2026-12-24T01:16:17.661Z",
+  "functionalExitCode": 0,
+  "auditExitCode": 1,
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 2,
+    "total": 2
+  },
+  "fullyVerified": false
+}

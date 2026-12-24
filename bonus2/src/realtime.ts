@@ -3,9 +3,10 @@ import {z} from 'zod';
 import type {ContentModels} from './content.js';
 import {feedHintSchema,feedChannel} from './feed-contract.js';
 export {feedHintSchema,feedChannel} from './feed-contract.js';
+export function channelName(){return z.string().regex(/^private-bonus02-[a-z0-9-]{1,100}$/).parse(process.env.PUSHER_CHANNEL??feedChannel);}
 export function pusherSettings(){return z.object({PUSHER_APP_ID:z.string().min(1),PUSHER_KEY:z.string().min(1),PUSHER_SECRET:z.string().min(1),PUSHER_CLUSTER:z.string().regex(/^[a-z0-9]+$/)}).parse(process.env);}
 export function publisher(){const e=pusherSettings();return new Pusher({appId:e.PUSHER_APP_ID,key:e.PUSHER_KEY,secret:e.PUSHER_SECRET,cluster:e.PUSHER_CLUSTER,useTLS:true,timeout:5000});}
-export async function startChangeBridge(models:ContentModels,pusher:Pusher,channel=feedChannel){
+export async function startChangeBridge(models:ContentModels,pusher:Pusher,channel=channelName()){
  if(!/^private-bonus02-[a-zA-Z0-9-]{1,100}$/.test(channel))throw Error('Dedicated private Bonus02 channel required');
  const database=models.Content.db.db;if(!database)throw Error('Connected Mongo database required');
  const stream=database.collection(models.Content.collection.name).watch([{$match:{operationType:{$in:['insert','update','replace']}}}],{fullDocument:'updateLookup',maxAwaitTimeMS:1000});

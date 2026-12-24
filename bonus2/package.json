@@ -21,7 +21,10 @@
     "web": "vite",
     "demo:setup": "tsx scripts/demo.ts",
     "demo:cleanup": "tsx scripts/demo.ts --cleanup",
-    "test:ui": "tsx scripts/ui-smoke.ts"
+    "test:ui": "tsx scripts/ui-smoke.ts",
+    "test:e2e": "tsx scripts/e2e.ts",
+    "verify:functional": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:connections && npm run test:e2e",
+    "verify": "tsx scripts/verify.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

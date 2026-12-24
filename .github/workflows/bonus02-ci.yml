@@ -42,7 +42,8 @@ jobs:
         env:
           BONUS02_SERVICES_JSON: ${{ secrets.BONUS02_SERVICES_JSON }}
         run: npx tsx scripts/ci-env.ts
-      - run: npm run db:generate && npm run db:migrate
+      - run: npm run db:generate && npm run db:migrate && npm run db:runtime
+      - run: npx playwright install --with-deps chromium
       - name: Start isolated real Mongo replica
         run: |
           mkdir -p .local
@@ -54,5 +55,18 @@ jobs:
           echo 'Replica startup timed out; raw service log withheld.'
           exit 1
       - run: npm run typecheck && npm run lint && npm test && npm run build && npm run check:connections
+      - name: Actual Firebase and dual-store browser flow
+        run: npm run demo:setup && npm run test:e2e
+      - name: Clean only owned temporary Firebase identities
+        if: always()
+        run: |
+          if test -f .local/demo-users.json; then npm run demo:cleanup; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bonus02-actual-browser-results
+          path: |
+            bonus2/evidence/e2e-flow.json
+            bonus2/evidence/e2e-summary.json
       - name: Dependency security gate
         run: npm audit --audit-level=high

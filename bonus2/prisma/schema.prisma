@@ -5,3 +5,30 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id          String     @id @default(uuid()) @db.Uuid
+  firebaseUid String     @unique @map("firebase_uid") @db.VarChar(128)
+  displayName String     @map("display_name") @db.VarChar(80)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  roles       UserRole[]
+  @@map("users")
+}
+
+model Role {
+  id    String     @id @default(uuid()) @db.Uuid
+  name  String     @unique @db.VarChar(24)
+  users UserRole[]
+  @@map("roles")
+}
+
+model UserRole {
+  userId String @map("user_id") @db.Uuid
+  roleId String @map("role_id") @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  role Role @relation(fields:[roleId],references:[id],onDelete:Restrict)
+  @@id([userId,roleId])
+  @@index([roleId])
+  @@index([userId])
+  @@map("user_roles")
+}

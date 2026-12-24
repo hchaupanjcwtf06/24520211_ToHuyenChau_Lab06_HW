@@ -38,6 +38,7 @@ jobs:
           cache: npm
           cache-dependency-path: bonus2/package-lock.json
       - run: npm ci
+      - run: npm run db:generate && npm run db:migrate
       - name: Start isolated real Mongo replica
         run: |
           mkdir -p .local

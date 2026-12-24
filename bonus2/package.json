@@ -13,7 +13,9 @@
     "build": "tsc -p tsconfig.server.json",
     "dev": "tsx watch src/main.ts",
     "start": "node dist/main.js",
-    "check:connections": "tsx scripts/connections.ts"
+    "check:connections": "tsx scripts/connections.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

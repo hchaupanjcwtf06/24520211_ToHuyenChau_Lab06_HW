@@ -37,11 +37,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-02 — PostgreSQL users/roles/RBAC**
+- [x] **BONUS02-02 — PostgreSQL users/roles/RBAC**
   - Task: Prisma normalized user, role, user_roles join composite unique keys, FK constraints, indexed FKs, migrations.
   - Acceptance / verify: Real DB migration, invalid FK/repeated relation reject.
   - Commit: `feat(bonus02): 02 pg-schema`
-  - Actual result: Not implemented.
+  - Actual result: PASS prisma generate, migrate deploy, typecheck, lint and real PostgreSQL integration test: nonexistent FK rejects P2003, repeated membership rejects P2002, both FK indexes verified. UUID rows created only by this test were removed transactionally. Initial PowerShell BOM caused P3018 before DDL; removed BOM, marked only that failed own migration rolled back and redeployed successfully; no reset or old data changes.
 
 
 

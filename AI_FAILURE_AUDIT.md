@@ -151,3 +151,8 @@ Actual CI51517029161 passed types/lint/tests/build and image build, but its host
 
 
 Bonus3 Gemini actual errors2026-12-24: strict native integration returned400 because provider handshake lacks2026 headers, so the user-approved separate official stateless2025 endpoint was implemented and independently security-tested. First successful provider audit then hit a response parser error because store:false returned no id despite SDK static type; parser now retains a missing ID as null without changing success/tool-result requirements. A subsequent real call completed with2 actual audits and MCP results. No native2026 success or PR review was fabricated.
+
+
+## Bonus3 actual CI timing failure and real PR verification - 2026-12-24
+
+Actual main task09 CI51518750864 first attempt failed one tools test when its15s reviewer deadline fired. Exact runner-load cause is unproven; no timeout/security bypass or skipped assertion was introduced. The independent real PR run51518844473 passed the same trusted-main suite plus actual Docker/browser auditing. One failed-main-job rerun was requested for verification; original failure remains recorded. Trusted publisher51519014674 then completed real official Gemini MCP analysis and published the actual PR comment. Owner sign-off/merge are explicitly pending, never authored as human approval by Codex.

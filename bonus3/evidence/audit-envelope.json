@@ -1,0 +1,72 @@
+{
+  "repository": "hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW",
+  "run_id": 51518844473,
+  "source_sha": "20d90790917c13767b804fc01b7dd3bea4262886",
+  "context": {
+    "source": "github_pull_request",
+    "repository": "hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW",
+    "number": 1,
+    "head_sha": "20d90790917c13767b804fc01b7dd3bea4262886",
+    "title": "Complete Bonus3 remote MCP reviewer for human maintainer verification",
+    "files": [
+      "bonus3/BONUS03_taskdecomposition.md",
+      "bonus3/tests/regression.test.ts"
+    ]
+  },
+  "candidate": {
+    "route": "/",
+    "url": "http://127.0.0.1:4188/",
+    "title": "Fieldnotes | Review fixture",
+    "snapshot": "- banner: FIELDNOTES CONTROLLED REVIEW FIXTURE\n- main:\n  - paragraph: A QUIET PLACE FOR IDEAS\n  - heading \"Small observations. Better decisions.\" [level=1]\n  - paragraph: A fictional preview for accessibility and interaction audits. No accounts, external assets or production data.\n  - region \"Inside the notebook\":\n    - heading \"Inside the notebook\" [level=2]\n    - button\n    - paragraph: The candidate intentionally omits the control's accessible name. The baseline route provides it.\n    - status: Details are closed.\n    - list\n- contentinfo: Bonus03 · Isolated deterministic fixture",
+    "axNodeCount": 41,
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "description": "Ensure buttons have discernible text",
+        "targets": [
+          "button"
+        ],
+        "evidence": [
+          "<button type=\"button\" data-review-control=\"\"><span aria-hidden=\"true\">+</span></button>"
+        ]
+      }
+    ],
+    "metrics": {
+      "LCP": 76,
+      "INP": null,
+      "unit": "ms",
+      "workload": "One actual click opening the same300 fictional observations; no artificial busy loop or CPU throttling"
+    },
+    "trace": {
+      "bytes": 506375,
+      "events": 1678,
+      "eventTiming": 30,
+      "lcpCandidates": 2
+    },
+    "browserIssues": [],
+    "limitations": "Single browser sample; null means unavailable, never zero-filled. Snapshot is actual pre-interaction accessibility tree (bounded60k chars); raw bounded Chrome trace retained only in ignored .local. Local Node fixture is not represented as Docker proof."
+  },
+  "baseline": {
+    "route": "/baseline",
+    "url": "http://127.0.0.1:4188/baseline",
+    "title": "Fieldnotes | Review fixture",
+    "snapshot": "- banner: FIELDNOTES CONTROLLED REVIEW FIXTURE\n- main:\n  - paragraph: A QUIET PLACE FOR IDEAS\n  - heading \"Small observations. Better decisions.\" [level=1]\n  - paragraph: A fictional preview for accessibility and interaction audits. No accounts, external assets or production data.\n  - region \"Inside the notebook\":\n    - heading \"Inside the notebook\" [level=2]\n    - button \"Show fixture details\"\n    - paragraph: The candidate intentionally omits the control's accessible name. The baseline route provides it.\n    - status: Details are closed.\n    - list\n- contentinfo: Bonus03 · Isolated deterministic fixture",
+    "axNodeCount": 41,
+    "violations": [],
+    "metrics": {
+      "LCP": 84,
+      "INP": null,
+      "unit": "ms",
+      "workload": "One actual click opening the same300 fictional observations; no artificial busy loop or CPU throttling"
+    },
+    "trace": {
+      "bytes": 499911,
+      "events": 1638,
+      "eventTiming": 30,
+      "lcpCandidates": 2
+    },
+    "browserIssues": [],
+    "limitations": "Single browser sample; null means unavailable, never zero-filled. Snapshot is actual pre-interaction accessibility tree (bounded60k chars); raw bounded Chrome trace retained only in ignored .local. Local Node fixture is not represented as Docker proof."
+  }
+}

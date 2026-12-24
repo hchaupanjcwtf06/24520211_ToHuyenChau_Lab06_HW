@@ -45,11 +45,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-03 — Authorization layer**
+- [x] **BONUS02-03 — Authorization layer**
   - Task: Seed test roles, auth boundary, server-enforced role lookup, deny least privilege; no trusting client role, tests allow/deny.
   - Acceptance / verify: Protected route 401/403 correct, allowed role permitted.
   - Commit: `feat(bonus02): 03 rbac`
-  - Actual result: Not implemented.
+  - Actual result: PASS strict types/lint and2 real-PostgreSQL RBAC integration tests: missing/invalid identity401, client X-Role ignored403, author allowed200, author admin403, moderator allowed200, immediate database-role revocation403. Firebase Admin verifies/revocation-checks actual tokens in production; deterministic test verifier injection is server-side only, no HTTP bypass. Trusted CLI seed restricted to dedicated database/fictional Bonus02 UIDs; local credentials reused without exposing values. Supertest7.2.0 had a missing should module; updated only that test package to7.3.2 and reran successfully.
 
 
 

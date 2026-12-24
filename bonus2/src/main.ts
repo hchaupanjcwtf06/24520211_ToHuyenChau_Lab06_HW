@@ -1,9 +1,8 @@
-import express from 'express';
 import {settings} from './config.js';
 import {connectStores} from './database.js';
-const env=settings(),stores=await connectStores(env),app=express();
-app.disable('x-powered-by');
-app.get('/api/health',(_req,res)=>res.json({ok:true,stores:['postgresql','mongodb']}));
+import {relationalClient} from './prisma.js';
+import {createApp} from './app.js';
+const env=settings(),stores=await connectStores(env),db=relationalClient(env.DATABASE_URL),app=createApp(db);
 const server=app.listen(env.PORT,'127.0.0.1',()=>console.log('Bonus02 listening on loopback:'+env.PORT));
-async function close(){server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));await stores.close();}
+async function close(){server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));await Promise.all([stores.close(),db.$disconnect()]);}
 process.once('SIGINT',()=>void close());process.once('SIGTERM',()=>void close());

@@ -217,3 +217,10 @@ Bonus2 hardening: Redis is optional and has not been implemented or tested; ther
 
 
 Bonus2 final functional verification (task11): strict server/browser typecheck, lint,19 Vitest tests across9 files, production build, two real database connections/teardown and2 Edge E2E all pass. Three actual Firebase identities exercise author creation, private Pusher WebSocket hints observed directly, reader403, hide/restore and immutable audit; axe desktop/mobile0 violations,360px no page overflow and44px targets pass, browser warning/error list empty. Local/CI Pusher channels are separate; trusted CI seeds and always cleans only its owned temporary Firebase accounts. Full npm run verify exits1 honestly because npm audit still reports2 critical Mongoose8 findings (no high/moderate/low). Task12 delivery remains BLOCKED awaiting the requested Mongoose9.13.6 approval; no false audit-clean/CI-success claim. No Bonus2 deploy is required.
+
+
+## Bonus 2 final delivery and approved security exception - 2026-12-24
+
+User explicitly approved exact Mongoose9.13.6 because latest8.24.15 plus compatible driver patch retained2 critical advisories. Node24.22 satisfies Mongoose >=20.19. Removed only the Mongoose-specific driver override; unrelated dependencies remain unchanged. A status literal now retains its narrow type for Mongoose9 strict queries; behavior is unchanged. Full npm.cmd run verify passes19 real database Vitest tests,2 actual Edge end-to-end tests, types/lint/build, dual database connections and npm audit0. Functional evidence uses real dedicated PostgreSQL/Mongo/Firebase/Pusher resources. Final task12 is accepted locally; updated actual GitHub CI remains to be checked after push, not claimed successful in advance.
+
+Exactly two genuine images: [dashboard](bonus2/evidence/01.png), [real DevTools/database verification](bonus2/evidence/02.png). Setup/migration/seed/runtime-role/demo commands remain as described above. Read verification.json/txt, database-proof.json and e2e-flow.json under bonus2/evidence. Redis is optional and not exercised. No credentials or Exercise files included.

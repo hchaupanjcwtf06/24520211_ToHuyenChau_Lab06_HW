@@ -138,3 +138,8 @@ Mongoose8 ChangeStream declarations suggested tryNext but its wrapper did not im
 
 
 Bonus2 final E2E actual errors (2026-12-24): initial axe run used browser.newPage temporary contexts and failed; explicit browser.newContext fixes the harness. Mobile axe then found the real horizontally scrollable audit table was not keyboard-focusable; added named focusable region and focus outline, did not exclude the rule. Browser console also caught missing favicon404; added an original inline-SVG asset and actual link instead of filtering the error. Two E2E then passed, including actual three-account/private-WebSocket/audit flow and axe desktop/mobile. Verification helper initially failed strict ProcessEnv inference and ESLint control-regex; typed the child environment and used Node stripVTControlCharacters. Latest full functional pipeline passes19 unit/2 E2E; full verification correctly remains failed on2 critical dependency advisories, pending approval rather than hidden or force-fixed.
+
+
+## Bonus2 Mongoose9 compatibility - 2026-12-24
+
+Prompt: apply the approved security exception without unrelated upgrades. Actual error: initial post-upgrade typecheck rejected a widened string status in the pagination filter (TS2769). Cause: Mongoose9 query types require the visible/hidden literal union. Fix: preserve the visible literal with as const, without changing query behavior. Verification: full19 actual database tests,2 Edge E2E, typecheck/lint/build and audit0 pass; only Mongoose family changed. Earlier failed audit remains historical, not erased.

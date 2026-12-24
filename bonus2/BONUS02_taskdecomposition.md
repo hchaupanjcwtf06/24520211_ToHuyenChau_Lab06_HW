@@ -117,12 +117,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-12 — Evidence and root docs**
+- [x] **BONUS02-12 — Evidence and root docs**
   - Tasks: Take 2 screenshots, update README/audit/AGENTS, describe migration/seed, optional Redis.
   - Acceptance / verify: 12 tasks complete, 2 PNGs.
   - Commit: `docs(bonus02): 12 delivery`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS actual full verification after user-approved Mongoose9.13.6 security exception: Node24.22 satisfies >=20.19, strict types/lint/build,19 real database tests,2 actual Edge E2E and npm audit0. Mongoose8.24.15 remains latest8 and had2 critical findings even with driver6.22.0. Only the Mongoose dependency family changed; query literal typing adapted without behavior change. Exactly two fresh genuine dashboard/DevTools PNGs inspected. Prior CI51481048760 passed all functional/E2E steps but failed its audit; patched delivery CI will run after this commit, no pre-push green claim. Redis optional/not implemented.
 
 
 ## Two screenshot evidence (no third image added)

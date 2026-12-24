@@ -20,11 +20,11 @@
 
  Test Files  9 passed (9)
       Tests  19 passed (19)
-   Start at  08:15:16
-   Duration  20.53s (import 62%, tests 34%, transform 2%, setup 1%, worker 1%)
+   Start at  12:18:29
+   Duration  27.67s (import 64%, tests 33%, transform 2%, setup 1%)
 
-    Isolate  9 workers spawned · ~213ms startup each (spawn + environment, per file)
-             at least ~1.71s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  9 workers spawned · ~227ms startup each (spawn + environment, per file)
+             at least ~1.82s faster with isolate: false — reuses workers across files instead of one per file
 
 
 > bonus02-polyglot-bridge@1.0.0 build
@@ -43,7 +43,7 @@ dist/web/index.html                   0.46 kB │ gzip:   0.31 kB
 dist/web/assets/index-EfWCwbQC.css    5.17 kB │ gzip:   1.77 kB
 dist/web/assets/index-f_o2Qket.js   495.60 kB │ gzip: 148.22 kB
 
-✓ built in 476ms
+✓ built in 565ms
 
 > bonus02-polyglot-bridge@1.0.0 check:connections
 > tsx scripts/connections.ts
@@ -57,9 +57,9 @@ Both database pools closed.
 
 Running 2 tests using 1 worker
 
-  ok 1 tests\e2e\flow.spec.ts:9:1 › real roles → create → private realtime → moderate → immutable audit, with reader denial (14.2s)
-  ok 2 tests\e2e\flow.spec.ts:20:1 › keyboard skip and360px dashboard retain44px targets and no page overflow (3.1s)
+  ok 1 tests\e2e\flow.spec.ts:9:1 › real roles → create → private realtime → moderate → immutable audit, with reader denial (14.3s)
+  ok 2 tests\e2e\flow.spec.ts:20:1 › keyboard skip and360px dashboard retain44px targets and no page overflow (4.0s)
 
-  2 passed (19.9s)
+  2 passed (21.1s)
 
-Actual npm audit --audit-level=high result: {"executedAt":"2026-12-24T01:16:17.661Z","functionalExitCode":0,"auditExitCode":1,"vulnerabilities":{"info":0,"low":0,"moderate":0,"high":0,"critical":2,"total":2},"fullyVerified":false}
+Actual npm audit --audit-level=high result: {"executedAt":"2026-12-24T05:19:39.900Z","functionalExitCode":0,"auditExitCode":0,"vulnerabilities":{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0},"fullyVerified":true}

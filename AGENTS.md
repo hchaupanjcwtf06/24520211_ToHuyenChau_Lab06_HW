@@ -46,3 +46,6 @@ Final Mini acceptance verified2026-12-24: real CI51474355026 success/Lighthouse1
 
 
 Bonus2 runtime/fixture governance: use separate APP_DATABASE_URL with the non-owner runtime login; owner credentials are migration/seed/test administration only. Ledger UPDATE/DELETE/TRUNCATE and trigger alteration must fail for runtime. Cross-store moderation commits immutable SQL audit/outbox first, then applies monotonic Mongo revisions; retry bounded batches, never claim distributed atomicity. Private Pusher hints carry only validated metadata; clients refetch authorized data and deduplicate recent revisions. demo:setup writes three newly generated fictional accounts only to ignored local metadata; cleanup verifies exact ownership before removing those test identities/content, retaining immutable SQL history. Never print demo passwords or include login forms with filled credentials in screenshots.
+
+
+Bonus2 final approved exception2026-12-24: exact Mongoose9.13.6 replaces latest8.24.15 only because two critical advisories lacked a compatible8 fix. Node24.22 supports it; full19 database tests/2 Edge E2E/types/lint/build/audit0 verified. Preserve completed Bonus2 after its twelfth prescribed delivery commit. Do not claim post-push CI until observed.

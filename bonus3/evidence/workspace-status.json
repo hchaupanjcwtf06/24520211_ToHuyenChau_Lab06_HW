@@ -1,0 +1,482 @@
+{
+  "generatedAt": "2026-12-24T05:39:14.315Z",
+  "head": "38cd5701c9bf5bdebcc8f380c92071be3aa44bba",
+  "branch": "bonus03-human-review",
+  "totalCommits": 95,
+  "targetCommits": 96,
+  "exercises": {
+    "hw1": {
+      "commits": [
+        {
+          "hash": "45c4631639ba53c9c46a0ee54f4dadbb653827ef",
+          "message": "chore(hw01): 01 bootstrap"
+        },
+        {
+          "hash": "7587c1cca76f13cdd5538d9f2a7831b492e97807",
+          "message": "feat(hw01): 02 contracts"
+        },
+        {
+          "hash": "5ee88e16209d1c5ebc931b0a3f30c4cf1ea2a4e7",
+          "message": "feat(hw01): 03 auth"
+        },
+        {
+          "hash": "e948ca2cd29b2fcd6f8e23c92ed80165bc72346a",
+          "message": "feat(hw01): 04 feed-ui"
+        },
+        {
+          "hash": "72c4fcc9e1ed1365819d241084d347861b30c4d2",
+          "message": "feat(hw01): 05 sign-api"
+        },
+        {
+          "hash": "dadf2486e8fd7642b69e69da9d8620c3ce956f79",
+          "message": "feat(hw01): 06 direct-upload"
+        },
+        {
+          "hash": "6c2a6441bb2b36b8e628d9d769af06639a8b2656",
+          "message": "feat(hw01): 07 posts-api"
+        },
+        {
+          "hash": "7a7e64021b414fb961c1380bfbf36f316b6d8e13",
+          "message": "feat(hw01): 08 optimistic"
+        },
+        {
+          "hash": "e5c9ec7a5d1630fe39dc07ebe54607d6fdb67d14",
+          "message": "feat(hw01): 09 pusher"
+        },
+        {
+          "hash": "e3d398f108a219bbf8e9e7184a8a600c2f0608f8",
+          "message": "test(hw01): 10 integration-tests"
+        },
+        {
+          "hash": "c921d797b2c9a690bdae80b986c615629f2e2a02",
+          "message": "feat(hw01): 11 hardening"
+        },
+        {
+          "hash": "c08c5b083b505074e78c6ace349ef88b67d61801",
+          "message": "docs(hw01): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "hw1/evidence/01.png",
+        "hw1/evidence/02.png"
+      ]
+    },
+    "hw2": {
+      "commits": [
+        {
+          "hash": "aa0d6b9177bcb227b1d32fdb42783bcbd8e8bbf5",
+          "message": "chore(hw02): 01 bootstrap"
+        },
+        {
+          "hash": "0ee02cbd5a015119569e74486c33eb1660f6f0db",
+          "message": "feat(hw02): 02 server"
+        },
+        {
+          "hash": "c366cf527d590544c2a4a4ff703c06ed32a033f6",
+          "message": "feat(hw02): 03 secret-scan"
+        },
+        {
+          "hash": "7567d3bff07168483730d540f9a27aad9ce74b55",
+          "message": "feat(hw02): 04 fixture"
+        },
+        {
+          "hash": "65e576f3ce34a357603055de2186a419f2d266cc",
+          "message": "feat(hw02): 05 wcag-tool"
+        },
+        {
+          "hash": "a9d790fa9be03c95fa711abc976ad0517ec55aee",
+          "message": "feat(hw02): 06 patch-tool"
+        },
+        {
+          "hash": "cff86024961656f86de178f2e1bea69c15ed4f57",
+          "message": "feat(hw02): 07 approval"
+        },
+        {
+          "hash": "dc0096b28771cf270ed8b8d7bc9cf196fb0895ed",
+          "message": "feat(hw02): 08 agent"
+        },
+        {
+          "hash": "3e5b31d14489325585242a4d2bd15690eabc8c5e",
+          "message": "feat(hw02): 09 governance"
+        },
+        {
+          "hash": "abb41bcb881336f2fdc874a86921817f9e60c7f4",
+          "message": "test(hw02): 10 protocol-tests"
+        },
+        {
+          "hash": "a593fd4e45572f88f4a9a3b456509c47413a8304",
+          "message": "test(hw02): 11 qa-tests"
+        },
+        {
+          "hash": "8dab713101d890d3a5c447eefd13858d4b627e4b",
+          "message": "docs(hw02): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "hw2/evidence/01.png",
+        "hw2/evidence/02.png"
+      ]
+    },
+    "hw3": {
+      "commits": [
+        {
+          "hash": "6d4aa2177a9783f14f1ae662ff8de76853ab0739",
+          "message": "chore(hw03): 01 bootstrap"
+        },
+        {
+          "hash": "572aa80d82e15b38bf19150fc7156b7b86945a20",
+          "message": "feat(hw03): 02 models"
+        },
+        {
+          "hash": "9b231d6d9b47402380cb95dc69858acc28065ecd",
+          "message": "feat(hw03): 03 streak"
+        },
+        {
+          "hash": "62ad44b20916d9f9ef8b5ce164fbf7c3fd35f8bb",
+          "message": "feat(hw03): 04 standings"
+        },
+        {
+          "hash": "1b37ce53cdf35213c7a2a930807c14e8718f68f5",
+          "message": "feat(hw03): 05 dashboard"
+        },
+        {
+          "hash": "b814cbbe9aaaaeb06c61c950113e4c0d5bb839b9",
+          "message": "feat(hw03): 06 reaction-feed"
+        },
+        {
+          "hash": "b55d942b97a0e8d581fd6104adbc1c918c24794b",
+          "message": "feat(hw03): 07 sentry"
+        },
+        {
+          "hash": "4857afee73a6a7e072c76d16f22140573006d7c4",
+          "message": "test(hw03): 08 unit-tests"
+        },
+        {
+          "hash": "4241bbcd2fca2a1cd65c9c3325c50727d08c3e49",
+          "message": "feat(hw03): 09 e2e-a11y"
+        },
+        {
+          "hash": "c2b278b2fb2aea2bfc49986541a5ab7a416c1c9d",
+          "message": "ci(hw03): 10 ci"
+        },
+        {
+          "hash": "8bcc8d38103539a2d1e131f5a6a325136ec37cc7",
+          "message": "feat(hw03): 11 deploy"
+        },
+        {
+          "hash": "e1d46cfeb0026fec15af1f0bc7265aab0822f88b",
+          "message": "docs(hw03): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "hw3/evidence/01.png",
+        "hw3/evidence/02.png"
+      ]
+    },
+    "mini_prj": {
+      "commits": [
+        {
+          "hash": "0a22dba08a11ac1b47f092939d6079ffeece8f70",
+          "message": "chore(miniproject): 01 foundation"
+        },
+        {
+          "hash": "b2952a195baa9acd05b1d0778073687cbfa59568",
+          "message": "feat(miniproject): 02 routing-state"
+        },
+        {
+          "hash": "67d43cf882ccaf11b6a641bac5cbca2f3ddca67d",
+          "message": "feat(miniproject): 08 webmcp"
+        },
+        {
+          "hash": "fe1a60e08f47182e0b0aa816120cfe35b7a3c3f6",
+          "message": "feat(miniproject): 03 api-data-auth"
+        },
+        {
+          "hash": "4aa1c6dba926a0f18cfc38bcd67324801b91f4f1",
+          "message": "feat(miniproject): 04 signed-media"
+        },
+        {
+          "hash": "d7104ac3fc4aad2258b79e4da92630bdded9e9e8",
+          "message": "feat(miniproject): 05 track-a"
+        },
+        {
+          "hash": "fac5442c5c319a70f9b860cb2de3ed619fac485c",
+          "message": "feat(miniproject): 06 track-b"
+        },
+        {
+          "hash": "bad36ce96d7f721ee5b0ae71fdcff29e6157cfff",
+          "message": "feat(miniproject): 07 realtime"
+        },
+        {
+          "hash": "ef745926049952a8fb383409292aae9da1191047",
+          "message": "feat(miniproject): 09 dev-agent"
+        },
+        {
+          "hash": "750fb56841e663029be8fe563440e0380d04eac9",
+          "message": "test(miniproject): 10 testing"
+        },
+        {
+          "hash": "92a0dbd508669158cd9200cb2933b6b6154c9ff3",
+          "message": "feat(miniproject): 11 ci-deploy"
+        },
+        {
+          "hash": "b54602adadf2eecc7adc3372915005f15eaba1b3",
+          "message": "docs(miniproject): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "mini_prj/evidence/01.png",
+        "mini_prj/evidence/02.png"
+      ]
+    },
+    "bonus1": {
+      "commits": [
+        {
+          "hash": "30333d186799ba07b18b50ac27afd16e7ea2c23e",
+          "message": "chore(bonus01): 01 bootstrap"
+        },
+        {
+          "hash": "c8f8222c82129d7e987417fd754f7dc34cc2d350",
+          "message": "feat(bonus01): 02 schema"
+        },
+        {
+          "hash": "a240edefd4566bed322b5c4dd7a744c981c6493d",
+          "message": "feat(bonus01): 03 api"
+        },
+        {
+          "hash": "f1ef9d7a96b18cc0515b3da644de7efec2868c7e",
+          "message": "feat(bonus01): 04 ui"
+        },
+        {
+          "hash": "cdd7f36bc9816633bb6fc6468591d447c82a7544",
+          "message": "feat(bonus01): 05 optimistic"
+        },
+        {
+          "hash": "af644a32951e431197af4ad1efbabe752d9d95af",
+          "message": "feat(bonus01): 06 pusher"
+        },
+        {
+          "hash": "b08ab7ab0b31ebafc54b3336c720e1ae368141f6",
+          "message": "feat(bonus01): 07 rollback"
+        },
+        {
+          "hash": "0832f3bb119c9c82693d44cf0623a294b8943863",
+          "message": "feat(bonus01): 08 idb"
+        },
+        {
+          "hash": "06235ffa874cda62f4092fd9a7d5e47c1b495844",
+          "message": "feat(bonus01): 09 flush"
+        },
+        {
+          "hash": "ad92f2ceb535341d68751dd2f342fbf4dd43dbec",
+          "message": "test(bonus01): 10 concurrency-tests"
+        },
+        {
+          "hash": "05248bd06b14acb5c7b13a617e32bcd27acbf606",
+          "message": "test(bonus01): 11 e2e"
+        },
+        {
+          "hash": "e2cabfa7499dd7edb9596f48ccf6aab4555d030c",
+          "message": "docs(bonus01): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "bonus1/evidence/01.png",
+        "bonus1/evidence/02.png"
+      ]
+    },
+    "bonus2": {
+      "commits": [
+        {
+          "hash": "b8abd4bf10b43373cf4967b08bd65d7cb94478e1",
+          "message": "chore(bonus02): 01 bootstrap"
+        },
+        {
+          "hash": "64b1fbe453026eeb38598b1ba111a93bab820db9",
+          "message": "feat(bonus02): 02 pg-schema"
+        },
+        {
+          "hash": "b0735a2768ba45a2b5ef963bb2b97096bca286a8",
+          "message": "feat(bonus02): 03 rbac"
+        },
+        {
+          "hash": "232c090400f4827d52dc81387785e0862d410429",
+          "message": "feat(bonus02): 04 audit-schema"
+        },
+        {
+          "hash": "212aa1bc3eec832c79d7e4a0ef49d13a204ed167",
+          "message": "feat(bonus02): 05 mongo-models"
+        },
+        {
+          "hash": "d17203b05756fafe5e488ef3ce26bb2155ac7338",
+          "message": "feat(bonus02): 06 api"
+        },
+        {
+          "hash": "3ff48039045e95bb5e1c750e8d3d092f0cc7a488",
+          "message": "feat(bonus02): 07 streams"
+        },
+        {
+          "hash": "09445732739e8bae6f7cb5295a7207bb7e18a4e4",
+          "message": "feat(bonus02): 08 demo-ui"
+        },
+        {
+          "hash": "60e1ce01767387c7aa4ec1bc206abd638f5008ed",
+          "message": "test(bonus02): 09 integration"
+        },
+        {
+          "hash": "7a84aacef56a6a5039f16e1250bd31c147827342",
+          "message": "feat(bonus02): 10 quota"
+        },
+        {
+          "hash": "b90d5fa66bc6cef6a1a343d81530955943686c77",
+          "message": "test(bonus02): 11 e2e"
+        },
+        {
+          "hash": "fb38c735c685a277116538471384a67c702ac42b",
+          "message": "docs(bonus02): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "bonus2/evidence/01.png",
+        "bonus2/evidence/02.png"
+      ]
+    },
+    "bonus3": {
+      "commits": [
+        {
+          "hash": "e4b564e55ccb244cfd81c0cdcb26f3116fd10bc0",
+          "message": "chore(bonus03): 01 bootstrap"
+        },
+        {
+          "hash": "e19f2d7fd4a2abda15abefa7437cf5ad05896386",
+          "message": "feat(bonus03): 02 transport"
+        },
+        {
+          "hash": "51951f152feae8c7f8b5efce2824b9207d6ee825",
+          "message": "feat(bonus03): 03 origin"
+        },
+        {
+          "hash": "c5a2a5da90de2f11c1661ff8ee649045e5f330c4",
+          "message": "feat(bonus03): 04 preview"
+        },
+        {
+          "hash": "522714d74315a2545f373c015f04f65a7909f286",
+          "message": "feat(bonus03): 05 browser-audits"
+        },
+        {
+          "hash": "f02cac0b678f69d8b051e77b5ef70631feee2a5b",
+          "message": "feat(bonus03): 06 mcp-tools"
+        },
+        {
+          "hash": "b32bf72f7522b7b82059fea69f5b7b9eae166f97",
+          "message": "feat(bonus03): 07 gemini"
+        },
+        {
+          "hash": "27cf4a7bacc592f15c604c79f5dd992d9e7561ee",
+          "message": "feat(bonus03): 08 review-format"
+        },
+        {
+          "hash": "4d85dc4c4af4c1560d77e72aa502dc79495f97aa",
+          "message": "ci(bonus03): 09 workflow"
+        },
+        {
+          "hash": "20d90790917c13767b804fc01b7dd3bea4262886",
+          "message": "test(bonus03): 10 security-tests"
+        },
+        {
+          "hash": "38cd5701c9bf5bdebcc8f380c92071be3aa44bba",
+          "message": "feat(bonus03): 11 live-pr"
+        }
+      ],
+      "commitCount": 11,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "bonus3/evidence/01.png",
+        "bonus3/evidence/02.png"
+      ]
+    },
+    "bonus4": {
+      "commits": [
+        {
+          "hash": "538724c0747600dbb6948f2f6ef3c4662716f21b",
+          "message": "chore(bonus04): 01 bootstrap"
+        },
+        {
+          "hash": "f4b8ab7884e6961e2b19de865b2e1a7aadcf1e3c",
+          "message": "feat(bonus04): 02 upload-limits"
+        },
+        {
+          "hash": "3ee1d5a2395f3c21cbf633a7d4b118469e0fb857",
+          "message": "feat(bonus04): 03 magic-bytes"
+        },
+        {
+          "hash": "dd808ed85eb70b2ac5f84e2e236c0b0f0acf7ddd",
+          "message": "feat(bonus04): 04 error-handling"
+        },
+        {
+          "hash": "5f99ba4de08213837b93a62a73acb8049d571439",
+          "message": "feat(bonus04): 05 headers"
+        },
+        {
+          "hash": "914d318d2fb8c871a3496d73761f15aabbaa85f9",
+          "message": "feat(bonus04): 06 upload-ui"
+        },
+        {
+          "hash": "c8c0c090eabc1b33df3e7bef44a2969dc82208bb",
+          "message": "feat(bonus04): 07 stream"
+        },
+        {
+          "hash": "1477eb2f0cacbeb0de646b7036083e9350eee9d4",
+          "message": "feat(bonus04): 08 batching"
+        },
+        {
+          "hash": "cec3fa5a282c3769a07aced79cf18bfdd61acc30",
+          "message": "feat(bonus04): 09 accessibility"
+        },
+        {
+          "hash": "ab52f405f6c9dc6ef65ab4a4708ad4c451410f0d",
+          "message": "test(bonus04): 10 security-tests"
+        },
+        {
+          "hash": "6f60214226e217057b00e16238c502c3c1a67763",
+          "message": "feat(bonus04): 11 performance-e2e"
+        },
+        {
+          "hash": "62406ad942d5a83e4c745085a2bef89522c9aebe",
+          "message": "docs(bonus04): 12 delivery"
+        }
+      ],
+      "commitCount": 12,
+      "checkedTasks": 12,
+      "evidencePngs": [
+        "bonus4/evidence/01.png",
+        "bonus4/evidence/02.png"
+      ]
+    }
+  },
+  "pendingApprovals": [],
+  "sourcePreservation": "Verified no hw1/hw2/hw3/bonus1 changes from b54602a, no Mini source changes, no Bonus4 changes after62406ad",
+  "notes": "All16 genuine PNG files exist; final Bonus3 images/docs are staged only in prescribed delivery12. This pre-commit snapshot honestly lists95 existing hashes; final delivery hash is reported in the final response/Git history, not invented here.",
+  "finalDelivery": {
+    "message": "docs(bonus03): 12 delivery",
+    "state": "Prepared after actual full verification; this snapshot precedes its own delivery commit",
+    "resolveHash": "git log -1 --format=%H --fixed-strings --grep=docs(bonus03): 12 delivery"
+  },
+  "manualActionsPending": [
+    "Owner inspects PR1/CI/evidence",
+    "Owner posts own Human Maintainer confirmation comment",
+    "Owner manually merges; integration merge commit would be outside96 task commits"
+  ]
+}

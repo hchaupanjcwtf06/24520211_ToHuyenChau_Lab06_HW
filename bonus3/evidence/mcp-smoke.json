@@ -1,0 +1,71 @@
+{
+  "execution": "Actual local MCP HTTP and Node preview; no Docker/Gemini/real PR acceptance claim",
+  "protocol": "modern",
+  "statuses": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "missingOrigin": 403,
+  "wrongOrigin": 403,
+  "tools": [
+    {
+      "name": "review_scope",
+      "readOnly": true
+    },
+    {
+      "name": "read_pr_summary",
+      "readOnly": true
+    },
+    {
+      "name": "audit_accessibility",
+      "readOnly": true
+    },
+    {
+      "name": "audit_performance",
+      "readOnly": true
+    }
+  ],
+  "scope": {
+    "preview_origin": "http://127.0.0.1:4188",
+    "routes": [
+      "/",
+      "/baseline"
+    ],
+    "read_only": true
+  },
+  "accessibility": {
+    "route": "/",
+    "snapshot": "- banner: FIELDNOTES CONTROLLED REVIEW FIXTURE\n- main:\n  - paragraph: A QUIET PLACE FOR IDEAS\n  - heading \"Small observations. Better decisions.\" [level=1]\n  - paragraph: A fictional preview for accessibility and interaction audits. No accounts, external assets or production data.\n  - region \"Inside the notebook\":\n    - heading \"Inside the notebook\" [level=2]\n    - button\n    - paragraph: The candidate intentionally omits the control's accessible name. The baseline route provides it.\n    - status: Details are closed.\n    - list\n- contentinfo: Bonus03 · Isolated deterministic fixture",
+    "ax_node_count": 41,
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "description": "Ensure buttons have discernible text",
+        "targets": [
+          "button"
+        ],
+        "evidence": [
+          "<button type=\"button\" data-review-control=\"\"><span aria-hidden=\"true\">+</span></button>"
+        ]
+      }
+    ],
+    "browser_issues": []
+  },
+  "performance": {
+    "route": "/",
+    "lcp_ms": 336,
+    "inp_ms": null,
+    "trace": {
+      "events": 1684,
+      "event_timing": 30,
+      "lcp_candidates": 2,
+      "bytes": 521189
+    },
+    "workload": "One actual click opening the same300 fictional observations; no artificial busy loop or CPU throttling",
+    "limitations": "Single browser sample; null means unavailable, never zero-filled. Snapshot is actual pre-interaction accessibility tree (bounded60k chars); raw bounded Chrome trace retained only in ignored .local. Local Node fixture is not represented as Docker proof."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "sourceSha": "20d90790917c13767b804fc01b7dd3bea4262886",
+  "prNumber": 1,
+  "auditSource": "Previously measured and identity-verified Docker CI artifact, not a new browser run",
+  "passed": true,
+  "transport": "official-SDK stateless2025 compatibility endpoint",
+  "native2026Verified": false,
+  "actualAudits": 1,
+  "result": {
+    "id": null,
+    "status": "completed",
+    "model": "gemini-3.5-flash-lite",
+    "stepTypes": [
+      "mcp_server_tool_call",
+      "mcp_server_tool_result",
+      "mcp_server_tool_call",
+      "mcp_server_tool_result",
+      "thought",
+      "model_output"
+    ],
+    "text": "Based on the tool results for route `/`, the accessibility audit found one critical violation:\n\n- **Violation ID:** `button-name`\n- **Impact:** Critical\n- **Description:** Ensure buttons have discernible text.\n- **Evidence:** `<button type=\"button\" data-review-control=\"\"><span aria-hidden=\"true\">+</span></button>`\n- **Target:** A button inside the \"Inside the notebook\" region lacks an accessible name because its inner text span is hidden via `aria-hidden=\"true\"`. As noted in the accompanying paragraph, the candidate intentionally omitted the control's accessible name on this route (unlike the baseline route).\n\nNo browser issues were reported, and the node count is 41.",
+    "automaticContinuation": false,
+    "maxOutputTokens": 1200,
+    "apiAttempts": 1
+  }
+}

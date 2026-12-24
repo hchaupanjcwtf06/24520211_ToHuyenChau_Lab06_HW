@@ -1,0 +1,23 @@
+{
+  "repository": "hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW",
+  "public": true,
+  "defaultBranch": "main",
+  "canPush": true,
+  "canAdminister": true,
+  "prRequired": true,
+  "ciRequired": true,
+  "requiredApprovingReviews": 0,
+  "humanReviewPolicy": "Solo repository owner confirms by comment and merges manually; no independent approving review required",
+  "humanApprovalRecorded": false,
+  "manualMerge": "pending",
+  "number": 1,
+  "url": "https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW/pull/1",
+  "headSha": "20d90790917c13767b804fc01b7dd3bea4262886",
+  "actualWorkflow": true,
+  "workflowURL": "https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW/actions/runs/51518844473",
+  "runId": 51518844473,
+  "actualComment": true,
+  "commentURL": "https://github.com/hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW/pull/1#issuecomment-8022189450",
+  "humanGateVerified": true,
+  "extraCommitsCreated": 0
+}

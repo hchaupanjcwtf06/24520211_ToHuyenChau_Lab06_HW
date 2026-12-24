@@ -1,0 +1,11 @@
+{
+  "actualConfigured": true,
+  "prRequired": true,
+  "requiredApprovingReviews": 0,
+  "contexts": [
+    "preview-audit"
+  ],
+  "enforceAdmins": true,
+  "humanPolicy": "Repository owner confirms by comment and manually merges; AI never approves or merges",
+  "humanApprovalRecorded": false
+}

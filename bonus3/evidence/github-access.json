@@ -1,0 +1,13 @@
+{
+  "repository": "hchaupanjcwtf06/24520211_ToHuyenChau_Lab06_HW",
+  "public": true,
+  "defaultBranch": "main",
+  "canPush": true,
+  "canAdminister": true,
+  "prRequired": true,
+  "ciRequired": true,
+  "requiredApprovingReviews": 0,
+  "humanReviewPolicy": "Solo repository owner confirms by comment and merges manually; no independent approving review required",
+  "humanApprovalRecorded": false,
+  "manualMerge": "pending"
+}

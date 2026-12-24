@@ -1,0 +1,40 @@
+
+> bonus03-http-pr-reviewer@1.0.0 verify:local
+> npm run typecheck && npm run lint && npm test && npm run build && npm audit --audit-level=high && npm run check:secrets
+
+
+> bonus03-http-pr-reviewer@1.0.0 typecheck
+> tsc --noEmit
+
+
+> bonus03-http-pr-reviewer@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> bonus03-http-pr-reviewer@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Windows/Documents/Lab06_24520211_HW/bonus3
+
+
+ Test Files  13 passed (13)
+      Tests  17 passed (17)
+   Start at  12:37:36
+   Duration  19.63s (tests 56%, import 42%, transform 1%, worker 1%)
+
+    Isolate  13 workers spawned · ~174ms startup each (spawn + environment, per file)
+             at least ~2.08s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> bonus03-http-pr-reviewer@1.0.0 build
+> tsc -p tsconfig.build.json
+
+found 0 vulnerabilities
+
+> bonus03-http-pr-reviewer@1.0.0 check:secrets
+> tsx scripts/check-secrets.ts
+
+{"filesChecked":474,"configuredPrivateValuesChecked":8,"forbiddenOrSecretPaths":[],"exerciseIgnored":true}
+
+Actual acceptance gates: {"executedAt":"2026-12-24T05:38:02.677Z","localExitCode":0,"automatedAcceptancePassed":true,"fullyVerified":true,"blockers":[],"screenshots":["01.png","02.png"],"native2026Verified":false,"geminiTransport":"User-approved separate official stateless2025 compatibility endpoint","humanApprovalRecorded":false,"manualActionsPending":["Repository owner inspects actual evidence and automated review","Owner posts their own confirmation comment","Owner manually merges; Codex never approves or merges"],"verificationScope":"Automated technical criteria only; actual human confirmation and merge are explicitly pending"}

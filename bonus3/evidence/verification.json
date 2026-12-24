@@ -1,0 +1,20 @@
+{
+  "executedAt": "2026-12-24T05:38:02.677Z",
+  "localExitCode": 0,
+  "automatedAcceptancePassed": true,
+  "fullyVerified": true,
+  "blockers": [],
+  "screenshots": [
+    "01.png",
+    "02.png"
+  ],
+  "native2026Verified": false,
+  "geminiTransport": "User-approved separate official stateless2025 compatibility endpoint",
+  "humanApprovalRecorded": false,
+  "manualActionsPending": [
+    "Repository owner inspects actual evidence and automated review",
+    "Owner posts their own confirmation comment",
+    "Owner manually merges; Codex never approves or merges"
+  ],
+  "verificationScope": "Automated technical criteria only; actual human confirmation and merge are explicitly pending"
+}

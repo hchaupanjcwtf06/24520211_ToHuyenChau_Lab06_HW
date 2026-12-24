@@ -1,0 +1,5 @@
+{
+  "issues": [
+    "error:Connecting to 'http://127.0.0.1:60038/.well-known/appspecific/com.chrome.devtools.json' violates the following Content Security Policy directive: \"connect-src 'none'\". The request has been blocked.\n"
+  ]
+}

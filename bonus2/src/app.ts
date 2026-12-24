@@ -3,7 +3,7 @@ import type {PrismaClient} from './generated/prisma/client.js';
 import {authenticate,requireRole,type Actor} from './rbac.js';
 import {verifyFirebase,type VerifyIdentity} from './identity.js';
 import {z} from 'zod';
-import {Conflict} from './moderation.js';
+import {Conflict,Forbidden} from './moderation.js';
 import {installContentAPI} from './content-api.js';
 import type {ContentModels} from './content.js';
 import type Pusher from 'pusher';
@@ -21,6 +21,6 @@ export function createApp(db:PrismaClient,verify:VerifyIdentity=verifyFirebase,m
  if(models)installContentAPI(app,db,models);
  if(pusher)app.post('/api/pusher/auth',requireRole('READER','AUTHOR','MODERATOR'),express.urlencoded({extended:false,limit:'2kb'}),(req,res)=>{const body=z.object({socket_id:z.string().regex(/^\d+\.\d+$/).max(80),channel_name:z.literal(feedChannel)}).strict().parse(req.body);res.json(pusher.authorizeChannel(body.socket_id,body.channel_name));});
  app.use(express.static(resolve('dist/web'),{index:'index.html',fallthrough:true}));
- app.use((error:unknown,_req:express.Request,res:express.Response,next:express.NextFunction)=>{if(res.headersSent){next(error);return;}if(error instanceof z.ZodError){res.status(400).json({error:'Invalid request'});return;}if(error instanceof Conflict){res.status(409).json({error:error.message});return;}res.status(503).json({error:'Store operation unavailable'});});
+ app.use((error:unknown,_req:express.Request,res:express.Response,next:express.NextFunction)=>{if(res.headersSent){next(error);return;}if(error instanceof z.ZodError){res.status(400).json({error:'Invalid request'});return;}if(error instanceof Forbidden){res.status(403).json({error:'Moderator permission required'});return;}if(error instanceof Conflict){res.status(409).json({error:error.message});return;}res.status(503).json({error:'Store operation unavailable'});});
  return app;
 }

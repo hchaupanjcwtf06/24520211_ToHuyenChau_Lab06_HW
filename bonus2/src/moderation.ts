@@ -3,6 +3,7 @@ import type {ContentModels} from './content.js';
 import {moderationSchema} from './ledger.js';
 import type {z} from 'zod';
 export class Conflict extends Error{}
+export class Forbidden extends Error{}
 type ApplyMongo=(targetId:string,status:'hidden'|'visible',revision:number)=>Promise<void>;
 export function moderationService(db:PrismaClient,models:ContentModels,applyOverride?:ApplyMongo){
  const applyMongo:ApplyMongo=applyOverride??(async(targetId,status,revision)=>{await models.Content.updateOne({_id:targetId,moderationRevision:{$lt:revision}},{$set:{status,moderationRevision:revision}},{runValidators:true});if(!await models.Content.exists({_id:targetId,moderationRevision:{$gte:revision}}))throw Error('Content unavailable for reconciliation');});
@@ -12,6 +13,7 @@ export function moderationService(db:PrismaClient,models:ContentModels,applyOver
  }
  async function moderate(actorId:string,input:z.infer<typeof moderationSchema>){const command=moderationSchema.parse(input);
   const audit=await db.$transaction(async tx=>{
+   if(!await tx.userRole.count({where:{userId:actorId,role:{name:'MODERATOR'}}}))throw new Forbidden('Moderator permission required');
    await tx.moderationState.upsert({where:{targetId:command.targetId},create:{targetId:command.targetId},update:{}});
    await tx.$queryRaw`SELECT revision FROM moderation_state WHERE target_id=${command.targetId}::uuid FOR UPDATE`;
    const existing=await tx.moderationAudit.findUnique({where:{requestId:command.requestId}});

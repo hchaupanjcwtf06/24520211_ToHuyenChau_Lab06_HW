@@ -93,11 +93,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-09 — Integration tests for two databases**
+- [x] **BONUS02-09 — Integration tests for two databases**
   - Tasks: DB constraints/migrations role/audit, parameterization, Mongo indexes, duplicate write, Cross-store failure/resolution.
   - Acceptance / verify: Vitest integration with real DB or container, separated results.
   - Commit: `test(bonus02): 09 integration`
-  - Actual result: Not implemented.
+  - Actual result: PASS strict server/browser types, lint and10 actual database integration tests across5 files: migrated FK/unique/index constraints, append-only runtime restrictions, Mongo discriminator/index/dedup, cross-owner/payload UUID conflicts, hostile operator input rejected, failed Mongo recovery, concurrent same-request audit dedup and stale pending outbox ordering. Added moderator membership check inside the SQL transaction as well as HTTP middleware; denied core call leaves no state/audit/outbox. All test resources use guarded dedicated namespaces and teardown.
 
 
 

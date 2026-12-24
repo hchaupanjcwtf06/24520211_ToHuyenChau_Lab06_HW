@@ -1,3 +1,3 @@
 import {settings} from './config.js';
-import {createReviewer} from './transport.js';
-const env=settings(),reviewer=createReviewer();const server=reviewer.app.listen(env.PORT,'127.0.0.1',()=>console.log('Stateless Bonus03 MCP HTTP ready on loopback:'+env.PORT));async function close(){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await reviewer.close();}process.once('SIGINT',()=>void close());process.once('SIGTERM',()=>void close());
+import {secureReviewer} from './security.js';
+const env=settings(),reviewer=secureReviewer({token:process.env.MCP_BEARER_TOKEN??'',origin:env.MCP_ALLOWED_ORIGIN});const server=reviewer.app.listen(env.PORT,'127.0.0.1',()=>console.log('Protected Bonus03 MCP HTTP ready on loopback:'+env.PORT));server.requestTimeout=15000;server.headersTimeout=5000;server.maxConnections=32;async function close(){server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await reviewer.close();}process.once('SIGINT',()=>void close());process.once('SIGTERM',()=>void close());

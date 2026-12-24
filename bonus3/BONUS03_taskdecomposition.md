@@ -43,12 +43,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS actual modern SDK HTTP discovery/list/call, protocol/method/name headers, fresh per-request instances and no session leakage. Includes explicit Docker listener entrypoint and failure diagnostics after real bootstrap CI51517029161 built image but health failed. Task01 remains Pending Verification until corrected actual Docker CI passes; no container success claimed.
 
 
-- [ ] **BONUS03-03 — Zero-trust Origin gate**
+- [x] **BONUS03-03 — Zero-trust Origin gate**
   - Task: Explicit Origin allowlist (missing/invalid 403 as requested), local binding 127.0.0.1, verify protocol headers, bounded request + timeout; no secrets logs.
   - Acceptance / verify: Integration 403 missing/wrong Origin and invalid version/method, valid works.
   - Commit: `feat(bonus03): 03 origin`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS actual missing/wrong Origin403, invalid bearer401, invalid protocol/method400, spoofed Host403, oversize413, and valid modern client. Strict loopback binding and bounded requests/deadline retained.
 
 
 - [ ] **BONUS03-04 — Preview container pipeline**

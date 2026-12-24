@@ -77,11 +77,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-07 — MongoDB Change Streams + Pusher**
+- [x] **BONUS02-07 — MongoDB Change Streams + Pusher**
   - Task: Replica set/Atlas, watch fullDocument/updateLookup relevant events, safe broadcast and teardown, dedup clients.
   - Acceptance / verify: Real change event to subscriber, no duplicate/no leaked data.
   - Commit: `feat(bonus02): 07 streams`
-  - Actual result: Not implemented.
+  - Actual result: PASS strict types/lint and2 tests: actual Mongo insert AND updateLookup update reached an actual authenticated private Pusher subscriber; events contain only validated metadata, no body/owner/Firebase UID. Bounded500-entry client revision gate rejects duplicate/stale/malformed hints. Mongoose8 wrapper lacked tryNext at runtime; corrected to native driver ChangeStream from the same Mongoose connection, reran real subscription successfully. Stream/client close cleanly; interrupted stream reports failure, authoritative HTTP refresh required (no durable exactly-once claim). Production private-channel auth is server-role gated, channel/socket validated. Encrypted Bonus02 service secret configured only for trusted main/manual CI.
 
 
 

@@ -38,6 +38,10 @@ jobs:
           cache: npm
           cache-dependency-path: bonus2/package-lock.json
       - run: npm ci
+      - name: Prepare trusted push-only service settings
+        env:
+          BONUS02_SERVICES_JSON: ${{ secrets.BONUS02_SERVICES_JSON }}
+        run: npx tsx scripts/ci-env.ts
       - run: npm run db:generate && npm run db:migrate
       - name: Start isolated real Mongo replica
         run: |

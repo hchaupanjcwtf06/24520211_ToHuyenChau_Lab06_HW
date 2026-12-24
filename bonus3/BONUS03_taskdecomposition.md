@@ -57,12 +57,11 @@ Each task line corresponds to a commit; append the actual results under the task
   - Actual result: PASS real Docker container internal health200/uid1000 and scoped teardown in CI51517618336; its overall host-port probe failed, retained honestly. Added inspected internal-network runner with no published ports and a bounded host loopback proxy, with actual HTTP proxy/policy tests. Stronger remote host/proxy/resource assertions await this push; bootstrap01 remains Pending until full corrected CI succeeds.
 
 
-- [ ] **BONUS03-05 — Playwright và DevTools telemetry**
+- [x] **BONUS03-05 — Playwright và DevTools telemetry**
   - Task: Real headless accessibility-tree snapshot; Chrome DevTools trace LCP/INP measured with interaction, handle absent metric honestly; bounded browser cleanup.
   - Acceptance / verify: Audit fixture detects seeded flaw and measures available metrics.
   - Commit: `feat(bonus03): 05 browser-audits`
-  - Actual result: Not implemented.
-
+  - Actual result: PASS real sandboxed Edge accessibility snapshot/axe detects the seeded unnamed button, actual Chrome tracing/LCP/available INP measured. Missing INP stays null. Fixed Node fixture local, actual Docker proof separately in CI; no provider success implied.
 
 
 - [ ] **BONUS03-06 — Expose read-only audit tools**

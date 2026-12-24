@@ -16,7 +16,8 @@
     "check:connections": "tsx scripts/connections.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "db:runtime": "tsx scripts/runtime-role.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

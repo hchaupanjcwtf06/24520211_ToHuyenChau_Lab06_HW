@@ -53,11 +53,11 @@ Each task line is a commit; append the actual results under the task before comm
 
 
 
-- [ ] **BONUS02-04 — Append-only moderation ledger**
+- [x] **BONUS02-04 — Append-only moderation ledger**
   - Task: Table target_id, action_timestamp composite index, actor/action; parameterized SQL/Prisma; enforce DB permissions/trigger prevent update/delete at app role, transactions.
   - Acceptance / verify: Insert audit succeeds, ordinary app actor update/delete denied, indexed query.
   - Commit: `feat(bonus02): 04 audit-schema`
-  - Actual result: Not implemented.
+  - Actual result: PASS Prisma generate/migrate, types/lint and real ledger+RBAC+FK regression (4 tests); final isolated ledger rerun passed. Immutable ledger has parameterized insert/transaction, actor FK, request UUID uniqueness and target_id/action_timestamp composite index. Actual non-owner runtime login can append/read but UPDATE/DELETE/TRUNCATE/ALTER denied; trigger also denies ordinary owner DML. Main requires separate APP_DATABASE_URL, trusted CLI provisions runtime secret only locally. Test database/runtime login uniquely generated and dropped only by privileged guarded teardown; immutable production rows are not deleted.
 
 
 
